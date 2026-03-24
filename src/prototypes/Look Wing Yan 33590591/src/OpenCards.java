@@ -29,24 +29,10 @@ public class OpenCards extends JFrame {
         setTitle("Open Cards");
         setSize(1920, 1200);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(new GridLayout(1, 5)); // 1 row with 5 slots
+        setLayout(new GridLayout(1, 5, 10, 10)); // 1 row with 5 slots
 
         for (int i = 0; i < 5; i++){ // loop 5 times
-            JLabel slot = new JLabel();
-            slot.setHorizontalAlignment(JLabel.CENTER);
-
-            setRandomCard(slot);
-
-            int index = i;
-
-            slot.addMouseListener(new MouseAdapter() {
-                public void mouseClicked(MouseEvent e) { // makes card change randomly when clicked
-                    setRandomCard(cardSlots[index]);
-                }
-            });
-
-            cardSlots[i] = slot;
-            add(slot); // add slot on screen
+            add(createSlot());
         }
 
         setVisible(true);
@@ -61,6 +47,21 @@ public class OpenCards extends JFrame {
         // update screen
         slot.revalidate();
         slot.repaint();
+    }
+
+    private JLabel createSlot(){
+        JLabel slot = new JLabel();
+        slot.setHorizontalAlignment(JLabel.CENTER);
+
+        setRandomCard(slot);
+
+        slot.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) { // makes card change randomly when clicked
+                setRandomCard(slot);
+            }
+        });
+
+        return slot;
     }
 
     public static void main(String[] args){
