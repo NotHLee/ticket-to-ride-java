@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" build-on-make="true" name="gitrepo:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/gitrepo_jar</output-path>
+    <root id="archive" name="gitrepo.jar">
+      <element id="module-output" name="gitrepo" />
+    </root>
+  </artifact>
+</component>
