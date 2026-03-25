@@ -22,7 +22,7 @@ public class OpenCards extends JFrame {
             "/cards/white.jpg",
             "/cards/yellow.jpg",
     };
-    private JLabel[] cardSlots = new JLabel[5]; // create 5 slots for the cards
+    private JButton[] cardSlots = new JButton[5]; // create 5 slots for the cards
     private Random random = new Random();
 
     public OpenCards() {
@@ -38,28 +38,29 @@ public class OpenCards extends JFrame {
         setVisible(true);
     }
 
-    private void setRandomCard(JLabel slot){
+    private void setRandomCard(JButton slot){
         int randIdx = random.nextInt(cards.length); // selects random card
         ImageIcon icon = new ImageIcon(getClass().getResource(cards[randIdx])); // get card image
         Image cardImg = icon.getImage().getScaledInstance(275, 170, Image.SCALE_SMOOTH); // scale it nicely
         slot.setIcon(new ImageIcon(cardImg)); // insert image on slot
+
+        slot.setContentAreaFilled(false);
+        slot.setBorderPainted(false);
+        slot.setFocusPainted(false);
 
         // update screen
         slot.revalidate();
         slot.repaint();
     }
 
-    private JLabel createSlot(){
-        JLabel slot = new JLabel();
-        slot.setHorizontalAlignment(JLabel.CENTER);
+    private JButton createSlot(){
+        JButton slot = new JButton();
+        slot.setHorizontalAlignment(JButton.CENTER);
 
         setRandomCard(slot);
 
-        slot.addMouseListener(new MouseAdapter() {
-            public void mouseClicked(MouseEvent e) { // makes card change randomly when clicked
-                setRandomCard(slot);
-            }
-        });
+        // makes card change randomly when clicked
+        slot.addActionListener(e -> setRandomCard(slot));
 
         return slot;
     }
