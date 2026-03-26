@@ -1,8 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" build-on-make="true" name="DrawCardDemo">
-    <output-path>$PROJECT_DIR$/src/prototypes/Lim Lay Ean 33590478</output-path>
-    <root id="archive" name="gitrepo.jar">
-      <element id="module-output" name="gitrepo" />
-    </root>
-  </artifact>
-</component>
