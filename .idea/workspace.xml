@@ -4,19 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/Project.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Lim_Lay_Ean_33590478.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Look_Wing_Yan_33590591.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/artifacts/DrawCard.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/artifacts/OpenCard.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gitrepo.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/prototypes/Look Wing Yan 33590591/Look Wing Yan 33590591.iml" beforeDir="false" afterPath="$PROJECT_DIR$/src/prototypes/Look Wing Yan 33590591/Look Wing Yan 33590591.iml" afterDir="false" />
-    </list>
+    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="updated domain model cardinality" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -59,6 +47,11 @@
     "last_opened_file_path": "D:/uni/FIT3077/Project"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\uni\FIT3077\Project\docs\domain model" />
+    </key>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -68,6 +61,19 @@
       <option name="presentableId" value="Default" />
       <updated>1774534929266</updated>
     </task>
+    <task id="LOCAL-00001" summary="updated domain model cardinality">
+      <option name="closed" value="true" />
+      <created>1774543833988</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1774543833988</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="updated domain model cardinality" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated domain model cardinality" />
   </component>
 </project>
