@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/src/prototypes/Lim Lay Ean 33590478/Lim Lay Ean 33590478.iml" filepath="$PROJECT_DIR$/src/prototypes/Lim Lay Ean 33590478/Lim Lay Ean 33590478.iml" />
       <module fileurl="file://$PROJECT_DIR$/src/prototypes/Look Wing Yan 33590591/Look Wing Yan 33590591.iml" filepath="$PROJECT_DIR$/src/prototypes/Look Wing Yan 33590591/Look Wing Yan 33590591.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/Project.iml" filepath="$PROJECT_DIR$/.idea/Project.iml" />
     </modules>
   </component>
 </project>
