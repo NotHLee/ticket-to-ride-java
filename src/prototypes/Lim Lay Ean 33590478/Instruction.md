@@ -1,7 +1,7 @@
 # Ticket to Ride - Player Setup Prototype
 
 ## Requirements
-- Java 17 or later
+- Java 26 or later
 
 ---
 
@@ -22,7 +22,7 @@ out/artifacts/
 ## How to Run the Application
 
 ### Method 1: Double-click
-1. Locate the `.jar` file in the `out/artifacts/` directory
+1. Locate the `.jar` file in the `src\prototypes\Lim Lay Ean 33590478\src` directory
 2. Double-click the `.jar` file
 3. The application window will open automatically
 
