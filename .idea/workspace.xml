@@ -4,26 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="merge changes">
-      <change afterPath="$PROJECT_DIR$/.idea/artifacts/Look_Wing_Yan_33590591_jar.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/sequence model/sequence diagram (claim route) v4.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/sequence model/sequence diagram (claim route) v5.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/prototypes/Look Wing Yan 33590591/Look Wing Yan 33590591 Executable Instruction.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/DrawCard.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/Game.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/GameFrame.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/Lim Lay Ean 33590478.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/META-INF/MANIFEST.MF" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/cards/Blue.jpeg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/cards/Green.jpeg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/cards/Locomotive.jpeg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/cards/Orange.jpeg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/cards/Red.jpeg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/cards/Yellow.jpeg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Lim Lay Ean 33590478/cards/black.jpeg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/prototypes/Look Wing Yan 33590591/src/Look Wing Yan 33590591.jar" beforeDir="false" afterPath="$PROJECT_DIR$/src/prototypes/Look Wing Yan 33590591/src/Look Wing Yan 33590591.jar" afterDir="false" />
-    </list>
+    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="Added final changes to sequence diagram for endgame" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -71,6 +52,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\uni\FIT3077\Project\docs\sequence model" />
       <recent name="D:\uni\FIT3077\Project\docs\domain model" />
     </key>
   </component>
@@ -114,7 +96,23 @@
       <option name="project" value="LOCAL" />
       <updated>1774606313860</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Added final changes to sequence diagram for endgame">
+      <option name="closed" value="true" />
+      <created>1774606358332</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1774606358332</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Added final changes to sequence diagram for endgame">
+      <option name="closed" value="true" />
+      <created>1774606460508</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1774606460508</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -122,6 +120,7 @@
     <MESSAGE value="Update sequence diagram for claim route to include GameUI" />
     <MESSAGE value="Added and modify final version of SequenceDiagram for end game scenario" />
     <MESSAGE value="merge changes" />
-    <option name="LAST_COMMIT_MESSAGE" value="merge changes" />
+    <MESSAGE value="Added final changes to sequence diagram for endgame" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added final changes to sequence diagram for endgame" />
   </component>
 </project>
