@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="Look Wing Yan 33590591:jar" />
+    </artifacts-to-build>
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="Update sequence diagram for claim route to include GameUI">
+    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="Update sequence diagram for claim route to have a more specific scenario">
+      <change afterPath="$PROJECT_DIR$/.idea/artifacts/Look_Wing_Yan_33590591_jar.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/prototypes/Look Wing Yan 33590591/Look Wing Yan 33590591 Executable Instruction.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/prototypes/Look Wing Yan 33590591/src/Look Wing Yan 33590591.jar" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,18 +47,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/uni/FIT3077/Project&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/uni/FIT3077/Project",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\lwy66\IdeaProjects\FIT3077\src\prototypes\Look Wing Yan 33590591" />
+      <recent name="C:\Users\lwy66\IdeaProjects\FIT3077\src\prototypes\Look Wing Yan 33590591\src" />
       <recent name="D:\uni\FIT3077\Project\docs\domain model" />
     </key>
   </component>
@@ -86,12 +100,30 @@
       <option name="project" value="LOCAL" />
       <updated>1774554327837</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Update sequence diagram for claim route to have GameController handle Player entity logic as Player is an actor">
+      <option name="closed" value="true" />
+      <created>1774581926455</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1774581926455</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Update sequence diagram for claim route to have a more specific scenario">
+      <option name="closed" value="true" />
+      <created>1774582276120</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1774582276120</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="updated domain model cardinality" />
     <MESSAGE value="Update sequence diagram for claim route to include GameUI" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update sequence diagram for claim route to include GameUI" />
+    <MESSAGE value="Update sequence diagram for claim route to have GameController handle Player entity logic as Player is an actor" />
+    <MESSAGE value="Update sequence diagram for claim route to have a more specific scenario" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update sequence diagram for claim route to have a more specific scenario" />
   </component>
 </project>
