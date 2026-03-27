@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="Look Wing Yan 33590591:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/Look_Wing_Yan_33590591_jar</output-path>
+    <root id="archive" name="Look Wing Yan 33590591.jar">
+      <element id="module-output" name="Look Wing Yan 33590591" />
+    </root>
+  </artifact>
+</component>
