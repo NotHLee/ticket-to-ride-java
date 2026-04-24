@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/game/Application.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/GameUI.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/actions/Action.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/actions/DrawTrainCardAction.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="get import for player class" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -55,6 +49,7 @@
   &quot;associatedIndex&quot;: 1
 }</component>
   <component name="ProjectId" id="3BUDoPvg9pt6E2zPoRaRMVO0yxs" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -64,7 +59,6 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "dev-Wing-Yan",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "D:/uni/FIT3077/Project/src/prototypes/Lim Lay Ean 33590478/src",
     "node.js.detected.package.eslint": "true",
@@ -261,7 +255,23 @@
       <option name="project" value="LOCAL" />
       <updated>1776932479209</updated>
     </task>
-    <option name="localTasksCounter" value="22" />
+    <task id="LOCAL-00022" summary="Merge code with main">
+      <option name="closed" value="true" />
+      <created>1777022652793</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1777022652793</updated>
+    </task>
+    <task id="LOCAL-00023" summary="get import for player class">
+      <option name="closed" value="true" />
+      <created>1777022751926</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1777022751926</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -312,6 +322,8 @@
     <MESSAGE value="Added enum class for RouteColour" />
     <MESSAGE value="Added constructor for Route class" />
     <MESSAGE value="Added City class and added getAvailableRoute method in Boardmap class" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added City class and added getAvailableRoute method in Boardmap class" />
+    <MESSAGE value="Merge code with main" />
+    <MESSAGE value="get import for player class" />
+    <option name="LAST_COMMIT_MESSAGE" value="get import for player class" />
   </component>
 </project>
