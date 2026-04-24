@@ -4,15 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="Added City class and added getAvailableRoute method in Boardmap class">
+    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/game/Application.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/GameUI.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/actions/Action.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/actions/DrawTrainCardAction.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/DestinationTicketCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/DestinationTicketCard.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/DestinationTicketCardDeck.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/DestinationTicketCardDeck.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Game.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Actors/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/Route.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Route.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/TrainCarCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/TrainCarCard.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/TrainCarDeck.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/TrainCarDeck.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,23 +59,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev-Lay-Ean&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/uni/FIT3077/Project/src/prototypes/Lim Lay Ean 33590478/src&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.28965518&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "dev-Wing-Yan",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/uni/FIT3077/Project/src/prototypes/Lim Lay Ean 33590478/src",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.28965518"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\uni\FIT3077\Project" />
