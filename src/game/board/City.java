@@ -1,3 +1,5 @@
+package board;
+
 public class City {
     private String name;
     private double xCoordinate;

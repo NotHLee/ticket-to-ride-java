@@ -1,4 +1,8 @@
-import Enum.RouteColour;
+package board;
+
+import actors.Player;
+import enums.RouteColour;
+
 public class Route {
 
     private City city1;

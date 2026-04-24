@@ -1,6 +1,10 @@
+package actors;
+
 import java.util.ArrayList;
-import java.util.List;
-import Enum.TrainColour;
+
+import cards.DestinationTicketCard;
+import decks.TrainCarCard;
+import enums.TrainColour;
 public class Player {
 
     private String name;

@@ -1,3 +1,5 @@
+package board;
+
 import java.util.ArrayList;
 
 public class BoardMap {

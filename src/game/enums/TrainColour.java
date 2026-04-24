@@ -1,6 +1,6 @@
-package Enum;
+package enums;
 
-public enum RouteColour {
+public enum TrainColour {
     RED,
     BLUE,
     GREEN,
@@ -8,6 +8,5 @@ public enum RouteColour {
     BLACK,
     WHITE,
     ORANGE,
-    PINK,
-    GREY
+    PINK
 }

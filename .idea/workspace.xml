@@ -5,10 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="Added City class and added getAvailableRoute method in Boardmap class">
-      <change afterPath="$PROJECT_DIR$/src/game/FactoryBoardMap.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/GameInitializer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/City.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/City.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/DestinationTicketCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/DestinationTicketCard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/DestinationTicketCardDeck.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/DestinationTicketCardDeck.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Game.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Actors/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Route.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Route.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/TrainCarCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/TrainCarCard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/TrainCarDeck.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/TrainCarDeck.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,6 +81,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\uni\FIT3077\Project" />
       <recent name="D:\uni\FIT3077\Project\docs" />
       <recent name="D:\uni\FIT3077\Project\docs\sequence model" />
       <recent name="D:\uni\FIT3077\Project\docs\domain model" />
@@ -273,7 +278,7 @@
             <State>
               <option name="CUSTOM_BOOLEAN_PROPERTIES">
                 <map>
-                  <entry key="Show.Git.Branches" value="false" />
+                  <entry key="Show.Git.Branches" value="true" />
                 </map>
               </option>
               <option name="FILTERS">
