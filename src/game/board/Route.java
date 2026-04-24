@@ -27,4 +27,8 @@ public class Route {
         return claimedBy != null;
     }
 
+    public int getLength() {
+        return this.length;
+    }
+
 }
