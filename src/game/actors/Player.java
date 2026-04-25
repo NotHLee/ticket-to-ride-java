@@ -3,7 +3,7 @@ package actors;
 import java.util.ArrayList;
 
 import board.Route;
-import cards.DestinationTicketCard;
+import decks.DestinationTicketCard;
 import decks.TrainCarCard;
 import enums.TrainColour;
 public class Player {

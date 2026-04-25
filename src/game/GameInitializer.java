@@ -1,7 +1,7 @@
 import actors.Player;
 import board.BoardMap;
 import cards.DestinationTicketCardDeck;
-import decks.TrainCarDeck;
+import cards.TrainCarDeck;
 import enums.TrainColour;
 import interfaces.BoardMapFactory;
 
@@ -11,18 +11,11 @@ public class GameInitializer {
 
     private final BoardMapFactory boardMapFactory;
 
-    public GameInitializer(BoardMapFactory map, BoardMapFactory boardMapFactory){
-        this.boardMapFactory = boardMapFactory;
+    public GameInitializer(BoardMapFactory map){
+        this.boardMapFactory = map;
 
         // train card deck
         // destination ticket card deck
-
-
-
-
-;
-
-
 
     }
 
