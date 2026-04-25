@@ -7,11 +7,11 @@ import java.util.ArrayList;
 
 public class Game {
     private ArrayList<Player> players;
-    private ArrayList<BoardMap> maps;
+    private BoardMap maps;
     TrainCarDeck trainCarDeck;
     DestinationTicketCardDeck destTicketCardDeck;
 
-    public Game(ArrayList<BoardMap> maps, ArrayList<Player> players,
+    public Game(BoardMap maps, ArrayList<Player> players,
                 TrainCarDeck trainCarDeck, DestinationTicketCardDeck
                         destTicketCardDeck) {
         this.maps = maps;
@@ -22,10 +22,10 @@ public class Game {
     public Game(){
 
     }
-    public void addBoardMap(BoardMap gameMap){
-        maps.add(gameMap);
-
-    }
+//    public void addBoardMap(BoardMap gameMap){
+//        maps.add(gameMap);
+//
+//    }
 
     public void addPlayer(Player player){
         players.add(player);
