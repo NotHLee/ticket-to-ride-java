@@ -1,6 +1,6 @@
 import actors.Player;
 import cards.DestinationTicketCardDeck;
-import decks.TrainCarDeck;
+import cards.TrainCarDeck;
 import board.BoardMap;
 
 import java.util.ArrayList;
@@ -22,13 +22,13 @@ public class Game {
     public Game(){
 
     }
-//    public void addBoardMap(BoardMap gameMap){
-//        maps.add(gameMap);
-//
-//    }
 
     public void addPlayer(Player player){
         players.add(player);
+    }
+
+    public BoardMap getMaps() {
+        return maps;
     }
 
     protected void processPlayerTurn(Player player){
@@ -52,6 +52,11 @@ public class Game {
 
     private boolean stillRunning(){
         // check if player still have train car cards
+        for (Player player: players){
+            if (player.getTrainCardRemaining()<3){
+                return false;
+            }
+        }
 
         return true;
     }

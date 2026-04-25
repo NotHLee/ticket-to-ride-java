@@ -4,9 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="[added] game initializer where it gives players a train car colour">
+    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="[refactor] change typo in city names">
+      <change afterPath="$PROJECT_DIR$/src/game/TicketToRide.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/ui/BoardPanel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/actors/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/actors/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Project/ui/BoardPanel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Project/ui/BoardPanel$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Project/ui/BoardPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Project/ui/BoardPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Game.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/board/Route.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/board/Route.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,8 +21,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="Enum" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -59,6 +64,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.TicketToRide.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
@@ -299,7 +305,39 @@
       <option name="project" value="LOCAL" />
       <updated>1777117172800</updated>
     </task>
-    <option name="localTasksCounter" value="27" />
+    <task id="LOCAL-00027" summary="[added] added method in player class">
+      <option name="closed" value="true" />
+      <created>1777119233935</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1777119233935</updated>
+    </task>
+    <task id="LOCAL-00028" summary="[added] getter methods for BoardMap, City, DestinationTicketCard">
+      <option name="closed" value="true" />
+      <created>1777139262625</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1777139262625</updated>
+    </task>
+    <task id="LOCAL-00029" summary="[refactor] change directory for TrainCarDeck">
+      <option name="closed" value="true" />
+      <created>1777139387094</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1777139387094</updated>
+    </task>
+    <task id="LOCAL-00030" summary="[refactor] change typo in city names">
+      <option name="closed" value="true" />
+      <created>1777139531612</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1777139531612</updated>
+    </task>
+    <option name="localTasksCounter" value="31" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -355,6 +393,10 @@
     <MESSAGE value="created a boardmap factory for london to build initial maps" />
     <MESSAGE value="[refactor] updated all the train colour, route colour to match the london map rules" />
     <MESSAGE value="[added] game initializer where it gives players a train car colour" />
-    <option name="LAST_COMMIT_MESSAGE" value="[added] game initializer where it gives players a train car colour" />
+    <MESSAGE value="[added] added method in player class" />
+    <MESSAGE value="[added] getter methods for BoardMap, City, DestinationTicketCard" />
+    <MESSAGE value="[refactor] change directory for TrainCarDeck" />
+    <MESSAGE value="[refactor] change typo in city names" />
+    <option name="LAST_COMMIT_MESSAGE" value="[refactor] change typo in city names" />
   </component>
 </project>
