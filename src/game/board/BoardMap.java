@@ -24,9 +24,11 @@ public class BoardMap {
         return availableRoute;
     }
 
+    public ArrayList<City> getCities() {
+        return cities;
+    }
 
-
-
-
-
+    public ArrayList<Route> getRoutes() {
+        return routes;
+    }
 }

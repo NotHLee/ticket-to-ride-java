@@ -4,5 +4,5 @@ import board.BoardMap;
 
 public interface BoardMapFactory {
 
-    BoardMap createBoardMap();
+    public BoardMap createBoardMap();
 }
