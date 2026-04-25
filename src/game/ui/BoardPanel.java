@@ -1,0 +1,217 @@
+package ui;
+import board.BoardMap;
+import board.City;
+import board.Route;
+import enums.RouteColour;
+import enums.TrainColour;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+
+
+public class BoardPanel extends JPanel{
+
+    private ArrayList<City> cities;
+    private ArrayList<Route> routes;
+
+    public BoardPanel(BoardMap map){
+        this.cities = map.getCities();
+        this.routes = map.getRoutes();
+        setPreferredSize(new Dimension(1000,700));
+        setBackground(new Color(245,235,210));
+
+    }
+
+    @Override
+    public void paintComponent(Graphics g){
+        super.paintComponent(g);
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g;
+
+        // Enable smooth rendering
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
+
+        // Draw routes first (so cities appear on top)
+        drawRoutes(g2d);
+
+        // Draw cities on top
+        drawCities(g2d);
+
+
+    }
+    private void drawCities(Graphics2D g) {
+        int radius = 18;
+
+        for (City city : cities) {
+            int x = city.getxCoordinate();
+            int y = city.getyCoordinate();
+
+            // City circle - white fill with black border
+            g.setColor(Color.WHITE);
+            g.fillOval(x - radius, y - radius, radius * 2, radius * 2);
+            g.setColor(Color.BLACK);
+            g.setStroke(new BasicStroke(2));
+            g.drawOval(x - radius, y - radius, radius * 2, radius * 2);
+
+            // City name label
+            g.setFont(new Font("Arial", Font.BOLD, 10));
+            FontMetrics fm = g.getFontMetrics();
+            int textWidth = fm.stringWidth(city.getName());
+
+            // Background for text readability
+            int labelY = y - radius - 5;
+            g.setColor(new Color(245, 235, 210, 200));  // semi-transparent bg
+            g.fillRect(x - textWidth / 2 - 2, labelY - 10, textWidth + 4, 13);
+
+            g.setColor(Color.BLACK);
+            g.drawString(city.getName(), x - textWidth / 2, labelY);
+        }
+    }
+
+
+    private void drawRoutes(Graphics2D g){
+        for (Route route: routes){
+            City city1 = route.getCity1();
+            City city2 = route.getCity2();
+            int x1 = city1.getxCoordinate();
+            int y1 = city1.getyCoordinate();
+            int x2 = city2.getxCoordinate();
+            int y2 = city2.getyCoordinate();
+
+            int offset = getDoubleRouteOffset(route);
+            if(offset != 0){
+                // Calculate perpendicular offset
+                double dx = x2 - x1;
+                double dy = y2 - y1;
+                double len = Math.sqrt(dx*dx +dy*dy);
+                int offsetX = (int) (-dy/len * offset);
+                int offsetY = (int) (dx / len * offset);
+
+                x1 += offset;
+                y1 += offsetY;
+                x2 += offsetX;
+                y2 += offsetY;
+
+
+
+            }
+
+//
+            drawRoutesSpaces(g, x1, y1, x2, y2, route);
+
+
+        }
+    }
+
+    public void drawRoutesSpaces(Graphics2D g, int x1, int y1,
+                                 int x2, int y2, Route route){
+        int spaces = route.getLength();
+        Color routeColor = getRouteAwtColor(route.getColour());
+        double dx = x2 - x1;
+        double dy = y2 - y1;
+        double totalLength = Math.sqrt(dx * dx + dy * dy);
+
+        // Size of each space
+        double spaceLength = totalLength / spaces;
+        double gap = 4;  // gap between spaces
+        for (int i = 0; i < spaces; i++) {
+            // Calculate start and end of this space
+            double t1 = (i * spaceLength + gap / 2) / totalLength;
+            double t2 = ((i + 1) * spaceLength - gap / 2) / totalLength;
+
+            int sx = (int) (x1 + dx * t1);
+            int sy = (int) (y1 + dy * t1);
+            int ex = (int) (x1 + dx * t2);
+            int ey = (int) (y1 + dy * t2);
+
+            // Draw the space as a thick line segment
+            g.setColor(routeColor);
+            g.setStroke(new BasicStroke(8, BasicStroke.CAP_ROUND,
+                    BasicStroke.JOIN_ROUND));
+            g.drawLine(sx, sy, ex, ey);
+
+            // Draw outline
+            g.setColor(routeColor.darker());
+            g.setStroke(new BasicStroke(10, BasicStroke.CAP_ROUND,
+                    BasicStroke.JOIN_ROUND));
+            // Only draw outline below
+        }
+
+        // Draw length number at midpoint
+        int midX = (x1 + x2) / 2;
+        int midY = (y1 + y2) / 2;
+        g.setColor(Color.WHITE);
+        g.fillOval(midX - 10, midY - 10, 20, 20);
+        g.setColor(Color.BLACK);
+        g.setStroke(new BasicStroke(1));
+        g.drawOval(midX - 10, midY - 10, 20, 20);
+        g.setFont(new Font("Arial", Font.BOLD, 12));
+        FontMetrics fm = g.getFontMetrics();
+        String lengthStr = String.valueOf(route.getLength());
+        int textWidth = fm.stringWidth(lengthStr);
+        g.drawString(lengthStr, midX - textWidth / 2, midY + 4);
+
+    }
+
+
+    private int getDoubleRouteOffset(Route route){
+        int count = 0;
+        int index = 0;
+        for (int i = 0; i< routes.size();i++){
+            Route r = routes.get(i);
+            if(connectsSameCities(r,route)){
+                if (r == route){
+                    index = count;
+
+                }
+                count ++;
+            }
+
+        }
+
+        if (count <= 1) return 0; // not a double route
+        if (index == 0) return -8; // first route offset left
+        return 8; // second route offset right
+    }
+
+    private boolean connectsSameCities(Route r1, Route r2){
+        String routeOneCityOne = r1.getCity1().getName();
+        String routeOneCityTwo = r1.getCity2().getName();
+        String routeTwoCityOne = r2.getCity1().getName();
+        String routeTwoCityTwo = r2.getCity2().getName();
+
+        return (routeOneCityOne.equals(routeTwoCityOne) && routeTwoCityTwo.equals(routeOneCityTwo)) ||
+                (routeOneCityOne.equals(routeTwoCityTwo) && routeOneCityTwo.equals(routeTwoCityOne));
+
+    }
+    // =====================================================
+    // COLOUR MAPPINGS
+    // =====================================================
+    private Color getRouteAwtColor(RouteColour color) {
+        switch (color) {
+            case BLUE:   return new Color(50, 100, 200);
+            case GREEN:  return new Color(50, 150, 50);
+            case BLACK:  return new Color(40, 40, 40);
+            case PINK:   return new Color(220, 100, 150);
+            case YELLOW: return new Color(220, 200, 50);
+            case ORANGE: return new Color(230, 140, 30);
+            case GREY:   return new Color(160, 160, 160);
+            default:     return Color.GRAY;
+        }
+    }
+
+    private Color getPlayerAwtColor(TrainColour color) {
+        switch (color) {
+            case RED:    return new Color(200, 30, 30);
+            case BLUE:   return new Color(30, 80, 200);
+            case GREEN:  return new Color(30, 150, 30);
+            case YELLOW: return new Color(220, 200, 30);
+            default:     return Color.BLACK;
+        }
+    }
+
+
+
+}
