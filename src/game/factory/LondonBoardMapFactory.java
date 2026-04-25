@@ -29,23 +29,23 @@ public class LondonBoardMapFactory implements BoardMapFactory {
     private Map<String, City> createCities(){
         Map<String, City> cities = new HashMap<>();
 
-        cities.put("Baker Street", new City(1,2,"Baker Street"));
-        cities.put("Big Ben", new City(1,3,"Big Ben"));
-        cities.put("Brick Lane", new City(1,4,"Brick Lane"));
-        cities.put("British Museum", new City(3,4,"Buckingham Palace"));
-        cities.put("Buckingham Palace", new City(1,4,"Hyde Park"));
-        cities.put("Covent Garden", new City(1,4,"Covent Garden"));
-        cities.put("Elephant & Castle", new City(1,4,"Elephant & Castle"));
-        cities.put("Globe Theatre", new City(1,4,"Globe Theatre"));
-        cities.put("Hyde Park", new City(1,4,"Hyde Park"));
-        cities.put("King's Cross", new City(1,4,"King's Cross"));
-        cities.put("Piccadilly Circus", new City(1,4,"Piccadilly Circus"));
-        cities.put("Regent's Park", new City(1,4,"Regent's Park"));
-        cities.put("St Paul's", new City(1,4,"St Paul's"));
-        cities.put("The Charterhouse", new City(1,4,"The Charterhouse"));
-        cities.put("Tower of London", new City(1,4,"Tower of London"));
-        cities.put("Trafalgar Square", new City(1,4,"Trafalgar Square"));
-        cities.put("Waterloo", new City(1,4,"Waterloo"));
+        cities.put("Regent's Park",      new City(250, 80,  "Regent's Park"));
+        cities.put("King's Cross",       new City(480, 80,  "King's Cross"));
+        cities.put("Baker Street",       new City(180, 220, "Baker Street"));
+        cities.put("The Charterhouse",   new City(530, 220, "The Charterhouse"));
+        cities.put("Brick Lane",         new City(730, 180, "Brick Lane"));
+        cities.put("British Museum",     new City(340, 280, "British Museum"));
+        cities.put("St Paul's",          new City(540, 330, "St Paul's"));
+        cities.put("Tower of London",    new City(750, 310, "Tower of London"));
+        cities.put("Piccadilly Circus",  new City(230, 390, "Piccadilly Circus"));
+        cities.put("Covent Garden",      new City(410, 380, "Covent Garden"));
+        cities.put("Globe Theatre",      new City(640, 390, "Globe Theatre"));
+        cities.put("Trafalgar Square",   new City(350, 450, "Trafalgar Square"));
+        cities.put("Waterloo",           new City(470, 470, "Waterloo"));
+        cities.put("Hyde Park",          new City(150, 480, "Hyde Park"));
+        cities.put("Buckingham Palace",  new City(270, 540, "Buckingham Palace"));
+        cities.put("Big Ben",            new City(390, 540, "Big Ben"));
+        cities.put("Elephant & Castle",  new City(570, 550, "Elephant & Castle"));
 
         return cities;
     }
@@ -61,11 +61,11 @@ public class LondonBoardMapFactory implements BoardMapFactory {
         routes.add(new Route(c.get("Baker Street"), c.get("Piccadilly Circus"), 4, RouteColour.GREY));
         routes.add(new Route(c.get("Hyde Park"), c.get("Piccadilly Circus"), 2, RouteColour.GREY));
         routes.add(new Route(c.get("Hyde Park"), c.get("Piccadilly Circus"), 2, RouteColour.GREY));
-        routes.add(new Route(c.get("Hyde Park"), c.get("Buckingham Place"), 1, RouteColour.YELLOW));
-        routes.add(new Route(c.get("Hyde Park"), c.get("Buckingham Place"), 1, RouteColour.ORANGE));
-        routes.add(new Route(c.get("Buckingham Place"), c.get("Piccadilly Circus"), 2, RouteColour.PINK));
-        routes.add(new Route(c.get("Buckingham Place"), c.get("Trafalgar Square"), 2, RouteColour.GREY));
-        routes.add(new Route(c.get("Buckingham Place"), c.get("Big Ben"), 2, RouteColour.GREEN));
+        routes.add(new Route(c.get("Hyde Park"), c.get("Buckingham Palace"), 1, RouteColour.YELLOW));
+        routes.add(new Route(c.get("Hyde Park"), c.get("Buckingham Palace"), 1, RouteColour.ORANGE));
+        routes.add(new Route(c.get("Buckingham Palace"), c.get("Piccadilly Circus"), 2, RouteColour.PINK));
+        routes.add(new Route(c.get("Buckingham Palace"), c.get("Trafalgar Square"), 2, RouteColour.GREY));
+        routes.add(new Route(c.get("Buckingham Palace"), c.get("Big Ben"), 2, RouteColour.GREEN));
         routes.add(new Route(c.get("Big Ben"), c.get("Waterloo"), 1, RouteColour.BLUE));
         routes.add(new Route(c.get("Big Ben"), c.get("Elephant & Castle"), 3, RouteColour.YELLOW));
         routes.add(new Route(c.get("Big Ben"), c.get("Trafalgar Square"), 1, RouteColour.GREY));
@@ -83,7 +83,7 @@ public class LondonBoardMapFactory implements BoardMapFactory {
         routes.add(new Route(c.get("British Museum"), c.get("Piccadilly Circus"), 2, RouteColour.GREY));
         routes.add(new Route(c.get("British Museum"), c.get("King's Cross"), 2, RouteColour.BLACK));
         routes.add(new Route(c.get("British Museum"), c.get("The Charterhouse"), 4, RouteColour.BLUE));
-        routes.add(new Route(c.get("King Cross"), c.get("The Charterhouse"), 2, RouteColour.PINK));
+        routes.add(new Route(c.get("King's Cross"), c.get("The Charterhouse"), 2, RouteColour.PINK));
         routes.add(new Route(c.get("Waterloo"), c.get("Globe Theatre"), 2, RouteColour.PINK));
         routes.add(new Route(c.get("Waterloo"), c.get("Elephant & Castle"), 2, RouteColour.ORANGE));
         routes.add(new Route(c.get("Globe Theatre"), c.get("Tower of London"), 3, RouteColour.GREY));
