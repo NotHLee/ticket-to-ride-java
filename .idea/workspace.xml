@@ -4,15 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="Added City class and added getAvailableRoute method in Boardmap class">
+    <list default="true" id="2276f283-8ae4-4a1f-9e2c-04f8018d56e0" name="Changes" comment="[added] ui where it will render the boardmap">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/DestinationTicketCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/DestinationTicketCard.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/DestinationTicketCardDeck.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/DestinationTicketCardDeck.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Game.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Actors/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/Route.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Route.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/TrainCarCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/TrainCarCard.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/TrainCarDeck.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Cards/TrainCarDeck.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,12 +51,14 @@
   &quot;associatedIndex&quot;: 1
 }</component>
   <component name="ProjectId" id="3BUDoPvg9pt6E2zPoRaRMVO0yxs" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Application.TicketToRide.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
@@ -264,7 +259,87 @@
       <option name="project" value="LOCAL" />
       <updated>1776932479209</updated>
     </task>
-    <option name="localTasksCounter" value="22" />
+    <task id="LOCAL-00022" summary="Merge code with main">
+      <option name="closed" value="true" />
+      <created>1777022652793</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1777022652793</updated>
+    </task>
+    <task id="LOCAL-00023" summary="get import for player class">
+      <option name="closed" value="true" />
+      <created>1777022751926</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1777022751926</updated>
+    </task>
+    <task id="LOCAL-00024" summary="created a boardmap factory for london to build initial maps">
+      <option name="closed" value="true" />
+      <created>1777108237182</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1777108237182</updated>
+    </task>
+    <task id="LOCAL-00025" summary="[refactor] updated all the train colour, route colour to match the london map rules">
+      <option name="closed" value="true" />
+      <created>1777112771315</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1777112771315</updated>
+    </task>
+    <task id="LOCAL-00026" summary="[added] game initializer where it gives players a train car colour">
+      <option name="closed" value="true" />
+      <created>1777117172800</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1777117172800</updated>
+    </task>
+    <task id="LOCAL-00027" summary="[added] added method in player class">
+      <option name="closed" value="true" />
+      <created>1777119233935</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1777119233935</updated>
+    </task>
+    <task id="LOCAL-00028" summary="[added] getter methods for BoardMap, City, DestinationTicketCard">
+      <option name="closed" value="true" />
+      <created>1777139262625</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1777139262625</updated>
+    </task>
+    <task id="LOCAL-00029" summary="[refactor] change directory for TrainCarDeck">
+      <option name="closed" value="true" />
+      <created>1777139387094</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1777139387094</updated>
+    </task>
+    <task id="LOCAL-00030" summary="[refactor] change typo in city names">
+      <option name="closed" value="true" />
+      <created>1777139531612</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1777139531612</updated>
+    </task>
+    <task id="LOCAL-00031" summary="[added] ui where it will render the boardmap">
+      <option name="closed" value="true" />
+      <created>1777140871910</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1777140871910</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -299,7 +374,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="updated domain model cardinality" />
     <MESSAGE value="Update sequence diagram for claim route to include GameUI" />
     <MESSAGE value="Added and modify final version of SequenceDiagram for end game scenario" />
     <MESSAGE value="merge changes" />
@@ -315,6 +389,16 @@
     <MESSAGE value="Added enum class for RouteColour" />
     <MESSAGE value="Added constructor for Route class" />
     <MESSAGE value="Added City class and added getAvailableRoute method in Boardmap class" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added City class and added getAvailableRoute method in Boardmap class" />
+    <MESSAGE value="Merge code with main" />
+    <MESSAGE value="get import for player class" />
+    <MESSAGE value="created a boardmap factory for london to build initial maps" />
+    <MESSAGE value="[refactor] updated all the train colour, route colour to match the london map rules" />
+    <MESSAGE value="[added] game initializer where it gives players a train car colour" />
+    <MESSAGE value="[added] added method in player class" />
+    <MESSAGE value="[added] getter methods for BoardMap, City, DestinationTicketCard" />
+    <MESSAGE value="[refactor] change directory for TrainCarDeck" />
+    <MESSAGE value="[refactor] change typo in city names" />
+    <MESSAGE value="[added] ui where it will render the boardmap" />
+    <option name="LAST_COMMIT_MESSAGE" value="[added] ui where it will render the boardmap" />
   </component>
 </project>

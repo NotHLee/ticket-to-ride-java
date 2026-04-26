@@ -1,4 +1,4 @@
-package cards;
+package decks;
 
 public class DestinationTicketCard {
 }
