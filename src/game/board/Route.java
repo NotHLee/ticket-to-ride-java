@@ -18,6 +18,22 @@ public class Route {
         this.colour = colour;
     }
 
+    public City getCity1() {
+        return city1;
+    }
+
+    public City getCity2() {
+        return city2;
+    }
+
+    public int getLength() {
+        return length;
+    }
+
+    public RouteColour getColour() {
+        return colour;
+    }
+
     public void claim(Player player){
         // should they do the checking here for the route?
         claimedBy = player;
