@@ -3,9 +3,10 @@ package actions;
 import actors.Player;
 import decks.TrainCarDeck;
 
+
 public class DrawTrainCardAction extends Action {
 
-    private TrainCarDeck  trainCarDeck;
+    private TrainCarDeck trainCarDeck;
 
     public DrawTrainCardAction (TrainCarDeck trainCarDeck) {
         this.trainCarDeck = trainCarDeck;
