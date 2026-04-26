@@ -13,7 +13,8 @@ public class LondonDestinationsFactory implements DestinationDeckFactory {
     public DestinationTicketCardDeck createDeck(BoardMap map) {
 
         ArrayList<DestinationTicketCard> tickets = createTickets(map);
-        return null;
+
+        return new DestinationTicketCardDeck(tickets);
     }
 
     private DestinationTicketCard createDestinationTicket(BoardMap map, String city1, String city2,int points){
@@ -22,6 +23,7 @@ public class LondonDestinationsFactory implements DestinationDeckFactory {
 
         return new DestinationTicketCard(cityOne,cityTwo,points);
     }
+
 
     public ArrayList<DestinationTicketCard> createTickets(BoardMap boardMap){
         ArrayList<DestinationTicketCard> tickets = new ArrayList<>();

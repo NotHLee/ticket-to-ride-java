@@ -40,7 +40,7 @@ public class GameInitializer {
 
 
 
-        return new Game(boardMap,players,new TrainCarDeck(),new DestinationTicketCardDeck());
+        return new Game(boardMap,players,new TrainCarDeck(),destDeck);
 
     }
 
