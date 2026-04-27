@@ -9,6 +9,10 @@ import interfaces.DestinationDeckFactory;
 import java.util.ArrayList;
 
 public class LondonDestinationsFactory implements DestinationDeckFactory {
+
+    public LondonDestinationsFactory(){
+
+    }
     @Override
     public DestinationTicketCardDeck createDeck(BoardMap map) {
 
@@ -25,7 +29,7 @@ public class LondonDestinationsFactory implements DestinationDeckFactory {
     }
 
 
-    public ArrayList<DestinationTicketCard> createTickets(BoardMap boardMap){
+    private ArrayList<DestinationTicketCard> createTickets(BoardMap boardMap){
         ArrayList<DestinationTicketCard> tickets = new ArrayList<>();
 
         tickets.add(createDestinationTicket(boardMap,"Baker Street","Brick Lane",4));

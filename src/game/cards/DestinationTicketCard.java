@@ -1,8 +1,6 @@
 package cards;
 
 import board.City;
-import decks.DestinationTicketCardDeck;
-import interfaces.DestinationDeckFactory;
 
 public class DestinationTicketCard {
 
@@ -25,4 +23,15 @@ public class DestinationTicketCard {
         return completed;
     }
 
+    public City getCityOne() {
+        return cityOne;
+    }
+
+    public City getCityTwo() {
+        return cityTwo;
+    }
+
+    public void setCompleted() {
+        this.completed = !completed;
+    }
 }

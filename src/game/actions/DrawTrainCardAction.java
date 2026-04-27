@@ -18,7 +18,7 @@ public class DrawTrainCardAction extends Action {
     }
 
     @Override
-    public void exceute(Player player) {
+    public void execute(Player player) {
 
     }
 
