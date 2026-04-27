@@ -16,23 +16,12 @@ public class City {
         return name;
     }
 
-    public int getxCoordinate() {
+    public int getX() {
         return xCoordinate;
     }
 
-    public int getyCoordinate() {
+    public int getY() {
         return yCoordinate;
     }
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof City)) return false;
-        City other = (City) o;
-        return name.equals(other.name);
-    }
 
-    @Override
-    public int hashCode() {
-        return name.hashCode();
-    }
 }

@@ -45,8 +45,8 @@ public class BoardPanel extends JPanel{
         int radius = 18;
 
         for (City city : cities) {
-            int x = city.getxCoordinate();
-            int y = city.getyCoordinate();
+            int x = city.getX();
+            int y = city.getY();
 
             // City circle - white fill with black border
             g.setColor(Color.WHITE);
@@ -75,10 +75,10 @@ public class BoardPanel extends JPanel{
         for (Route route: routes){
             City city1 = route.getCity1();
             City city2 = route.getCity2();
-            int x1 = city1.getxCoordinate();
-            int y1 = city1.getyCoordinate();
-            int x2 = city2.getxCoordinate();
-            int y2 = city2.getyCoordinate();
+            int x1 = city1.getX();
+            int y1 = city1.getY();
+            int x2 = city2.getX();
+            int y2 = city2.getY();
 
             int offset = getDoubleRouteOffset(route);
             if(offset != 0){
