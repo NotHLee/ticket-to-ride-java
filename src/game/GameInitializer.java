@@ -8,6 +8,7 @@ import interfaces.BoardMapFactory;
 import interfaces.DestinationDeckFactory;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class GameInitializer {
 
@@ -40,7 +41,7 @@ public class GameInitializer {
 
 
 
-        return new Game(boardMap,players,new TrainCarDeck(),destDeck);
+        return new Game(boardMap,players,new TrainCarDeck(List.of()),destDeck);
 
     }
 
