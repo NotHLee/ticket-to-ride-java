@@ -15,11 +15,7 @@ import java.util.Map;
  */
 public class TicketScoringStrategy implements ScoringStrategy {
 
-    private final DestinationTicketCard ticket;
-
-    public TicketScoringStrategy(DestinationTicketCard ticket) {
-        this.ticket = ticket;
-    }
+    public TicketScoringStrategy(DestinationTicketCard ticket) {}
 
     @Override
     public Map<Player, Integer> calculateScores(List<Player> players) {
@@ -27,10 +23,11 @@ public class TicketScoringStrategy implements ScoringStrategy {
         Map<Player, Integer> scores = new HashMap<>();
 
         players.forEach(player -> {
-            // add points as score if ticket completed, else deduct score amounting to points
-            int points = ticket.getPoints();
-            points = ticket.isCompleted() ? points : -points;
-
+            int points = 0;
+            // add points if destination card is complete, else minus points
+            for (DestinationTicketCard ticket : player.getDestinationTicketCards()) {
+                points += ticket.isCompleted() ? ticket.getPoints() : -ticket.getPoints();
+            }
             scores.put(player, points);
         });
         return scores;
