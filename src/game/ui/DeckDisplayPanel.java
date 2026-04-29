@@ -25,15 +25,14 @@ public class DeckDisplayPanel extends JPanel {
 
         this.setPreferredSize(new Dimension(1000,170));
         this.setBackground(new Color(145, 177, 97));
-        JLabel label = new JLabel("Deck");
-        this.add(label);
 
         TrainCarCard[] cards = faceUpDisplay.getVisibleCards();
         faceUpDisplay.addListener(this::rebuild);
-        displayFaceUpCards(faceUpDisplay);
+        build(faceUpDisplay);
     }
 
-    private void displayFaceUpCards(FaceUpDisplay faceUpDisplay) {
+    private void build(FaceUpDisplay faceUpDisplay) {
+        add(new JLabel("Deck"));
         TrainCarCard[] cards = faceUpDisplay.getVisibleCards();
         for (int i = 0; i < cards.length; i++) {
             final int cardIndex = i;
@@ -49,8 +48,7 @@ public class DeckDisplayPanel extends JPanel {
 
     private void rebuild() {
         removeAll();
-        add(new JLabel("Deck"));
-        displayFaceUpCards(faceUpDisplay);
+        build(faceUpDisplay);
         revalidate();
         repaint();
     }
