@@ -7,12 +7,12 @@ import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
-public class VisibleCardDisplay extends JLabel implements MouseListener {
+public class FaceUpCardComponent extends JLabel implements MouseListener {
 
     private final TrainCarCard card;
     private final Runnable onClick;
 
-    public VisibleCardDisplay(TrainCarCard card, Runnable onClick) {
+    public FaceUpCardComponent(TrainCarCard card, Runnable onClick) {
         this.card = card;
         this.onClick = onClick;
         this.setPreferredSize(new Dimension(200, 300));
