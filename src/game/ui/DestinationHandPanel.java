@@ -19,6 +19,7 @@ public class DestinationHandPanel extends JPanel {
 
     public void setPlayer(Player player){
         this.player = player;
+
         repaint();
     }
 

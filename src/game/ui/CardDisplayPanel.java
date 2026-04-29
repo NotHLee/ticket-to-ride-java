@@ -1,11 +1,12 @@
 package ui;
 
 import actors.Player;
+import actors.PlayerHandListener;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class CardDisplayPanel extends JPanel {
+public class CardDisplayPanel extends JPanel implements PlayerHandListener {
 
 
 
@@ -15,6 +16,7 @@ public class CardDisplayPanel extends JPanel {
         this.setPreferredSize(new Dimension(300,700));
         this.setBackground(new Color(239, 239, 239));
         JLabel label = new JLabel("Player Card information");
+
         destinationHandPanel = new DestinationHandPanel();
         cardHandPanel = new CardHandPanel();
         cardHandPanel.setPlayer(player);
@@ -27,12 +29,19 @@ public class CardDisplayPanel extends JPanel {
 
 
 
+
     }
 
     public void setPlayer(Player player){
         //this.setBorder(BorderFactory.createTitledBorder(player.getName());
         destinationHandPanel.setPlayer(player);
+        cardHandPanel.setPlayer(player);
     }
 
 
+    @Override
+    public void onHandChanged() {
+        destinationHandPanel.repaint();
+        cardHandPanel.repaint();
+    }
 }

@@ -19,6 +19,7 @@ public class Player {
     private ArrayList<Route> claimedRoute;
     private int score = 0;
 
+    private ArrayList<PlayerHandListener> listeners = new ArrayList<>();
 
 
     public Player(String name,TrainColour trainColor){
@@ -29,6 +30,18 @@ public class Player {
         this.claimedRoute = new ArrayList<>();
     }
 
+    public void addListener(PlayerHandListener listener){
+        listeners.add(listener);
+    }
+
+    private void notifyListeners(){
+        for (PlayerHandListener playerHandListener: listeners){
+            playerHandListener.onHandChanged();
+        }
+    }
+
+
+
     public void addScore(int score){
         this.score+= score;
     }
@@ -37,6 +50,7 @@ public class Player {
         int amount = trainCarCards.getOrDefault(card.getColour(),0);
 
         trainCarCards.put(card.getColour(),amount+1);
+        notifyListeners();
 
     }
 
@@ -46,10 +60,15 @@ public class Player {
 
     public void removeTrainCarCard(TrainCarCard color, int amount){
 
+
+        notifyListeners();
+
     }
 
     public void addDestinationCard(DestinationTicketCard card){
+
         destinationTicketCards.add(card);
+        notifyListeners();
     }
 
     public void addClaimRoute(Route route){
