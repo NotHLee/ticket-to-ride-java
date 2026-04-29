@@ -4,36 +4,39 @@ import actions.DrawDestinationCardAction;
 import actors.Player;
 import board.BoardMap;
 import decks.DestinationTicketCardDeck;
+import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
 import enums.TrainColour;
 import interfaces.BoardMapFactory;
 import interfaces.DestinationDeckFactory;
 import interfaces.TrainCarDeckFactory;
 import ui.SwingChoiceHandler;
+import interfaces.TrainCarDeckFactory;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Queue;
 
 public class GameInitializer {
 
     private final BoardMapFactory boardMapFactory;
     private final DestinationDeckFactory destinationDeckFactory;
-    private final TrainCarDeckFactory trainCarDeck;
 
-    public GameInitializer(BoardMapFactory map, DestinationDeckFactory destinationDeckFactory, TrainCarDeckFactory trainCarDeck){
+    private final TrainCarDeckFactory trainCarDeckFactory;
+
+    public GameInitializer(BoardMapFactory map, DestinationDeckFactory destinationDeckFactory, TrainCarDeckFactory trainCarDeckFactory){
         this.boardMapFactory = map;
         this.destinationDeckFactory = destinationDeckFactory;
-        this.trainCarDeck = trainCarDeck;
-
-        // train card deck
-        // destination ticket card deck
-
+        this.trainCarDeckFactory = trainCarDeckFactory;
     }
 
     public Game createGame(ArrayList<String> playerNames){
         // DestinationTicketCardDeck
         BoardMap boardMap = boardMapFactory.createBoardMap();
-        // train card deck
-        TrainCarDeck trainDeck = trainCarDeck.createDeck();
+        // train card decks
+        TrainCarDeck trainCarDeck = trainCarDeckFactory.createDeck();
+        FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarDeck);
 
         // destination ticket card deck
         DestinationTicketCardDeck destDeck = destinationDeckFactory.createDeck(boardMap);
@@ -44,16 +47,23 @@ public class GameInitializer {
         // give player 2 train car card
         // give player 2 destination card
         // for loop all the player
-
         for (int i = 0; i< players.size();i++){
             Player player = players.get(i);
             DrawDestinationCardAction action = new DrawDestinationCardAction(player,destDeck,new SwingChoiceHandler());
             action.execute(player);
         }
 
+        return new Game(
+                boardMap,
+                players,
+                trainCarDeck,
+                faceUpDisplay,
+                destDeck
+        );
 
 
-        return new Game(boardMap,players,new TrainCarDeck(),destDeck);
+
+       // return new Game(boardMap,players,new TrainCarDeck(),destDeck);
 
     }
 

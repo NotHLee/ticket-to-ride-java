@@ -2,9 +2,7 @@ package decks;
 
 import cards.TrainCarCard;
 
-import java.util.ArrayDeque;
-import java.util.Collection;
-import java.util.Queue;
+import java.util.*;
 
 public class TrainCarDeck {
 
@@ -24,5 +22,9 @@ public class TrainCarDeck {
 
     public void addCards(Collection<TrainCarCard> newCards) {
         cards.addAll(newCards);
+    }
+
+    public boolean isEmpty() {
+        return cards.isEmpty();
     }
 }
