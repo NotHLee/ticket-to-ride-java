@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * Class to calculate manage the score of the players and update scoring UI state.
  *
- * @author Hao Yang Lee
+ * @author Hao Yang
  */
 public class ScoreManager {
 
@@ -25,9 +25,7 @@ public class ScoreManager {
         Map<Player, Integer> scores = strategy.calculateScores(players);
 
         // update scores of player(s) and ui states
-        scores.forEach((player, score) -> {
-            player.addScore(score);
-            // TODO: ui update logic here
-        });
+        // TODO: ui update logic here
+        scores.forEach(Player::addScore);
     }
 }
