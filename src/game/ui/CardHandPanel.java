@@ -21,7 +21,7 @@ public class CardHandPanel extends JPanel {
 
     public void setPlayer(Player player){
         this.player = player;
-        repaint();
+        updateCards();
     }
 
     public JPanel createColorBox(Color color, int amount){
@@ -35,6 +35,7 @@ public class CardHandPanel extends JPanel {
     }
 
     public void updateCards(){
+        removeAll();
         Map<Color,Integer> cards = player.getTrainCarCards();
 
         for(Color color: cards.keySet()){

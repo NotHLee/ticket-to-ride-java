@@ -22,9 +22,11 @@ public class CardDisplayPanel extends JPanel implements PlayerHandListener {
         cardHandPanel.setPlayer(player);
         cardHandPanel.updateCards();
         destinationHandPanel.setPlayer(player);
+
         this.add(label);
         this.add(cardHandPanel);
         this.add(destinationHandPanel);
+        player.addListener(this);
 
 
 
@@ -42,6 +44,6 @@ public class CardDisplayPanel extends JPanel implements PlayerHandListener {
     @Override
     public void onHandChanged() {
         destinationHandPanel.repaint();
-        cardHandPanel.repaint();
+        cardHandPanel.updateCards();
     }
 }
