@@ -1,6 +1,7 @@
+package main;
+
 import actors.Player;
 import board.BoardMap;
-import cards.DestinationTicketCard;
 import decks.DestinationTicketCardDeck;
 import decks.TrainCarDeck;
 import enums.TrainColour;

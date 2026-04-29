@@ -1,6 +1,8 @@
 import factory.LondonBoardMapFactory;
 import factory.LondonDestinationsFactory;
-import interfaces.BoardMapFactory;
+import main.Game;
+import ui.GameFrame;
+import main.GameInitializer;
 
 import javax.swing.*;
 import java.util.ArrayList;

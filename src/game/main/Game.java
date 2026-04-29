@@ -1,3 +1,5 @@
+package main;
+
 import actors.Player;
 import decks.DestinationTicketCardDeck;
 import decks.TrainCarDeck;
