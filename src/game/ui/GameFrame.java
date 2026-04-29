@@ -3,6 +3,7 @@ package ui;
 import actors.Player;
 import board.City;
 import cards.DestinationTicketCard;
+import cards.TrainCarCard;
 import enums.TrainColour;
 import main.Game;
 
@@ -26,6 +27,13 @@ public class GameFrame extends JFrame {
         PlayerPanel playerPanel = new PlayerPanel();
         Player l = new Player("ur mom", TrainColour.RED);
         l.addDestinationCard(new DestinationTicketCard(new City(2,3," kl"),new City(2,3,"jb"),45));
+        l.addTrainCarCard(new TrainCarCard(Color.lightGray));
+        l.addTrainCarCard(new TrainCarCard(Color.blue));
+        l.addTrainCarCard(new TrainCarCard(Color.green));
+        l.addTrainCarCard(new TrainCarCard(Color.yellow));
+        l.addTrainCarCard(new TrainCarCard(Color.orange));
+        l.addTrainCarCard(new TrainCarCard(Color.pink));
+        l.addTrainCarCard(new TrainCarCard(Color.BLACK));
         CardDisplayPanel cardPanel = new CardDisplayPanel(l);
         HeaderPanel header = new HeaderPanel();
         DeckDisplayPanel deckDisplay = new DeckDisplayPanel();

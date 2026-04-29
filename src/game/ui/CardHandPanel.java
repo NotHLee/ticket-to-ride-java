@@ -1,0 +1,54 @@
+package ui;
+
+import actors.Player;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.Map;
+
+public class CardHandPanel extends JPanel {
+
+
+    private Player player;
+
+    public CardHandPanel(){
+        this.setPreferredSize(new Dimension(300,250));
+        this.setBorder(BorderFactory.createTitledBorder("Train Car Cards"));
+
+        this.setLayout(new FlowLayout());
+
+    }
+
+    public void setPlayer(Player player){
+        this.player = player;
+        repaint();
+    }
+
+    public JPanel createColorBox(Color color, int amount){
+        JPanel box = new JPanel();
+        box.setPreferredSize(new Dimension(50,50));
+        box.setBackground(color);
+
+       box.add(new JLabel(String.valueOf(amount)));
+
+        return box;
+    }
+
+    public void updateCards(){
+        Map<Color,Integer> cards = player.getTrainCarCards();
+
+        for(Color color: cards.keySet()){
+            int amount =  cards.get(color);
+
+            JPanel box = createColorBox(color,amount);
+
+            this.add(box);
+
+        }
+        revalidate();
+        repaint();
+    }
+
+
+
+}

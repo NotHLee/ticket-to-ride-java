@@ -1,6 +1,9 @@
 package actors;
 
+import java.awt.*;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import board.Route;
 import cards.DestinationTicketCard;
@@ -11,7 +14,7 @@ public class Player {
     private String name;
     private TrainColour trainColour;
     private int trainCar;
-    private ArrayList<TrainCarCard> trainCarCards;
+    private Map<Color, Integer> trainCarCards;
     private ArrayList<DestinationTicketCard> destinationTicketCards;
     private ArrayList<Route> claimedRoute;
     private int score = 0;
@@ -22,7 +25,7 @@ public class Player {
         this.name = name;
         this.trainColour = trainColor;
         this.destinationTicketCards = new ArrayList<>();
-        this.trainCarCards = new ArrayList<>();
+        this.trainCarCards = new HashMap<>();
         this.claimedRoute = new ArrayList<>();
     }
 
@@ -31,8 +34,14 @@ public class Player {
     }
 
     public void addTrainCarCard(TrainCarCard card){
-        trainCarCards.add(card);
+        int amount = trainCarCards.getOrDefault(card.getColour(),0);
 
+        trainCarCards.put(card.getColour(),amount+1);
+
+    }
+
+    public Map<Color,Integer> getTrainCarCards(){
+        return trainCarCards;
     }
 
     public void removeTrainCarCard(TrainCarCard color, int amount){
