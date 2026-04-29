@@ -1,34 +1,35 @@
 package ui;
 
-import cards.TrainCarCard;
-
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
-public class VisibleCardDisplay extends JLabel implements MouseListener {
+public class TrainCarDeckComponent extends JLabel implements MouseListener{
 
-    private final TrainCarCard card;
     private final Runnable onClick;
 
-    public VisibleCardDisplay(TrainCarCard card, Runnable onClick) {
-        this.card = card;
+    public TrainCarDeckComponent(Runnable onClick) {
         this.onClick = onClick;
-        this.setPreferredSize(new Dimension(200, 300));
-        this.setBackground(card.getColour());
-        this.setOpaque(true);
+        super("?", SwingConstants.CENTER);
+        setPreferredSize(new Dimension(200, 300));
+        setOpaque(true);
+        setBackground(Color.WHITE);
+        setForeground(Color.BLACK);
+        setBorder(new LineBorder(Color.BLACK, 2));
+        setFont(getFont().deriveFont(Font.BOLD, 80f));
         this.addMouseListener(this);
     }
 
-
     @Override
     public void mouseClicked(MouseEvent e) {
+
     }
 
     @Override
     public void mousePressed(MouseEvent e) {
-        onClick.run();
+        this.onClick.run();
     }
 
     @Override

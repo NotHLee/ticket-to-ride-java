@@ -43,10 +43,6 @@ public class FaceUpDisplay {
         this.listeners.add(listener);
     }
 
-    public void removeListener(FaceUpDisplayListener listener) {
-        this.listeners.remove(listener);
-    }
-
     private void notifyListeners() {
         this.listeners.forEach(FaceUpDisplayListener::onFaceUpChange);
     }
