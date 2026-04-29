@@ -8,21 +8,21 @@ import decks.TrainCarDeck;
 import enums.TrainColour;
 import interfaces.BoardMapFactory;
 import interfaces.DestinationDeckFactory;
+import interfaces.TrainCarDeckFactory;
 import ui.SwingChoiceHandler;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Queue;
 
 public class GameInitializer {
 
     private final BoardMapFactory boardMapFactory;
     private final DestinationDeckFactory destinationDeckFactory;
+    private final TrainCarDeckFactory trainCarDeck;
 
-    public GameInitializer(BoardMapFactory map, DestinationDeckFactory destinationDeckFactory){
+    public GameInitializer(BoardMapFactory map, DestinationDeckFactory destinationDeckFactory, TrainCarDeckFactory trainCarDeck){
         this.boardMapFactory = map;
         this.destinationDeckFactory = destinationDeckFactory;
+        this.trainCarDeck = trainCarDeck;
 
         // train card deck
         // destination ticket card deck
@@ -33,6 +33,7 @@ public class GameInitializer {
         // DestinationTicketCardDeck
         BoardMap boardMap = boardMapFactory.createBoardMap();
         // train card deck
+        TrainCarDeck trainDeck = trainCarDeck.createDeck();
 
         // destination ticket card deck
         DestinationTicketCardDeck destDeck = destinationDeckFactory.createDeck(boardMap);

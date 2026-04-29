@@ -22,7 +22,9 @@ public class RouteScoringStrategy implements ScoringStrategy {
 
     @Override
     public Map<Player, Integer> calculateScores(List<Player> players) {
-        Player player = players.getFirst();
+        Player player = players.get(0);//players.getFirst();
+
+
         int length = route.getLength();
         if (length < 1 || length >= ROUTE_SCORES.length) {
             throw new IllegalStateException("Invalid route length: " + length);
