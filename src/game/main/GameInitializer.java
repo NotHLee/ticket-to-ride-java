@@ -8,8 +8,10 @@ import enums.TrainColour;
 import interfaces.BoardMapFactory;
 import interfaces.DestinationDeckFactory;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Queue;
 
 public class GameInitializer {
 
@@ -42,7 +44,7 @@ public class GameInitializer {
 
 
 
-        return new Game(boardMap,players,new TrainCarDeck(List.of()),destDeck);
+        return new Game(boardMap,players,new TrainCarDeck(),destDeck);
 
     }
 

@@ -3,7 +3,13 @@ package cards;
 import enums.CardColour;
 
 public class TrainCarCard {
-    private CardColour colour;
+    private final CardColour colour;
 
-    public TrainCarCard(CardColour colour) {}
+    public TrainCarCard(CardColour colour) {
+        this.colour = colour;
+    }
+
+    public CardColour getColour() {
+        return colour;
+    }
 }

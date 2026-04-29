@@ -2,17 +2,27 @@ package decks;
 
 import cards.TrainCarCard;
 
-import java.util.List;
+import java.util.ArrayDeque;
+import java.util.Collection;
+import java.util.Queue;
 
 public class TrainCarDeck {
 
-    public List<TrainCarCard> cards;
+    public Queue<TrainCarCard> cards;
 
-    public TrainCarDeck(List<TrainCarCard> cards) {
-        this.cards = cards;
+    public TrainCarDeck() {
+        this.cards = new ArrayDeque<>();
     }
 
     public TrainCarCard drawCard() {
-        return cards.getFirst();
+        return cards.remove();
+    }
+
+    public void addCard(TrainCarCard newCard) {
+        cards.add(newCard);
+    }
+
+    public void addCards(Collection<TrainCarCard> newCards) {
+        cards.addAll(newCards);
     }
 }
