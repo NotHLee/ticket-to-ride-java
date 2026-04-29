@@ -1,5 +1,8 @@
 import factory.LondonBoardMapFactory;
-import interfaces.BoardMapFactory;
+import factory.LondonDestinationsFactory;
+import main.Game;
+import ui.GameFrame;
+import main.GameInitializer;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -7,8 +10,7 @@ import java.util.ArrayList;
 public class TicketToRide {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-        BoardMapFactory mapFactory = new LondonBoardMapFactory();
-        GameInitializer g = new GameInitializer(mapFactory);
+        GameInitializer g = new GameInitializer(new LondonBoardMapFactory(), new LondonDestinationsFactory());
         ArrayList<String> names = new ArrayList<>();
         names.add("Player 1");
         Game game = g.createGame(names);

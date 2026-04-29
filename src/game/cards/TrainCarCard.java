@@ -1,4 +1,4 @@
-package decks;
+package cards;
 
 public class TrainCarCard {
 }

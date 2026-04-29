@@ -1,6 +1,8 @@
+package main;
+
 import actors.Player;
-import cards.DestinationTicketCardDeck;
-import cards.TrainCarDeck;
+import decks.DestinationTicketCardDeck;
+import decks.TrainCarDeck;
 import board.BoardMap;
 
 import java.util.ArrayList;

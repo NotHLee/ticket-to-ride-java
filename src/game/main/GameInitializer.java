@@ -1,29 +1,47 @@
+package main;
+
 import actors.Player;
 import board.BoardMap;
-import cards.DestinationTicketCardDeck;
-import cards.TrainCarDeck;
+import decks.DestinationTicketCardDeck;
+import decks.TrainCarDeck;
 import enums.TrainColour;
 import interfaces.BoardMapFactory;
+import interfaces.DestinationDeckFactory;
 
 import java.util.ArrayList;
 
 public class GameInitializer {
 
     private final BoardMapFactory boardMapFactory;
+    private final DestinationDeckFactory destinationDeckFactory;
 
-    public GameInitializer(BoardMapFactory map){
+    public GameInitializer(BoardMapFactory map, DestinationDeckFactory destinationDeckFactory){
         this.boardMapFactory = map;
+        this.destinationDeckFactory = destinationDeckFactory;
 
         // train card deck
         // destination ticket card deck
 
     }
 
-    public  Game createGame(ArrayList<String> playerNames){
+    public Game createGame(ArrayList<String> playerNames){
         // DestinationTicketCardDeck
         BoardMap boardMap = boardMapFactory.createBoardMap();
+        // train card deck
+
+        // destination ticket card deck
+        DestinationTicketCardDeck destDeck = destinationDeckFactory.createDeck(boardMap);
+
         ArrayList<Player> players = createPlayers(playerNames);
-        return new Game(boardMap,players,new TrainCarDeck(),new DestinationTicketCardDeck());
+        // create an action object? new DrawAction
+
+        // give player 2 train car card
+        // give player 2 destination card
+        // for loop all the player
+
+
+
+        return new Game(boardMap,players,new TrainCarDeck(),destDeck);
 
     }
 
