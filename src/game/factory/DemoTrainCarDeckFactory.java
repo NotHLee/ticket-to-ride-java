@@ -16,11 +16,11 @@ public class DemoTrainCarDeckFactory implements TrainCarDeckFactory {
         // gray is always assumed to be locomotive
         // colors and amount that are in london map
         Map<Color, Integer> colorAmountMap = new HashMap<>();
-        colorAmountMap.put(Color.PINK, 1);
-        colorAmountMap.put(Color.WHITE, 1);
-        colorAmountMap.put(Color.BLUE, 1);
-        colorAmountMap.put(Color.YELLOW, 1);
-        colorAmountMap.put(Color.ORANGE, 1);
+        colorAmountMap.put(Color.PINK, 2);
+        colorAmountMap.put(Color.WHITE, 2);
+        colorAmountMap.put(Color.BLUE, 2);
+        colorAmountMap.put(Color.YELLOW, 2);
+        colorAmountMap.put(Color.ORANGE, 2);
 
         // 12 cards for each colour
         colorAmountMap.forEach((color, amount) -> {

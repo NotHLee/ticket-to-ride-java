@@ -1,3 +1,4 @@
+import factory.DemoTrainCarDeckFactory;
 import factory.LondonBoardMapFactory;
 import factory.LondonDestinationsFactory;
 import factory.LondonTrainCarDeckFactory;
@@ -14,7 +15,7 @@ public class TicketToRide {
             GameInitializer g = new GameInitializer(
                     new LondonBoardMapFactory(),
                     new LondonDestinationsFactory(),
-                    new LondonTrainCarDeckFactory()
+                    new DemoTrainCarDeckFactory()
             );
             ArrayList<String> names = new ArrayList<>();
             names.add("Player 1");

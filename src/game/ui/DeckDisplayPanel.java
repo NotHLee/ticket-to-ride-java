@@ -21,10 +21,11 @@ public class DeckDisplayPanel extends JPanel {
 
         TrainCarCard[] cards = faceUpDisplay.getVisibleCards();
         faceUpDisplay.addListener(this::rebuild);
-        build(faceUpDisplay);
+        trainCarDeck.addListener(this::rebuild);
+        build();
     }
 
-    private void build(FaceUpDisplay faceUpDisplay) {
+    private void build() {
         add(new JLabel("Deck"));
         TrainCarCard[] cards = faceUpDisplay.getVisibleCards();
         for (int i = 0; i < cards.length; i++) {
@@ -34,16 +35,24 @@ public class DeckDisplayPanel extends JPanel {
                         cards[i],
                         () -> {
                             faceUpDisplay.drawCard(cardIndex);
-                            System.out.println(trainCarDeck.cards.size());
+                            System.out.println(trainCarDeck.getSize());
                         }
                 ));
             }
+        }
+        if (!trainCarDeck.isEmpty()) {
+            add(new TrainCarDeckComponent(
+                    () -> {
+                        trainCarDeck.drawCard();
+                        System.out.println(trainCarDeck.getSize());
+                    }
+            ));
         }
     }
 
     private void rebuild() {
         removeAll();
-        build(faceUpDisplay);
+        build();
         revalidate();
         repaint();
     }
