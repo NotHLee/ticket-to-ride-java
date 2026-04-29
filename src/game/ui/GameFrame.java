@@ -1,5 +1,9 @@
 package ui;
 
+import actors.Player;
+import board.City;
+import cards.DestinationTicketCard;
+import enums.TrainColour;
 import main.Game;
 
 import javax.swing.*;
@@ -20,7 +24,9 @@ public class GameFrame extends JFrame {
 
         boardPanel = new BoardPanel(game.getMaps());
         PlayerPanel playerPanel = new PlayerPanel();
-        CardDisplayPanel cardPanel = new CardDisplayPanel();
+        Player l = new Player("ur mom", TrainColour.RED);
+        l.addDestinationCard(new DestinationTicketCard(new City(2,3," kl"),new City(2,3,"jb"),45));
+        CardDisplayPanel cardPanel = new CardDisplayPanel(l);
         HeaderPanel header = new HeaderPanel();
         DeckDisplayPanel deckDisplay = new DeckDisplayPanel();
         this.add(boardPanel,BorderLayout.CENTER);

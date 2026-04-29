@@ -21,6 +21,9 @@ public class Player {
     public Player(String name,TrainColour trainColor){
         this.name = name;
         this.trainColour = trainColor;
+        this.destinationTicketCards = new ArrayList<>();
+        this.trainCarCards = new ArrayList<>();
+        this.claimedRoute = new ArrayList<>();
     }
 
     public void addScore(int score){

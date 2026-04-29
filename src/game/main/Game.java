@@ -33,6 +33,10 @@ public class Game {
         return maps;
     }
 
+    public ArrayList<Player> getPlayers(){
+        return players;
+    }
+
     protected void processPlayerTurn(Player player){
         // loop through all the actions the player can do
     }

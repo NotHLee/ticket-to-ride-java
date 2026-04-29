@@ -25,6 +25,7 @@ public class LondonDestinationsFactory implements DestinationDeckFactory {
         City cityOne = map.getCityByName(city1);
         City cityTwo = map.getCityByName(city2);
 
+
         return new DestinationTicketCard(cityOne,cityTwo,points);
     }
 
@@ -33,12 +34,13 @@ public class LondonDestinationsFactory implements DestinationDeckFactory {
         ArrayList<DestinationTicketCard> tickets = new ArrayList<>();
 
         tickets.add(createDestinationTicket(boardMap,"Baker Street","Brick Lane",4));
-        tickets.add(createDestinationTicket(boardMap,"Buckingham Place","Brick Lane",11));
+        //tickets.add(createDestinationTicket(boardMap,"Buckingham Place","Brick Lane",11));
         tickets.add(createDestinationTicket(boardMap,"Baker Street","St Paul's",9));
         tickets.add(createDestinationTicket(boardMap,"St Paul's","Big Ben",5));
         tickets.add(createDestinationTicket(boardMap,"King's Cross","Waterloo",8));
         tickets.add(createDestinationTicket(boardMap,"Buckingham Place","British Museum",4));
         tickets.add(createDestinationTicket(boardMap,"Buckingham Place","Tower of London",5));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Place","Globe Theatre",5));
         tickets.add(createDestinationTicket(boardMap,"Hyde Park","Globe Theatre",5));
         tickets.add(createDestinationTicket(boardMap,"Hyde Park","Elephant & Castle",5));
         tickets.add(createDestinationTicket(boardMap,"Waterloo","Brick Lane",4));

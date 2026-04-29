@@ -1,5 +1,6 @@
 package main;
 
+import actions.DrawDestinationCardAction;
 import actors.Player;
 import board.BoardMap;
 import decks.DestinationTicketCardDeck;
@@ -7,6 +8,7 @@ import decks.TrainCarDeck;
 import enums.TrainColour;
 import interfaces.BoardMapFactory;
 import interfaces.DestinationDeckFactory;
+import ui.SwingChoiceHandler;
 
 import java.util.ArrayList;
 
@@ -38,6 +40,12 @@ public class GameInitializer {
         // give player 2 train car card
         // give player 2 destination card
         // for loop all the player
+
+        for (int i = 0; i< players.size();i++){
+            Player player = players.get(i);
+            DrawDestinationCardAction action = new DrawDestinationCardAction(player,destDeck,new SwingChoiceHandler());
+            action.execute(player);
+        }
 
 
 
