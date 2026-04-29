@@ -3,6 +3,7 @@ package ui;
 import cards.TrainCarCard;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
+import main.GameController;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,18 +12,22 @@ public class DeckDisplayPanel extends JPanel {
 
     TrainCarDeck trainCarDeck;
     FaceUpDisplay faceUpDisplay;
+    GameController controller;
 
-    public DeckDisplayPanel(TrainCarDeck trainCarDeck, FaceUpDisplay faceUpDisplay) {
+    public DeckDisplayPanel(TrainCarDeck trainCarDeck, FaceUpDisplay faceUpDisplay, GameController controller) {
         this.trainCarDeck = trainCarDeck;
         this.faceUpDisplay = faceUpDisplay;
-
+        this.controller = controller;
         this.setPreferredSize(new Dimension(1000,170));
         this.setBackground(new Color(145, 177, 97));
 
         TrainCarCard[] cards = faceUpDisplay.getVisibleCards();
         faceUpDisplay.addListener(this::rebuild);
         trainCarDeck.addListener(this::rebuild);
+       // JButton button = new JButton("Draw Destination Card");
+
         build();
+        //add(button);
     }
 
     private void build() {
@@ -48,6 +53,12 @@ public class DeckDisplayPanel extends JPanel {
                     }
             ));
         }
+        JButton button = new JButton("Draw Destination Card");
+
+        add(button);
+        button.addActionListener(e -> controller.drawDestinationTickets());
+
+
     }
 
     private void rebuild() {

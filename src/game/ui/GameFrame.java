@@ -6,6 +6,7 @@ import cards.DestinationTicketCard;
 import cards.TrainCarCard;
 import enums.TrainColour;
 import main.Game;
+import main.GameController;
 
 import javax.swing.*;
 import java.awt.*;
@@ -33,9 +34,11 @@ public class GameFrame extends JFrame {
         l.addTrainCarCard(new TrainCarCard(Color.orange));
         l.addTrainCarCard(new TrainCarCard(Color.pink));
         l.addTrainCarCard(new TrainCarCard(Color.BLACK));
+        GameController controller = new GameController(game,new SwingChoiceHandler() );
+
         CardDisplayPanel cardPanel = new CardDisplayPanel(l);
         HeaderPanel header = new HeaderPanel();
-        DeckDisplayPanel deckDisplay = new DeckDisplayPanel(game.getTrainCarDeck(), game.getFaceUpDisplay());
+        DeckDisplayPanel deckDisplay = new DeckDisplayPanel(game.getTrainCarDeck(), game.getFaceUpDisplay(),controller);
         this.add(boardPanel,BorderLayout.CENTER);
         this.add(playerPanel,BorderLayout.WEST);
         this.add(cardPanel,BorderLayout.EAST);

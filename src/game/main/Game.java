@@ -68,6 +68,14 @@ public class Game {
 
     }
 
+    public Player getCurrentPlayer(){
+       return players.get(0);
+    }
+
+    public DestinationTicketCardDeck getDestTicketCardDeck() {
+        return destTicketCardDeck;
+    }
+
     private boolean stillRunning(){
         // check if player still have train car cards
         for (Player player: players){
