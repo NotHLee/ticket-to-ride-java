@@ -34,4 +34,9 @@ public class DestinationTicketCard {
     public void setCompleted() {
         this.completed = !completed;
     }
+
+    @Override
+    public String toString() {
+        return cityOne+" -> "+cityTwo+ " ("+points+" points)";
+    }
 }

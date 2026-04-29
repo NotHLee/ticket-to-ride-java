@@ -23,6 +23,10 @@ public class DestinationTicketCardDeck {
 
     }
 
+    public int getAmountCards(){
+        return tickets.size();
+    }
+
     public void shuffle(){
         Collections.shuffle(tickets);
     }
