@@ -1,0 +1,58 @@
+package ui;
+
+import actors.Player;
+import cards.DestinationTicketCard;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class DestinationHandPanel extends JPanel {
+
+    private Player player;
+
+    public DestinationHandPanel(){
+        this.setPreferredSize(new Dimension(300,250));
+        this.setBorder(BorderFactory.createTitledBorder("Destination Tickets"));
+
+
+    }
+
+    public void setPlayer(Player player){
+        this.player = player;
+        repaint();
+    }
+
+    @Override
+    protected void paintComponent(Graphics g){
+        super.paintComponent(g);
+
+        if (player == null) return;
+
+        int y = 25;
+        int cardWidth = 185;
+        int cardX = (getWidth() - cardWidth)/2;
+
+        g.setFont(new Font("Arial",Font.PLAIN,11));
+
+        for (DestinationTicketCard ticket : player.getDestinationTicketCards()){
+            // Ticket background
+            g.setColor(new Color(255,248,220));
+            g.fillRoundRect(cardX,y,185,45,8,8);
+
+            g.setColor(Color.BLACK);
+            g.drawRoundRect(cardX,y,185,45,8,8);
+
+            g.setColor(Color.BLACK);
+            g.setFont(new Font("Arial",Font.BOLD,10));
+            g.drawString(ticket.getCityOne().getName()+" -> "+ticket.getCityTwo().getName(),cardX+10,y+15);
+           // g.drawString("-> "+ticket.getCityTwo().getName(),20,y+28);
+
+            g.setColor(new Color(200,50,50));
+            g.setFont(new Font("Arial",Font.BOLD,14));
+            g.drawString(ticket.getPoints()+" pts",cardX+cardWidth-45,y+25);
+            y+=50;
+
+        }
+    }
+
+}

@@ -37,6 +37,6 @@ public class DestinationTicketCard {
 
     @Override
     public String toString() {
-        return cityOne+" -> "+cityTwo+ " ("+points+" points)";
+        return cityOne.getName()+" -> "+cityTwo.getName()+ " ("+points+" points)";
     }
 }
