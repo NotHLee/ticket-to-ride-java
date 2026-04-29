@@ -2,6 +2,7 @@ package main;
 
 import actors.Player;
 import decks.DestinationTicketCardDeck;
+import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
 import board.BoardMap;
 
@@ -10,15 +11,18 @@ import java.util.ArrayList;
 public class Game {
     private ArrayList<Player> players;
     private BoardMap maps;
-    TrainCarDeck trainCarDeck;
+    private TrainCarDeck trainCarDeck;
+    private FaceUpDisplay faceUpDisplay;
     DestinationTicketCardDeck destTicketCardDeck;
 
     public Game(BoardMap maps, ArrayList<Player> players,
-                TrainCarDeck trainCarDeck, DestinationTicketCardDeck
-                        destTicketCardDeck) {
+                TrainCarDeck trainCarDeck,
+                FaceUpDisplay faceUpDisplay,
+                DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
         this.players = players;
         this.trainCarDeck = trainCarDeck;
+        this.faceUpDisplay = faceUpDisplay;
         this.destTicketCardDeck = destTicketCardDeck;
     }
     public Game(){
@@ -31,6 +35,14 @@ public class Game {
 
     public BoardMap getMaps() {
         return maps;
+    }
+
+    public TrainCarDeck getTrainCarDeck() {
+        return this.trainCarDeck;
+    }
+
+    public FaceUpDisplay getFaceUpDisplay() {
+        return this.faceUpDisplay;
     }
 
     protected void processPlayerTurn(Player player){

@@ -11,13 +11,16 @@ import java.util.ArrayList;
 public class TicketToRide {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            GameInitializer g = new GameInitializer(new LondonBoardMapFactory(), new LondonDestinationsFactory());
+            GameInitializer g = new GameInitializer(
+                    new LondonBoardMapFactory(),
+                    new LondonDestinationsFactory(),
+                    new LondonTrainCarDeckFactory()
+            );
             ArrayList<String> names = new ArrayList<>();
             names.add("Player 1");
             Game game = g.createGame(names);
             GameFrame frame = new GameFrame(game);
-            LondonTrainCarDeckFactory factory = new LondonTrainCarDeckFactory();
-            System.out.println(factory.createDeck().cards.size());
+
 
         });
     }

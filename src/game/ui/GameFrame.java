@@ -17,18 +17,16 @@ public class GameFrame extends JFrame {
         this.setLayout(new BorderLayout());
 
         //For now just the board
-
         boardPanel = new BoardPanel(game.getMaps());
         PlayerPanel playerPanel = new PlayerPanel();
         CardDisplayPanel cardPanel = new CardDisplayPanel();
         HeaderPanel header = new HeaderPanel();
-        DeckDisplayPanel deckDisplay = new DeckDisplayPanel();
+        DeckDisplayPanel deckDisplay = new DeckDisplayPanel(game.getTrainCarDeck(), game.getFaceUpDisplay());
         this.add(boardPanel,BorderLayout.CENTER);
         this.add(playerPanel,BorderLayout.WEST);
         this.add(cardPanel,BorderLayout.EAST);
         this.add(header,BorderLayout.NORTH);
         this.add(deckDisplay,BorderLayout.SOUTH);
-
 
         this.pack();
         this.setLocationRelativeTo(null);
