@@ -21,6 +21,7 @@ public class GameInitializer {
     private final BoardMapFactory boardMapFactory;
     private final DestinationDeckFactory destinationDeckFactory;
     private final TrainCarDeckFactory trainCarDeckFactory;
+    public static final int INITIAL_DRAW_AMOUNT = 4;
 
     public GameInitializer(BoardMapFactory map,
                            DestinationDeckFactory destinationDeckFactory,
@@ -39,7 +40,6 @@ public class GameInitializer {
     }
 
     public Game createGame(ArrayList<String> playerNames){
-        int initialDraw = 4;
         // 1. Create board map
         BoardMap boardMap = boardMapFactory.createBoardMap();
 
@@ -54,12 +54,10 @@ public class GameInitializer {
         for (int i = 0; i< players.size();i++){
 
             Player player = players.get(i);
-            for(int j= 0; j<initialDraw;j++){
+            for(int j= 0; j < INITIAL_DRAW_AMOUNT; j++){
                 TrainCarCard card = trainCarDeck.drawCard();
                 player.addTrainCarCard(card);
-
             }
-
 
             DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck,new SwingChoiceHandler(),2);
             action.execute(player);
@@ -69,7 +67,6 @@ public class GameInitializer {
 
         // create turn manager and register players
         TurnManager turnManager = new TurnManager(players);
-
 
         return new Game(
                 boardMap,
