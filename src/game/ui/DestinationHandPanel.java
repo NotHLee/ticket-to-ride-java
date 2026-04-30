@@ -13,7 +13,7 @@ public class DestinationHandPanel extends JPanel {
     private Player player;
 
     public DestinationHandPanel(){
-        this.setPreferredSize(new Dimension(300,250));
+        this.setPreferredSize(new Dimension(300,480));
         this.setBorder(BorderFactory.createTitledBorder("Destination Tickets"));
     }
 
@@ -28,8 +28,8 @@ public class DestinationHandPanel extends JPanel {
 
         if (player == null) return;
 
-        int y = 25;
-        int cardWidth = 185;
+        int y = 20;
+        int cardWidth = 250;
         int cardX = (getWidth() - cardWidth)/2;
 
         g.setFont(new Font("Arial",Font.PLAIN,11));
@@ -37,10 +37,10 @@ public class DestinationHandPanel extends JPanel {
         for (DestinationTicketCard ticket : player.getDestinationTicketCards()){
             // Ticket background
             g.setColor(new Color(255,248,220));
-            g.fillRoundRect(cardX,y,185,45,8,8);
+            g.fillRoundRect(cardX,y,250,40,8,8);
 
             g.setColor(Color.BLACK);
-            g.drawRoundRect(cardX,y,185,45,8,8);
+            g.drawRoundRect(cardX,y,250,40,8,8);
 
             g.setColor(Color.BLACK);
             g.setFont(new Font("Arial",Font.BOLD,10));

@@ -24,10 +24,7 @@ public class DeckDisplayPanel extends JPanel {
         TrainCarCard[] cards = faceUpDisplay.getVisibleCards();
         faceUpDisplay.addListener(this::rebuild);
         trainCarDeck.addListener(this::rebuild);
-       // JButton button = new JButton("Draw Destination Card");
-
         build();
-        //add(button);
     }
 
     private void build() {
@@ -53,10 +50,14 @@ public class DeckDisplayPanel extends JPanel {
                     }
             ));
         }
+
+        // Added button here in the deck panel for user to draw destination cards
         JButton button = new JButton("Draw Destination Card");
 
         add(button);
-        button.addActionListener(e -> controller.drawDestinationTickets());
+        button.addActionListener(e -> {
+            System.out.println("i press draw dest button");
+            controller.drawDestinationTickets();});
 
 
     }

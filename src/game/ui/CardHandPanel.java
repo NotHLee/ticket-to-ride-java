@@ -12,7 +12,7 @@ public class CardHandPanel extends JPanel {
     private Player player;
 
     public CardHandPanel(){
-        this.setPreferredSize(new Dimension(300,250));
+        this.setPreferredSize(new Dimension(300,100));
         this.setBorder(BorderFactory.createTitledBorder("Train Car Cards"));
 
         this.setLayout(new FlowLayout());
@@ -26,7 +26,7 @@ public class CardHandPanel extends JPanel {
 
     public JPanel createColorBox(Color color, int amount){
         JPanel box = new JPanel();
-        box.setPreferredSize(new Dimension(50,50));
+        box.setPreferredSize(new Dimension(30,30));
         box.setBackground(color);
 
        box.add(new JLabel(String.valueOf(amount)));
