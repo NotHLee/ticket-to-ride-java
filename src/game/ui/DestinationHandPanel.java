@@ -5,6 +5,8 @@ import cards.DestinationTicketCard;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 
 public class DestinationHandPanel extends JPanel {
 
@@ -13,13 +15,10 @@ public class DestinationHandPanel extends JPanel {
     public DestinationHandPanel(){
         this.setPreferredSize(new Dimension(300,250));
         this.setBorder(BorderFactory.createTitledBorder("Destination Tickets"));
-
-
     }
 
     public void setPlayer(Player player){
         this.player = player;
-
         repaint();
     }
 
@@ -55,5 +54,4 @@ public class DestinationHandPanel extends JPanel {
 
         }
     }
-
 }

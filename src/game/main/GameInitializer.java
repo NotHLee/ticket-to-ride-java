@@ -3,6 +3,7 @@ package main;
 import actions.DrawDestinationCardAction;
 import actors.Player;
 import board.BoardMap;
+import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
@@ -13,6 +14,7 @@ import interfaces.TrainCarDeckFactory;
 import ui.SwingChoiceHandler;
 import interfaces.TrainCarDeckFactory;
 
+import java.awt.*;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +36,7 @@ public class GameInitializer {
     public Game createGame(ArrayList<String> playerNames){
         // DestinationTicketCardDeck
         BoardMap boardMap = boardMapFactory.createBoardMap();
+
         // train card decks
         TrainCarDeck trainCarDeck = trainCarDeckFactory.createDeck();
         FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarDeck);
@@ -47,20 +50,23 @@ public class GameInitializer {
         // give player 2 train car card
         // give player 2 destination card
         // for loop all the player
-        for (int i = 0; i< players.size();i++){
-            Player player = players.get(i);
-            DrawDestinationCardAction action = new DrawDestinationCardAction(player,destDeck,new SwingChoiceHandler());
-            action.execute(player);
-        }
+//        for (int i = 0; i< players.size();i++){
+//            Player player = players.get(i);
+//            DrawDestinationCardAction action = new DrawDestinationCardAction(player,destDeck,new SwingChoiceHandler());
+//            action.execute(player);
+//        }
+
+        // create turn manager and register players
+        TurnManager turnManager = new TurnManager(players);
 
         return new Game(
                 boardMap,
                 players,
                 trainCarDeck,
                 faceUpDisplay,
+                turnManager,
                 destDeck
         );
-
 
 
        // return new Game(boardMap,players,new TrainCarDeck(),destDeck);
@@ -76,6 +82,11 @@ public class GameInitializer {
         for (int i = 0; i<playerNames.size();i++){
             players.add(new Player(playerNames.get(i),colors[i] ));
         }
+
+        // DEBUG:
+        players.getFirst().addTrainCarCard(new TrainCarCard(Color.BLUE));
+        players.getLast().addTrainCarCard(new TrainCarCard(Color.RED));
+
         return players;
     }
 
