@@ -1,7 +1,8 @@
 package board;
 
 import actors.Player;
-import enums.RouteColour;
+
+import java.awt.*;
 
 public class Route {
 
@@ -9,9 +10,9 @@ public class Route {
     private City city2;
     private int length;
     private Player claimedBy;
-    private RouteColour colour;
+    private Color colour;
 
-    public Route(City city1, City city2, int length,RouteColour colour ) {
+    public Route(City city1, City city2, int length,Color colour ) {
         this.city1 = city1;
         this.city2 = city2;
         this.length = length;
@@ -30,7 +31,7 @@ public class Route {
         return length;
     }
 
-    public RouteColour getColour() {
+    public Color getColour() {
         return colour;
     }
 

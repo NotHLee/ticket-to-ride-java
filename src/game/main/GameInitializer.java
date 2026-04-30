@@ -86,7 +86,7 @@ public class GameInitializer {
     }
 
     private ArrayList<Player> createPlayers(ArrayList<String> playerNames){
-        int trainCar = 15;
+        int trainCar = 17;
         ArrayList<Player> players = new ArrayList<>();
         TrainColour[] colors = TrainColour.values();
         if (playerNames.size()>colors.length){

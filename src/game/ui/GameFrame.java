@@ -1,14 +1,16 @@
 package ui;
 
+import actions.ClaimRouteAction;
 import actions.DrawDestinationCardAction;
 import actions.DrawFaceUpCardAction;
 import actions.DrawFromDeckAction;
-import decks.FaceUpDisplay;
+import interfaces.RouteChoiceHandler;
 import main.Game;
 import main.GameController;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Map;
 
 public class GameFrame extends JFrame {
     private final BoardPanel boardPanel;
@@ -22,7 +24,18 @@ public class GameFrame extends JFrame {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLayout(new BorderLayout());
 
-        boardPanel = new BoardPanel(game.getMaps());
+        boardPanel = new BoardPanel(game.getMaps(), (route) -> {
+            // Player clicked a route
+            RouteChoiceHandler routeHandler = new SwingRouteChoiceHandler();
+            Map<Color, Integer> cards = routeHandler.chooseCardsToSpend(
+                    game.getCurrentPlayer(), route
+            );
+
+            // Player cancelled
+            if (cards == null) return;
+
+            controller.execute(new ClaimRouteAction());
+        });
         playerPanel = new PlayerPanel();
         cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2)));
         headerPanel = new HeaderPanel(controller::nextTurn);
