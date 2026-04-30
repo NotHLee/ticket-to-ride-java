@@ -30,7 +30,7 @@ public class Player {
         this.destinationTicketCards = new ArrayList<>();
         this.trainCarCards = new HashMap<>();
         this.claimedRoute = new ArrayList<>();
-        this.trainColour = trainColor;
+        this.trainCar = trainCar;
     }
 
     public String getName() {
