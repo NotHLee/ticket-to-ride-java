@@ -24,13 +24,13 @@ public class Player {
     private ArrayList<PlayerListener> listeners = new ArrayList<>();
 
 
-    public Player(String name,TrainColour trainColor, int trainCar){
+    public Player(String name,TrainColour trainColour, int trainCar){
         this.name = name;
-        this.trainColour = trainColor;
+        this.trainColour = trainColour;
+        this.trainCar = trainCar;
         this.destinationTicketCards = new ArrayList<>();
         this.trainCarCards = new HashMap<>();
         this.claimedRoute = new ArrayList<>();
-        this.trainColour = trainColor;
     }
 
     public void addListener(PlayerListener listener){
@@ -53,10 +53,6 @@ public class Player {
 
     }
 
-    public Map<Color,Integer> getTrainCarCards(){
-        return trainCarCards;
-    }
-
     public void removeTrainCarCard(TrainCarCard color, int amount){
 
 
@@ -74,18 +70,32 @@ public class Player {
         claimedRoute.add(route);
     }
 
-    public ArrayList<Route> getClaimedRoutes(){
-        return claimedRoute;
+
+    // getters
+
+    public String getName(){
+        return name;
     }
+
+    public TrainColour getTrainColour(){
+        return trainColour;
+    }
+
+    public int getTrainCar(){ return trainCar; }
 
     public ArrayList<DestinationTicketCard> getDestinationTicketCards(){
         return destinationTicketCards;
     }
 
-    public int getScore() {
-        return score;
-
+    public Map<Color,Integer> getTrainCarCards(){
+        return trainCarCards;
     }
+
+    public ArrayList<Route> getClaimedRoutes(){
+        return claimedRoute;
+    }
+
+    public int getScore() { return score; }
 
     public int getTrainCarCardByColour(TrainCarCard color){
         // not sure how are we going to store the train car cards for the player
@@ -94,10 +104,6 @@ public class Player {
 
     public int getTrainCardRemaining(){
         return trainCar;
-    }
-
-    public String getName(){
-        return name;
     }
 
 }

@@ -1,6 +1,7 @@
 package ui;
 
 import actors.Player;
+import enums.TrainColour;
 
 import javax.swing.*;
 import java.awt.*;
@@ -33,18 +34,31 @@ public class PlayerPanel extends JPanel {
         for (Player p : players) {
 
             // draw rectangle
-            g.setColor(new Color(255, 248, 220));
+            g.setColor(p.getTrainColour().getColor());
             g.fillRoundRect(x, y, boxWidth, boxHeight, 8, 8);
 
             g.setColor(Color.BLACK);
             g.drawRoundRect(x, y, boxWidth, boxHeight, 8, 8);
 
             // text in box
-            g.setFont(new Font("Arial", Font.BOLD, 30));
-            g.drawString(p.getName(), x + 10, y + 10);
 
-//            g.setFont(new Font("Arial", Font.BOLD, 30));
-//            g.drawString(p.get, x + 10, y + 10);
+            // name
+            g.setFont(new Font("Arial", Font.BOLD, 12));
+            g.drawString(p.getName(), x + 10, y + 20);
+
+
+            g.setFont(new Font("Arial", Font.PLAIN, 10));
+
+            int infoY = y + 45;
+
+            // train car count
+            g.drawString("Train Cars: " + String.valueOf(p.getTrainCar()), x + 10, infoY);
+            // train car card count
+            g.drawString("Train Cards: " + String.valueOf(p.getTrainCarCards().size()), x + 80, infoY);
+            // destination ticket card count
+            g.drawString("Destination Cards: " + String.valueOf(p.getDestinationTicketCards().size()), x + 150, infoY);
+            // score
+            g.drawString("Score: " + String.valueOf(p.getScore()), x + 10, infoY + 15);
 
             // move down for next player's box
             y += (boxHeight + 10);
