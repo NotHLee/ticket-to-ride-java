@@ -1,11 +1,10 @@
 package ui;
 
 import decks.TrainCarDeck;
-import interfaces.listeners.TrainCarDeckListener;
 
 import javax.swing.*;
 
-public class TrainCarCardDeckPanel extends JPanel implements TrainCarDeckListener {
+public class TrainCarCardDeckPanel extends JPanel {
 
     private final TrainCarDeck deck;
     private final Runnable onDeckClicked;
@@ -13,12 +12,10 @@ public class TrainCarCardDeckPanel extends JPanel implements TrainCarDeckListene
     public TrainCarCardDeckPanel(TrainCarDeck deck, Runnable onDeckClicked) {
         this.deck = deck;
         this.onDeckClicked = onDeckClicked;
-        deck.addListener(this);
         rebuild();
     }
 
-    @Override
-    public void onDeckChange(TrainCarDeck deck) {
+    public void refresh() {
         rebuild();
     }
 
