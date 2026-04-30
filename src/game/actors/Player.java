@@ -33,6 +33,10 @@ public class Player {
         this.trainColour = trainColor;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public void addListener(PlayerListener listener){
         listeners.add(listener);
     }

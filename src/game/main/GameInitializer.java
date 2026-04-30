@@ -13,6 +13,7 @@ import interfaces.DestinationDeckFactory;
 import interfaces.TrainCarDeckFactory;
 import ui.GameFrame;
 import ui.SwingChoiceHandler;
+import ui.SwingTurnNotificationHandler;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -33,7 +34,7 @@ public class GameInitializer {
 
     public GameFrame createApp(ArrayList<String> playerNames) {
         Game game = createGame(playerNames);
-        GameController controller = new GameController(game, new SwingChoiceHandler());
+        GameController controller = new GameController(game);
         GameFrame frame = new GameFrame(game, controller);
         controller.attachFrame(frame);
         return frame;
