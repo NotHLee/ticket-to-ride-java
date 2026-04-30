@@ -30,7 +30,7 @@ public class DrawDestinationCardAction extends Action {
     }
 
     @Override
-    public void execute(Player player) {
+    public int execute(Player player) {
 
         if (validate(player)){
 
@@ -76,9 +76,9 @@ public class DrawDestinationCardAction extends Action {
 
 
 
-
         }
 
+        return 0;
     }
 
 }

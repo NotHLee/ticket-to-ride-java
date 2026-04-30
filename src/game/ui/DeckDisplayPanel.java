@@ -1,71 +1,62 @@
 package ui;
 
 import cards.TrainCarCard;
-import decks.FaceUpDisplay;
-import decks.TrainCarDeck;
-import main.GameController;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.function.IntConsumer;
 
 public class DeckDisplayPanel extends JPanel {
 
-    TrainCarDeck trainCarDeck;
-    FaceUpDisplay faceUpDisplay;
-    GameController controller;
+    private TrainCarCard[] faceUpCards;
+    private boolean deckEmpty;
+    private final IntConsumer onFaceUpDisplayClick;
+    private final Runnable onTrainCarCardDeckClick;
+    private final Runnable onDestinationTicketDeckClick;
 
-    public DeckDisplayPanel(TrainCarDeck trainCarDeck, FaceUpDisplay faceUpDisplay, GameController controller) {
-        this.trainCarDeck = trainCarDeck;
-        this.faceUpDisplay = faceUpDisplay;
-        this.controller = controller;
-        this.setPreferredSize(new Dimension(1000,170));
+    public DeckDisplayPanel(
+            TrainCarCard[] faceUpCards,
+            boolean deckEmpty,
+            IntConsumer onFaceUpDisplayClick,
+            Runnable onTrainCarCardDeckClick,
+            Runnable onDestinationTicketDeckClick
+    ) {
+        this.setPreferredSize(new Dimension(1000, 170));
         this.setBackground(new Color(145, 177, 97));
-
-        TrainCarCard[] cards = faceUpDisplay.getVisibleCards();
-        faceUpDisplay.addListener(this::rebuild);
-        trainCarDeck.addListener(this::rebuild);
+        this.faceUpCards = faceUpCards;
+        this.deckEmpty = deckEmpty;
+        this.onFaceUpDisplayClick = onFaceUpDisplayClick;
+        this.onTrainCarCardDeckClick = onTrainCarCardDeckClick;
+        this.onDestinationTicketDeckClick = onDestinationTicketDeckClick;
         build();
     }
 
-    private void build() {
-        add(new JLabel("Deck"));
-        TrainCarCard[] cards = faceUpDisplay.getVisibleCards();
-        for (int i = 0; i < cards.length; i++) {
-            final int cardIndex = i;
-            if (cards[i] != null) {
-                add(new FaceUpCardComponent(
-                        cards[i],
-                        () -> {
-                            faceUpDisplay.drawCard(cardIndex);
-                            System.out.println(trainCarDeck.getSize());
-                        }
-                ));
-            }
-        }
-        if (!trainCarDeck.isEmpty()) {
-            add(new TrainCarDeckComponent(
-                    () -> {
-                        trainCarDeck.drawCard();
-                        System.out.println(trainCarDeck.getSize());
-                    }
-            ));
-        }
-
-        // Added button here in the deck panel for user to draw destination cards
-        JButton button = new JButton("Draw Destination Card");
-
-        add(button);
-        button.addActionListener(e -> {
-            System.out.println("i press draw dest button");
-            controller.drawDestinationTickets();});
-
-
-    }
-
-    private void rebuild() {
+    public void render(TrainCarCard[] faceUpCards, boolean deckEmpty) {
+        this.faceUpCards = faceUpCards;
+        this.deckEmpty = deckEmpty;
         removeAll();
         build();
         revalidate();
         repaint();
+    }
+
+    private void build() {
+        add(new JLabel("Deck"));
+        for (int i = 0; i < faceUpCards.length; i++) {
+            final int cardIndex = i;
+            if (faceUpCards[i] != null) {
+                add(new FaceUpCardComponent(
+                        faceUpCards[i],
+                        () -> onFaceUpDisplayClick.accept(cardIndex)
+                ));
+            }
+        }
+        if (!deckEmpty) {
+            add(new TrainCarDeckComponent(onTrainCarCardDeckClick));
+        }
+
+        JButton drawDest = new JButton("Draw Destination Card");
+        drawDest.addActionListener(e -> onDestinationTicketDeckClick.run());
+        add(drawDest);
     }
 }
