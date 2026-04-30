@@ -7,13 +7,14 @@ import board.BoardMap;
 import cards.TrainCarCard;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
-import interfaces.TicketChoiceHandler;
 import interfaces.listeners.BoardMapListener;
 import interfaces.listeners.FaceUpDisplayListener;
 import interfaces.listeners.PlayerListener;
 import interfaces.listeners.TrainCarDeckListener;
 import interfaces.listeners.TurnManagerListener;
 import ui.GameFrame;
+
+import javax.swing.*;
 
 public class GameController implements BoardMapListener,
                                        FaceUpDisplayListener,
@@ -22,16 +23,15 @@ public class GameController implements BoardMapListener,
                                        TurnManagerListener {
 
     private final Game game;
-    private final TicketChoiceHandler ticketChoiceHandler;
     private GameFrame gameFrame;
     private int turnCostUsed = 0;
     private static final int MAX_TURN_COST = 2;
 
 
 
-    public GameController(Game game, TicketChoiceHandler ticketChoiceHandler) {
+    public GameController(Game game) {
         this.game = game;
-        this.ticketChoiceHandler = ticketChoiceHandler;
+
     }
 
     public void attachFrame(GameFrame gameFrame) {
@@ -106,6 +106,7 @@ public class GameController implements BoardMapListener,
     public void endTurn(){
         turnCostUsed = 0;
         nextTurn();
+
     }
 
 
@@ -117,7 +118,15 @@ public class GameController implements BoardMapListener,
 
     @Override
     public void onTurnChange(Player currentPlayer) {
+
         gameFrame.getCardDisplayPanel().setPlayer(currentPlayer);
+        JOptionPane.showMessageDialog(
+                null,
+                currentPlayer.getName()+"'s turn!",
+                "Next Turn",
+                JOptionPane.INFORMATION_MESSAGE
+
+        );
     }
 
     @Override
