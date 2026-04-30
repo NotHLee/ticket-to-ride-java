@@ -2,12 +2,11 @@ package ui;
 
 import cards.TrainCarCard;
 import decks.FaceUpDisplay;
-import interfaces.listeners.FaceUpDisplayListener;
 
 import javax.swing.*;
 import java.util.function.IntConsumer;
 
-public class FaceUpDisplayPanel extends JPanel implements FaceUpDisplayListener {
+public class FaceUpDisplayPanel extends JPanel {
 
     private final FaceUpDisplay faceUpDisplay;
     private final IntConsumer onCardClicked;
@@ -15,12 +14,10 @@ public class FaceUpDisplayPanel extends JPanel implements FaceUpDisplayListener 
     public FaceUpDisplayPanel(FaceUpDisplay faceUpDisplay, IntConsumer onCardClicked) {
         this.faceUpDisplay = faceUpDisplay;
         this.onCardClicked = onCardClicked;
-        faceUpDisplay.addListener(this);
         rebuild();
     }
 
-    @Override
-    public void onFaceUpChange(FaceUpDisplay faceUpDisplay) {
+    public void refresh() {
         rebuild();
     }
 
