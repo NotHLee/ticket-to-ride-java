@@ -1,6 +1,12 @@
 package ui;
 
+import actors.Player;
+import board.City;
+import cards.DestinationTicketCard;
+import cards.TrainCarCard;
+import enums.TrainColour;
 import main.Game;
+import main.GameController;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,18 +23,18 @@ public class GameFrame extends JFrame {
         this.setLayout(new BorderLayout());
 
         //For now just the board
-
         boardPanel = new BoardPanel(game.getMaps());
         PlayerPanel playerPanel = new PlayerPanel();
-        CardDisplayPanel cardPanel = new CardDisplayPanel();
+        GameController controller = new GameController(game,new SwingChoiceHandler() );
+
+        CardDisplayPanel cardPanel = new CardDisplayPanel(game.getTurnManager());
         HeaderPanel header = new HeaderPanel();
-        DeckDisplayPanel deckDisplay = new DeckDisplayPanel();
+        DeckDisplayPanel deckDisplay = new DeckDisplayPanel(game.getTrainCarDeck(), game.getFaceUpDisplay(),controller);
         this.add(boardPanel,BorderLayout.CENTER);
         this.add(playerPanel,BorderLayout.WEST);
         this.add(cardPanel,BorderLayout.EAST);
         this.add(header,BorderLayout.NORTH);
         this.add(deckDisplay,BorderLayout.SOUTH);
-
 
         this.pack();
         this.setLocationRelativeTo(null);

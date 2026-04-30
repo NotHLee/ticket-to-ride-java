@@ -1,6 +1,9 @@
 package actors;
 
+import java.awt.*;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import board.Route;
 import cards.DestinationTicketCard;
@@ -11,33 +14,61 @@ public class Player {
     private String name;
     private TrainColour trainColour;
     private int trainCar;
-    private ArrayList<TrainCarCard> trainCarCards;
+    private Map<Color, Integer> trainCarCards;
     private ArrayList<DestinationTicketCard> destinationTicketCards;
     private ArrayList<Route> claimedRoute;
     private int score = 0;
 
+    private ArrayList<PlayerHandListener> listeners = new ArrayList<>();
 
 
     public Player(String name,TrainColour trainColor){
         this.name = name;
         this.trainColour = trainColor;
+        this.destinationTicketCards = new ArrayList<>();
+        this.trainCarCards = new HashMap<>();
+        this.claimedRoute = new ArrayList<>();
     }
+
+    public void addListener(PlayerHandListener listener){
+        listeners.add(listener);
+    }
+
+    private void notifyListeners(){
+        for (PlayerHandListener playerHandListener: listeners){
+            playerHandListener.onHandChanged();
+        }
+    }
+
+
 
     public void addScore(int score){
         this.score+= score;
     }
 
     public void addTrainCarCard(TrainCarCard card){
-        trainCarCards.add(card);
+        int amount = trainCarCards.getOrDefault(card.getColour(),0);
 
+        trainCarCards.put(card.getColour(),amount+1);
+        notifyListeners();
+
+    }
+
+    public Map<Color,Integer> getTrainCarCards(){
+        return trainCarCards;
     }
 
     public void removeTrainCarCard(TrainCarCard color, int amount){
 
+
+        notifyListeners();
+
     }
 
     public void addDestinationCard(DestinationTicketCard card){
+
         destinationTicketCards.add(card);
+        notifyListeners();
     }
 
     public void addClaimRoute(Route route){

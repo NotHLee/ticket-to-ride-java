@@ -1,0 +1,7 @@
+package main;
+
+import actors.Player;
+
+public interface TurnManagerListener {
+    void onTurnChange(Player currentPlayer);
+}
