@@ -4,20 +4,14 @@ import actions.DrawDestinationCardAction;
 import actors.Player;
 import board.BoardMap;
 import cards.TrainCarCard;
-import decks.FaceUpDisplay;
-import decks.TrainCarDeck;
 import interfaces.TicketChoiceHandler;
 import interfaces.listeners.BoardMapListener;
-import interfaces.listeners.FaceUpDisplayListener;
 import interfaces.listeners.PlayerListener;
-import interfaces.listeners.TrainCarDeckListener;
 import interfaces.listeners.TurnManagerListener;
 import ui.GameFrame;
 
 public class GameController implements BoardMapListener,
-                                       FaceUpDisplayListener,
                                        PlayerListener,
-                                       TrainCarDeckListener,
                                        TurnManagerListener {
 
     private final Game game;
@@ -33,8 +27,6 @@ public class GameController implements BoardMapListener,
         this.gameFrame = gameFrame;
 
         game.getTurnManager().addListener(this);
-        game.getTrainCarDeck().addListener(this);
-        game.getFaceUpDisplay().addListener(this);
         for (Player p : game.getPlayers()) {
             p.addListener(this);
         }
@@ -85,22 +77,6 @@ public class GameController implements BoardMapListener,
         if (player == game.getCurrentPlayer()) {
             gameFrame.getCardDisplayPanel().setPlayer(player);
         }
-    }
-
-    @Override
-    public void onDeckChange(TrainCarDeck deck) {
-        gameFrame.getDeckDisplayPanel().render(
-                game.getFaceUpDisplay().getVisibleCards(),
-                deck.isEmpty()
-        );
-    }
-
-    @Override
-    public void onFaceUpChange(FaceUpDisplay faceUpDisplay) {
-        gameFrame.getDeckDisplayPanel().render(
-                faceUpDisplay.getVisibleCards(),
-                game.getTrainCarDeck().isEmpty()
-        );
     }
 
     @Override
