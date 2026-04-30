@@ -62,7 +62,7 @@ public class GameInitializer {
             }
 
 
-            DrawDestinationCardAction action = new DrawDestinationCardAction(player,destDeck,new SwingChoiceHandler());
+            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck,new SwingChoiceHandler());
             action.execute(player);
         }
 
