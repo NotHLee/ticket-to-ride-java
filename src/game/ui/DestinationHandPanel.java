@@ -12,9 +12,14 @@ public class DestinationHandPanel extends JPanel {
 
     private Player player;
 
-    public DestinationHandPanel(){
+    public DestinationHandPanel(Runnable onDestinationClicked){
         this.setPreferredSize(new Dimension(300,480));
         this.setBorder(BorderFactory.createTitledBorder("Destination Tickets"));
+        JButton button = new JButton("Draw Destination ticket");
+        button.addActionListener(e -> onDestinationClicked.run());
+        button.setFocusable(false);
+        this.add(button);
+
     }
 
     public void setPlayer(Player player){
@@ -28,7 +33,7 @@ public class DestinationHandPanel extends JPanel {
 
         if (player == null) return;
 
-        int y = 20;
+        int y = 60;
         int cardWidth = 250;
         int cardX = (getWidth() - cardWidth)/2;
 
