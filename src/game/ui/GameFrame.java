@@ -23,8 +23,8 @@ public class GameFrame extends JFrame {
         cardDisplayPanel = new CardDisplayPanel();
         headerPanel = new HeaderPanel(controller::nextTurn);
         deckDisplayPanel = new DeckDisplayPanel(
-                game.getFaceUpDisplay().getVisibleCards(),
-                game.getTrainCarDeck().isEmpty(),
+                game.getFaceUpDisplay(),
+                game.getTrainCarDeck(),
                 controller::drawFaceUp,
                 controller::drawFromDeck,
                 controller::drawDestinationTickets
