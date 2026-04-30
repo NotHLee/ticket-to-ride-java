@@ -1,5 +1,9 @@
 package ui;
 
+import actions.DrawDestinationCardAction;
+import actions.DrawFaceUpCardAction;
+import actions.DrawFromDeckAction;
+import decks.FaceUpDisplay;
 import main.Game;
 import main.GameController;
 
@@ -23,11 +27,12 @@ public class GameFrame extends JFrame {
         cardDisplayPanel = new CardDisplayPanel();
         headerPanel = new HeaderPanel(controller::nextTurn);
         deckDisplayPanel = new DeckDisplayPanel(
-                game.getFaceUpDisplay().getVisibleCards(),
-                game.getTrainCarDeck().isEmpty(),
-                controller::drawFaceUp,
-                controller::drawFromDeck,
-                controller::drawDestinationTickets
+                game.getFaceUpDisplay(),
+                game.getTrainCarDeck(),
+                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(),cardIndex,1)),
+                () -> controller.execute(
+                        new DrawFromDeckAction(game.getTrainCarDeck(),1)),
+                ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2))
         );
 
         this.add(boardPanel, BorderLayout.CENTER);

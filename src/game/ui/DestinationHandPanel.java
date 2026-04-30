@@ -48,7 +48,7 @@ public class DestinationHandPanel extends JPanel {
            // g.drawString("-> "+ticket.getCityTwo().getName(),20,y+28);
 
             g.setColor(new Color(200,50,50));
-            g.setFont(new Font("Arial",Font.BOLD,14));
+            g.setFont(new Font("Arial",Font.BOLD,10));
             g.drawString(ticket.getPoints()+" pts",cardX+cardWidth-45,y+25);
             y+=50;
 

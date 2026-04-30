@@ -8,4 +8,6 @@ public abstract class Action {
 
     public abstract int execute(Player player);
 
+    public abstract int getTurnCost();
+
 }

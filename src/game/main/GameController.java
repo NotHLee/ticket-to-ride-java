@@ -1,9 +1,8 @@
 package main;
 
-import actions.DrawDestinationCardAction;
+import actions.Action;
 import actors.Player;
 import board.BoardMap;
-import cards.TrainCarCard;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
 import interfaces.TicketChoiceHandler;
@@ -23,6 +22,10 @@ public class GameController implements BoardMapListener,
     private final Game game;
     private final TicketChoiceHandler ticketChoiceHandler;
     private GameFrame gameFrame;
+    private int turnCostUsed = 0;
+    private static final int MAX_TURN_COST = 2;
+
+
 
     public GameController(Game game, TicketChoiceHandler ticketChoiceHandler) {
         this.game = game;
@@ -33,8 +36,8 @@ public class GameController implements BoardMapListener,
         this.gameFrame = gameFrame;
 
         game.getTurnManager().addListener(this);
-        game.getTrainCarDeck().addListener(this);
         game.getFaceUpDisplay().addListener(this);
+        game.getTrainCarDeck().addListener(this);
         for (Player p : game.getPlayers()) {
             p.addListener(this);
         }
@@ -42,32 +45,49 @@ public class GameController implements BoardMapListener,
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
     }
 
-    // ---- click handlers (views close over these) ----
+    // ---- single dispatcher (every action flows through here) ----
 
-    public void drawFaceUp(int cardIndex) {
-        TrainCarCard card = game.getFaceUpDisplay().drawCard(cardIndex);
-        if (card != null) {
-            game.getCurrentPlayer().addTrainCarCard(card);
+    public void execute(Action action) {
+        if (action == null) return;
+        if (turnCostUsed+action.getTurnCost()> MAX_TURN_COST){
+            return;
         }
-    }
 
-    public void drawFromDeck() {
-        if (game.getTrainCarDeck().isEmpty()) return;
-        TrainCarCard card = game.getTrainCarDeck().drawCard();
-        game.getCurrentPlayer().addTrainCarCard(card);
-    }
-
-    public void drawDestinationTickets() {
         Player player = game.getCurrentPlayer();
-        DrawDestinationCardAction action = new DrawDestinationCardAction(
-                player,
-                game.getDestTicketCardDeck(),
-                ticketChoiceHandler
-        );
-        if (action.validate(player)) {
-            action.execute(player);
+        if (!action.validate(player)) return;
+
+        action.execute(player);
+        turnCostUsed+= action.getTurnCost();
+        if(turnCostUsed>= MAX_TURN_COST){
+            endTurn();
         }
+
     }
+
+    // ---- click handlers (views close over these — each builds an Action) ----
+
+//    public void drawFaceUp(int cardIndex) {
+//
+//        execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(), cardIndex));
+//    }
+//
+//    public void drawFromDeck() {
+//
+//        execute(new DrawFromDeckAction(game.getTrainCarDeck()));
+//    }
+//
+//    public void drawDestinationTickets() {
+//        if(hasChosenAction) return;
+//        hasChosenAction= true;
+//        execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(), ticketChoiceHandler));
+//        endTurn();
+//    }
+
+    public void endTurn(){
+        turnCostUsed = 0;
+        nextTurn();
+    }
+
 
     public void nextTurn() {
         game.getTurnManager().nextTurn();
@@ -88,19 +108,13 @@ public class GameController implements BoardMapListener,
     }
 
     @Override
-    public void onDeckChange(TrainCarDeck deck) {
-        gameFrame.getDeckDisplayPanel().render(
-                game.getFaceUpDisplay().getVisibleCards(),
-                deck.isEmpty()
-        );
+    public void onFaceUpChange(FaceUpDisplay faceUpDisplay) {
+        gameFrame.getDeckDisplayPanel().getFaceUpDisplayPanel().refresh();
     }
 
     @Override
-    public void onFaceUpChange(FaceUpDisplay faceUpDisplay) {
-        gameFrame.getDeckDisplayPanel().render(
-                faceUpDisplay.getVisibleCards(),
-                game.getTrainCarDeck().isEmpty()
-        );
+    public void onDeckChange(TrainCarDeck deck) {
+        gameFrame.getDeckDisplayPanel().getTrainCarCardDeckPanel().refresh();
     }
 
     @Override
