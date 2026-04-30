@@ -32,7 +32,7 @@ public class LongestPathScoringStrategy implements ScoringStrategy {
 
 
         // get the player with largest longest path length
-        Player playerWithLongestPath = players.getFirst();
+        Player playerWithLongestPath = players.get(0);//players.getFirst();
 
         // return 10 points to player
         return Map.of(playerWithLongestPath, LONGEST_PATH_BONUS);

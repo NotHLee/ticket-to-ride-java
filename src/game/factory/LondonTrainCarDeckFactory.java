@@ -5,15 +5,15 @@ import decks.TrainCarDeck;
 import interfaces.TrainCarDeckFactory;
 
 import java.awt.*;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+import java.util.List;
 
 public class LondonTrainCarDeckFactory implements TrainCarDeckFactory {
 
     @Override
     public TrainCarDeck createDeck() {
 
-        TrainCarDeck deck = new TrainCarDeck();
+        List<TrainCarCard> cards = new ArrayList<>();
         // gray is always assumed to be locomotive
         // colors and amount that are in london map
         Map<Color, Integer> colorAmountMap = new HashMap<>();
@@ -30,9 +30,14 @@ public class LondonTrainCarDeckFactory implements TrainCarDeckFactory {
         // 12 cards for each colour
         colorAmountMap.forEach((color, amount) -> {
             for (int i = 0; i < amount; i++) {
-                deck.addCard(new TrainCarCard(color));
+                cards.add(new TrainCarCard(color));
             }
         });
+
+        // shuffle the cards
+        Collections.shuffle(cards);
+        TrainCarDeck deck = new TrainCarDeck();
+        deck.addCards(cards);
 
         return deck;
     }

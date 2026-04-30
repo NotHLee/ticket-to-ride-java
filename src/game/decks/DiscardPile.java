@@ -3,6 +3,7 @@ package decks;
 import cards.TrainCarCard;
 
 import java.util.ArrayList;
+import java.util.Collection;
 
 public class DiscardPile {
 
@@ -12,9 +13,17 @@ public class DiscardPile {
         this.cards = new ArrayList<>();
     }
 
-    public void add(TrainCarCard card){
-        cards.add(card);
+    public void addCard(TrainCarCard newCard) {
+        cards.add(newCard);
     }
 
-    // WHAT IS THE POINT OF THIS CLASS
+    public void addCards(Collection<TrainCarCard> newCards) {
+        cards.addAll(newCards);
+    }
+
+    public void replenish(TrainCarDeck deck) {
+        deck.addCards(cards);
+        cards.clear();
+    }
+    
 }

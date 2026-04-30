@@ -3,6 +3,7 @@ package actions;
 import actors.Player;
 import cards.DestinationTicketCard;
 import decks.DestinationTicketCardDeck;
+import interfaces.TicketChoiceHandler;
 
 import java.util.ArrayList;
 
@@ -10,10 +11,13 @@ public class DrawDestinationCardAction extends Action {
 
     private Player player;
     private DestinationTicketCardDeck deck;
+    private TicketChoiceHandler choiceHandler;
 
-    public DrawDestinationCardAction(Player player, DestinationTicketCardDeck deck){
+
+    public DrawDestinationCardAction(Player player, DestinationTicketCardDeck deck, TicketChoiceHandler handler){
         this.player = player;
         this.deck = deck;
+        this.choiceHandler = handler;
     }
 
     @Override
@@ -38,6 +42,21 @@ public class DrawDestinationCardAction extends Action {
                 player.addDestinationCard(drawn.get(0));
                 
             }else{
+                int drawCount = 3;
+                for (int i = 0; i < drawCount; i++){
+                    drawn.add(deck.draw());
+                }
+
+                ArrayList<DestinationTicketCard> kept = choiceHandler.chooseTickets(drawn,2);
+
+                for (int i=0; i<kept.size();i++){
+                    player.addDestinationCard(kept.get(i));
+                }
+
+                drawn.removeAll(kept);
+                for(int i=0; i<drawn.size();i++){
+                    deck.returnToBottom(drawn.get(i));
+                }
 
 
 
@@ -47,10 +66,7 @@ public class DrawDestinationCardAction extends Action {
 
 
             }
-            int drawCount = 3;
-            for (int i = 0; i < drawCount; i++){
-                drawn.add(deck.draw());
-            }
+
 
 
 
