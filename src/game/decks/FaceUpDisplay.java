@@ -1,6 +1,7 @@
 package decks;
 
 import cards.TrainCarCard;
+import interfaces.listeners.FaceUpDisplayListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,7 +45,7 @@ public class FaceUpDisplay {
     }
 
     private void notifyListeners() {
-        this.listeners.forEach(FaceUpDisplayListener::onFaceUpChange);
+        this.listeners.forEach(l -> l.onFaceUpChange(this));
     }
 
 }
