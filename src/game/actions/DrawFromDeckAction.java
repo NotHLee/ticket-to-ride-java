@@ -7,9 +7,12 @@ import decks.TrainCarDeck;
 public class DrawFromDeckAction extends Action {
 
     private final TrainCarDeck trainCarDeck;
+    private final int turnCost;
 
-    public DrawFromDeckAction(TrainCarDeck trainCarDeck) {
+    public DrawFromDeckAction(TrainCarDeck trainCarDeck, int turnCost) {
+
         this.trainCarDeck = trainCarDeck;
+        this.turnCost = turnCost;
     }
 
     @Override
@@ -22,5 +25,10 @@ public class DrawFromDeckAction extends Action {
         TrainCarCard card = trainCarDeck.drawCard();
         player.addTrainCarCard(card);
         return 0;
+    }
+
+    @Override
+    public int getTurnCost() {
+        return turnCost;
     }
 }

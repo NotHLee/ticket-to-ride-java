@@ -8,10 +8,12 @@ public class DrawFaceUpCardAction extends Action {
 
     private final FaceUpDisplay faceUpDisplay;
     private final int cardIndex;
+    private final int turnCost;
 
-    public DrawFaceUpCardAction(FaceUpDisplay faceUpDisplay, int cardIndex) {
+    public DrawFaceUpCardAction(FaceUpDisplay faceUpDisplay, int cardIndex, int turnCost) {
         this.faceUpDisplay = faceUpDisplay;
         this.cardIndex = cardIndex;
+        this.turnCost = turnCost;
     }
 
     @Override
@@ -27,5 +29,10 @@ public class DrawFaceUpCardAction extends Action {
         TrainCarCard card = faceUpDisplay.drawCard(cardIndex);
         player.addTrainCarCard(card);
         return 0;
+    }
+
+    @Override
+    public int getTurnCost() {
+        return turnCost;
     }
 }

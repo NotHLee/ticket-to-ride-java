@@ -11,10 +11,12 @@ public class DrawDestinationCardAction extends Action {
 
     private final DestinationTicketCardDeck deck;
     private final TicketChoiceHandler choiceHandler;
+    private final int turnCost;
 
-    public DrawDestinationCardAction(DestinationTicketCardDeck deck, TicketChoiceHandler choiceHandler) {
+    public DrawDestinationCardAction(DestinationTicketCardDeck deck, TicketChoiceHandler choiceHandler, int turnCost) {
         this.deck = deck;
         this.choiceHandler = choiceHandler;
+        this.turnCost = turnCost;
     }
 
     @Override
@@ -50,5 +52,10 @@ public class DrawDestinationCardAction extends Action {
         }
 
         return 0;
+    }
+
+    @Override
+    public int getTurnCost() {
+        return turnCost;
     }
 }
