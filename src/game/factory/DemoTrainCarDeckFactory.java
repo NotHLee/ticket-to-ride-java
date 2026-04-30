@@ -28,6 +28,11 @@ public class DemoTrainCarDeckFactory implements TrainCarDeckFactory {
                 cards.add(new TrainCarCard(color));
             }
         });
+        cards.add(new TrainCarCard(Color.GRAY, true));
+        cards.add(new TrainCarCard(Color.GRAY, true));
+        cards.add(new TrainCarCard(Color.GRAY, true));
+        cards.add(new TrainCarCard(Color.GRAY, true));
+        cards.add(new TrainCarCard(Color.GRAY, true));
 
         // shuffle the cards
         Collections.shuffle(cards);

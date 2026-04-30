@@ -1,8 +1,10 @@
 package main;
 
 import actions.Action;
+import actions.DrawFaceUpCardAction;
 import actors.Player;
 import board.BoardMap;
+import cards.TrainCarCard;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
 import interfaces.TicketChoiceHandler;
@@ -58,10 +60,28 @@ public class GameController implements BoardMapListener,
 
         action.execute(player);
         turnCostUsed+= action.getTurnCost();
-        if(turnCostUsed>= MAX_TURN_COST){
+        if (turnCostUsed >= MAX_TURN_COST || !hasAvailableMove()) {
             endTurn();
         }
+    }
 
+    private boolean hasAvailableMove() {
+        int remaining = MAX_TURN_COST - turnCostUsed;
+        if (remaining <= 0) return false;
+
+        for (TrainCarCard card : game.getFaceUpDisplay().getVisibleCards()) {
+            if (card == null) continue;
+            int cost = card.isLocomotive()
+                    ? DrawFaceUpCardAction.LOCOMOTIVE_DRAW_COST
+                    : DrawFaceUpCardAction.NON_LOCOMOTIVE_DRAW_COST;
+            if (cost <= remaining) return true;
+        }
+
+        if (!game.getTrainCarDeck().isEmpty() && remaining >= 1) return true;
+
+        if (turnCostUsed == 0 && !game.getDestTicketCardDeck().isEmpty() && remaining >= 2) return true;
+
+        return false;
     }
 
     // ---- click handlers (views close over these — each builds an Action) ----

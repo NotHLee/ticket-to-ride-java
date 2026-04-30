@@ -10,29 +10,26 @@ import java.util.List;
 
 public class LondonTrainCarDeckFactory implements TrainCarDeckFactory {
 
+    public static final int PER_COLOR_TRAIN_AMOUNT = 12;
+    public static final int LOCOMOTIVE_AMOUNT = 14;
+
     @Override
     public TrainCarDeck createDeck() {
 
         List<TrainCarCard> cards = new ArrayList<>();
-        // gray is always assumed to be locomotive
-        // colors and amount that are in london map
-        Map<Color, Integer> colorAmountMap = new HashMap<>();
-        colorAmountMap.put(Color.PINK, 12);
-        colorAmountMap.put(Color.WHITE, 12);
-        colorAmountMap.put(Color.BLUE, 12);
-        colorAmountMap.put(Color.YELLOW, 12);
-        colorAmountMap.put(Color.ORANGE, 12);
-        colorAmountMap.put(Color.BLACK, 12);
-        colorAmountMap.put(Color.RED, 12);
-        colorAmountMap.put(Color.GREEN, 12);
-        colorAmountMap.put(Color.GRAY, 14);
+        List<Color> trainColors = List.of(Color.PINK, Color.WHITE, Color.BLUE, Color.YELLOW, Color.ORANGE, Color.BLACK, Color.RED, Color.GREEN);
 
-        // 12 cards for each colour
-        colorAmountMap.forEach((color, amount) -> {
-            for (int i = 0; i < amount; i++) {
+        // 12 cards for every non-locomotive
+        trainColors.forEach(color -> {
+            for (int i = 0; i < PER_COLOR_TRAIN_AMOUNT; i++) {
                 cards.add(new TrainCarCard(color));
             }
         });
+
+        // 14 card for locomotives
+        for (int i = 0; i < LOCOMOTIVE_AMOUNT; i++) {
+            cards.add(new TrainCarCard(Color.GRAY, true));
+        }
 
         // shuffle the cards
         Collections.shuffle(cards);

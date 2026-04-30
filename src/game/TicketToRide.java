@@ -19,7 +19,7 @@ public class TicketToRide {
             GameInitializer init = new GameInitializer(
                     new LondonBoardMapFactory(),
                     new LondonDestinationsFactory(),
-                    new LondonTrainCarDeckFactory()
+                    new DemoTrainCarDeckFactory()
             );
             ArrayList<String> names = new ArrayList<>();
             names.add("Player 1");

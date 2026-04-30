@@ -29,7 +29,7 @@ public class GameFrame extends JFrame {
         deckDisplayPanel = new DeckDisplayPanel(
                 game.getFaceUpDisplay(),
                 game.getTrainCarDeck(),
-                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(),cardIndex,1)),
+                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(),cardIndex)),
                 () -> controller.execute(
                         new DrawFromDeckAction(game.getTrainCarDeck(),1)),
                 ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2))

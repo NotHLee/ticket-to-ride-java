@@ -15,7 +15,6 @@ public class TrainCarDeck {
     }
 
     public TrainCarCard drawCard() {
-        System.out.println(cards.size());
         TrainCarCard selectedCard = cards.remove();
         notifyListeners();
         return selectedCard;
