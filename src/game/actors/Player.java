@@ -41,8 +41,6 @@ public class Player {
         listeners.forEach(l -> l.onPlayerChange(this));
     }
 
-
-
     public void addScore(int score){
         this.score+= score;
     }
@@ -94,20 +92,12 @@ public class Player {
         return 0;
     }
 
-
-
-
     public int getTrainCardRemaining(){
         return trainCar;
     }
 
-
-
-
-
-
-
-
-
+    public String getName(){
+        return name;
+    }
 
 }
