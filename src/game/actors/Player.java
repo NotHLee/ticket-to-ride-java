@@ -22,12 +22,13 @@ public class Player {
     private ArrayList<PlayerHandListener> listeners = new ArrayList<>();
 
 
-    public Player(String name,TrainColour trainColor){
+    public Player(String name,TrainColour trainColor, int trainCar){
         this.name = name;
         this.trainColour = trainColor;
         this.destinationTicketCards = new ArrayList<>();
         this.trainCarCards = new HashMap<>();
         this.claimedRoute = new ArrayList<>();
+        this.trainColour = trainColor;
     }
 
     public void addListener(PlayerHandListener listener){

@@ -10,11 +10,12 @@ import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
-public class CardDisplayPanel extends JPanel implements TurnManagerListener {
+public class CardDisplayPanel extends JPanel implements TurnManagerListener, PlayerHandListener {
 
     private DestinationHandPanel destinationHandPanel;
     private CardHandPanel cardHandPanel;
     private TurnManager turnManager;
+    private Player player;
 
     public CardDisplayPanel(TurnManager turnManager){
         this.setPreferredSize(new Dimension(300,700));
@@ -22,6 +23,8 @@ public class CardDisplayPanel extends JPanel implements TurnManagerListener {
         JLabel label = new JLabel("Player Card information");
 
         this.turnManager = turnManager;
+        this.player = turnManager.getCurrentPlayer();
+        player.addListener(this);
         turnManager.addListener(this);
         destinationHandPanel = new DestinationHandPanel();
         cardHandPanel = new CardHandPanel();
@@ -46,5 +49,14 @@ public class CardDisplayPanel extends JPanel implements TurnManagerListener {
     public void onTurnChange(Player currentPlayer) {
         destinationHandPanel.setPlayer(currentPlayer);
         cardHandPanel.setPlayer(currentPlayer);
+    }
+
+    @Override
+    public void onHandChanged() {
+        destinationHandPanel.setPlayer(player);
+        cardHandPanel.setPlayer(player);
+
+
+
     }
 }
