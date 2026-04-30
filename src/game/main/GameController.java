@@ -1,9 +1,6 @@
 package main;
 
 import actions.Action;
-import actions.DrawDestinationCardAction;
-import actions.DrawFaceUpCardAction;
-import actions.DrawFromDeckAction;
 import actors.Player;
 import board.BoardMap;
 import decks.FaceUpDisplay;
@@ -25,6 +22,10 @@ public class GameController implements BoardMapListener,
     private final Game game;
     private final TicketChoiceHandler ticketChoiceHandler;
     private GameFrame gameFrame;
+    private int turnCostUsed = 0;
+    private static final int MAX_TURN_COST = 2;
+
+
 
     public GameController(Game game, TicketChoiceHandler ticketChoiceHandler) {
         this.game = game;
@@ -48,24 +49,45 @@ public class GameController implements BoardMapListener,
 
     public void execute(Action action) {
         if (action == null) return;
+        if (turnCostUsed+action.getTurnCost()> MAX_TURN_COST){
+            return;
+        }
+
         Player player = game.getCurrentPlayer();
         if (!action.validate(player)) return;
+
         action.execute(player);
+        turnCostUsed+= action.getTurnCost();
+        if(turnCostUsed>= MAX_TURN_COST){
+            endTurn();
+        }
+
     }
 
     // ---- click handlers (views close over these — each builds an Action) ----
 
-    public void drawFaceUp(int cardIndex) {
-        execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(), cardIndex));
+//    public void drawFaceUp(int cardIndex) {
+//
+//        execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(), cardIndex));
+//    }
+//
+//    public void drawFromDeck() {
+//
+//        execute(new DrawFromDeckAction(game.getTrainCarDeck()));
+//    }
+//
+//    public void drawDestinationTickets() {
+//        if(hasChosenAction) return;
+//        hasChosenAction= true;
+//        execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(), ticketChoiceHandler));
+//        endTurn();
+//    }
+
+    public void endTurn(){
+        turnCostUsed = 0;
+        nextTurn();
     }
 
-    public void drawFromDeck() {
-        execute(new DrawFromDeckAction(game.getTrainCarDeck()));
-    }
-
-    public void drawDestinationTickets() {
-        execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(), ticketChoiceHandler));
-    }
 
     public void nextTurn() {
         game.getTurnManager().nextTurn();
