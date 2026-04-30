@@ -25,8 +25,10 @@ public class GameFrame extends JFrame {
         //For now just the board
         boardPanel = new BoardPanel(game.getMaps());
         PlayerPanel playerPanel = new PlayerPanel();
-        Player l = new Player("ur mom", TrainColour.RED);
-        l.addDestinationCard(new DestinationTicketCard(new City(2,3," kl"),new City(2,3,"jb"),45));
+        //Player l = new Player("ur mom", TrainColour.RED);
+//        l.addDestinationCard(new DestinationTicketCard(new City(2,3," kl"),new City(2,3,"jb"),45));
+        Player l = game.getCurrentPlayer();
+
         l.addTrainCarCard(new TrainCarCard(Color.lightGray));
         l.addTrainCarCard(new TrainCarCard(Color.blue));
         l.addTrainCarCard(new TrainCarCard(Color.green));

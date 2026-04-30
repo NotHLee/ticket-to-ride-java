@@ -38,9 +38,9 @@ public class LondonDestinationsFactory implements DestinationDeckFactory {
         tickets.add(createDestinationTicket(boardMap,"Baker Street","St Paul's",9));
         tickets.add(createDestinationTicket(boardMap,"St Paul's","Big Ben",5));
         tickets.add(createDestinationTicket(boardMap,"King's Cross","Waterloo",8));
-        tickets.add(createDestinationTicket(boardMap,"Buckingham Place","British Museum",4));
-        tickets.add(createDestinationTicket(boardMap,"Buckingham Place","Tower of London",5));
-        tickets.add(createDestinationTicket(boardMap,"Buckingham Place","Globe Theatre",5));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Palace","British Museum",4));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Palace","Tower of London",5));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Palace","Globe Theatre",5));
         tickets.add(createDestinationTicket(boardMap,"Hyde Park","Globe Theatre",5));
         tickets.add(createDestinationTicket(boardMap,"Hyde Park","Elephant & Castle",5));
         tickets.add(createDestinationTicket(boardMap,"Waterloo","Brick Lane",4));
