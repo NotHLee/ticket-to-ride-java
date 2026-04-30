@@ -25,7 +25,7 @@ public class GameFrame extends JFrame {
         boardPanel = new BoardPanel(game.getMaps());
         playerPanel = new PlayerPanel();
         cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2)));
-        headerPanel = new HeaderPanel(controller::nextTurn);
+        headerPanel = new HeaderPanel();
         deckDisplayPanel = new DeckDisplayPanel(
                 game.getFaceUpDisplay(),
                 game.getTrainCarDeck(),

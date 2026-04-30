@@ -45,6 +45,7 @@ public class GameController implements BoardMapListener,
         }
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
+        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
     }
 
     // ---- single dispatcher (every action flows through here) ----
@@ -62,6 +63,8 @@ public class GameController implements BoardMapListener,
         turnCostUsed+= action.getTurnCost();
         if (turnCostUsed >= MAX_TURN_COST || !hasAvailableMove()) {
             endTurn();
+        } else {
+            gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
         }
     }
 
@@ -120,6 +123,7 @@ public class GameController implements BoardMapListener,
     public void onTurnChange(Player currentPlayer) {
 
         gameFrame.getCardDisplayPanel().setPlayer(currentPlayer);
+        gameFrame.getHeaderPanel().refresh(currentPlayer, turnCostUsed);
         JOptionPane.showMessageDialog(
                 null,
                 currentPlayer.getName()+"'s turn!",
