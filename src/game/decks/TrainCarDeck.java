@@ -1,6 +1,7 @@
 package decks;
 
 import cards.TrainCarCard;
+import interfaces.listeners.TrainCarDeckListener;
 
 import java.util.*;
 
@@ -36,7 +37,7 @@ public class TrainCarDeck {
     }
 
     public void notifyListeners() {
-        listeners.forEach(TrainCarDeckListener::onChange);
+        listeners.forEach(l -> l.onDeckChange(this));
     }
 
 }

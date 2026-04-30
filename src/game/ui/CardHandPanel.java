@@ -1,7 +1,6 @@
 package ui;
 
 import actors.Player;
-import main.TurnManagerListener;
 
 import javax.swing.*;
 import java.awt.*;
