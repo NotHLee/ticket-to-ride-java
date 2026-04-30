@@ -9,6 +9,8 @@ import board.Route;
 import cards.DestinationTicketCard;
 import cards.TrainCarCard;
 import enums.TrainColour;
+import interfaces.listeners.PlayerListener;
+
 public class Player {
 
     private String name;
@@ -19,7 +21,7 @@ public class Player {
     private ArrayList<Route> claimedRoute;
     private int score = 0;
 
-    private ArrayList<PlayerHandListener> listeners = new ArrayList<>();
+    private ArrayList<PlayerListener> listeners = new ArrayList<>();
 
 
     public Player(String name,TrainColour trainColor){
@@ -30,14 +32,12 @@ public class Player {
         this.claimedRoute = new ArrayList<>();
     }
 
-    public void addListener(PlayerHandListener listener){
+    public void addListener(PlayerListener listener){
         listeners.add(listener);
     }
 
     private void notifyListeners(){
-        for (PlayerHandListener playerHandListener: listeners){
-            playerHandListener.onHandChanged();
-        }
+        listeners.forEach(l -> l.onPlayerChange(this));
     }
 
 

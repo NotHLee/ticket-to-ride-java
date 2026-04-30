@@ -1,12 +1,14 @@
 package actions;
 
 import actors.Player;
+import cards.TrainCarCard;
 import decks.TrainCarDeck;
 
 
 public class DrawTrainCardAction extends Action {
 
-    private TrainCarDeck trainCarDeck;
+    private final TrainCarDeck trainCarDeck;
+    private Player player;
 
     public DrawTrainCardAction (TrainCarDeck trainCarDeck) {
         this.trainCarDeck = trainCarDeck;
@@ -18,10 +20,10 @@ public class DrawTrainCardAction extends Action {
     }
 
     @Override
-    public void execute(Player player) {
-
-
-
+    public int execute(Player player) {
+        TrainCarCard selectedCard = trainCarDeck.drawCard();
+        player.addTrainCarCard(selectedCard);
+        return 1;
     }
 
 }
