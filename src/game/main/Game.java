@@ -13,16 +13,19 @@ public class Game {
     private BoardMap maps;
     private TrainCarDeck trainCarDeck;
     private FaceUpDisplay faceUpDisplay;
+    private TurnManager turnManager;
     DestinationTicketCardDeck destTicketCardDeck;
 
     public Game(BoardMap maps, ArrayList<Player> players,
                 TrainCarDeck trainCarDeck,
                 FaceUpDisplay faceUpDisplay,
+                TurnManager turnManager,
                 DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
         this.players = players;
         this.trainCarDeck = trainCarDeck;
         this.faceUpDisplay = faceUpDisplay;
+        this.turnManager = turnManager;
         this.destTicketCardDeck = destTicketCardDeck;
     }
     public Game(){
@@ -45,13 +48,17 @@ public class Game {
         return this.faceUpDisplay;
     }
 
-    public ArrayList<Player> getPlayers(){
-        return players;
+    public TurnManager getTurnManager() {
+        return turnManager;
     }
 
     protected void processPlayerTurn(Player player){
-        // loop through all the actions the player can do
+        // notify the ui to update to current player's turn
+        // ui to notify is: HeaderPanel, CardHandPanel, DestinationHandPanel, PlayerPanel
+
+
     }
+
 
     public void run() {
         if (players.isEmpty())
