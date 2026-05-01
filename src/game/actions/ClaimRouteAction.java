@@ -19,29 +19,36 @@ public class ClaimRouteAction extends Action{
     private BoardMap map;
     private int turnCost;
     private ScoreManager scoreManager;
+    private int playerCount;
 
     public ClaimRouteAction(BoardMap map,
                             Route route, Map<CardColour,Integer> cardToSpend,
-                            DiscardPile discardPile, ScoreManager scoreManager, int turnCost){
+                            DiscardPile discardPile, ScoreManager scoreManager, int turnCost,
+                            int playerCount){
         this.route = route;
         this.cardToSpend = cardToSpend;
         this.discardPile = discardPile;
         this.map = map;
         this.turnCost = turnCost;
         this.scoreManager = scoreManager;
+        this.playerCount = playerCount;
     }
 
 
     @Override
     public boolean validate(Player player) {
 
-        if (route.isClaimed()) return false;
+        //if (route.isClaimed()) return false;
+
+        if (!route.getConnection().canBeClaimBy(player,playerCount)){
+            return false;
+        }
         int totalCards = 0;
         for (int count: cardToSpend.values()){
             totalCards += count;
         }
 
-        System.out.println(totalCards+ " "+ route.getLength());
+        //System.out.println(totalCards+ " "+ route.getLength());
 
         // check if the player got enough cards to claim
         if (totalCards != route.getLength()) return false;

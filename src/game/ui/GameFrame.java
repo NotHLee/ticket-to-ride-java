@@ -34,9 +34,10 @@ public class GameFrame extends JFrame {
 
             // Player cancelled
             if (cards == null) return;
+            System.out.println("erm suppose im clicking u");
 
 
-            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),new ScoreManager(),2));
+            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),new ScoreManager(),2,game.getPlayerCount()));
         });
 
         cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2)));

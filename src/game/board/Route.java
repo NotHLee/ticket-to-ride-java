@@ -60,5 +60,9 @@ public class Route {
         return claimedBy != null;
     }
 
+    public Connection getConnection(){
+        return connection;
+    }
+
 
 }
