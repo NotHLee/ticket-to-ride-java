@@ -37,11 +37,11 @@ public class GameFrame extends JFrame {
 
             controller.execute(new ClaimRouteAction(route,cards,game.getDiscardPile()));
         });
-        playerPanel = new PlayerPanel();
+
         cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2)));
 
         playerPanel = new PlayerPanel(game.getPlayers());
-        cardDisplayPanel = new CardDisplayPanel();
+
         headerPanel = new HeaderPanel(controller::nextTurn);
         deckDisplayPanel = new DeckDisplayPanel(
                 game.getFaceUpDisplay(),
