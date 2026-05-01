@@ -1,7 +1,8 @@
 package board;
 
 import actors.Player;
-import enums.RouteColour;
+
+import java.awt.*;
 
 public class Route {
 
@@ -9,13 +10,15 @@ public class Route {
     private City city2;
     private int length;
     private Player claimedBy;
-    private RouteColour colour;
+    private Color colour;
+    private boolean wild;
 
-    public Route(City city1, City city2, int length,RouteColour colour ) {
+    public Route(City city1, City city2, int length,Color colour,Boolean wild ) {
         this.city1 = city1;
         this.city2 = city2;
         this.length = length;
         this.colour = colour;
+        this.wild = wild;
     }
 
     public City getCity1() {
@@ -30,8 +33,14 @@ public class Route {
         return length;
     }
 
-    public RouteColour getColour() {
+    public Color getColour() {
         return colour;
+    }
+
+
+
+    public boolean isWild(){
+        return wild;
     }
 
     public void claim(Player player){

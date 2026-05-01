@@ -32,10 +32,6 @@ public class Player {
         this.trainCar = trainCar;
     }
 
-    public String getName() {
-        return name;
-    }
-
     public void addListener(PlayerListener listener){
         listeners.add(listener);
     }
@@ -43,8 +39,6 @@ public class Player {
     private void notifyListeners(){
         listeners.forEach(l -> l.onPlayerChange(this));
     }
-
-
 
     public void addScore(int score){
         this.score+= score;
@@ -56,10 +50,6 @@ public class Player {
         trainCarCards.put(card.getColour(),amount+1);
         notifyListeners();
 
-    }
-
-    public Map<CardColour,Integer> getTrainCarCards(){
-        return trainCarCards;
     }
 
     public void removeTrainCarCard(TrainCarCard color, int amount){
@@ -79,38 +69,47 @@ public class Player {
         claimedRoute.add(route);
     }
 
-    public ArrayList<Route> getClaimedRoutes(){
-        return claimedRoute;
+
+    // getters
+    public String getName(){
+        return name;
     }
+
+    public TrainColour getTrainColour(){
+        return trainColour;
+    }
+
+    public int getTrainCar(){ return trainCar; }
 
     public ArrayList<DestinationTicketCard> getDestinationTicketCards(){
         return destinationTicketCards;
     }
 
-    public int getScore() {
-        return score;
-
+    public Map<CardColour,Integer> getTrainCarCards(){
+        return trainCarCards;
     }
+
+    public int getTrainCardCardsCount(){
+        int totalCards = 0;
+        for (int count : trainCarCards.values()){
+            totalCards += count;
+        }
+        return totalCards;
+    }
+
+    public ArrayList<Route> getClaimedRoutes(){
+        return claimedRoute;
+    }
+
+    public int getScore() { return score; }
 
     public int getTrainCarCardByColour(TrainCarCard color){
         // not sure how are we going to store the train car cards for the player
         return 0;
     }
 
-
-
-
     public int getTrainCardRemaining(){
         return trainCar;
     }
-
-
-
-
-
-
-
-
-
 
 }

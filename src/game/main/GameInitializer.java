@@ -5,6 +5,7 @@ import actors.Player;
 import board.BoardMap;
 import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
+import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
 import enums.TrainColour;
@@ -68,12 +69,15 @@ public class GameInitializer {
         // create turn manager and register players
         TurnManager turnManager = new TurnManager(players);
 
+        DiscardPile discardPile = new DiscardPile();
+
         return new Game(
                 boardMap,
                 players,
                 trainCarDeck,
                 faceUpDisplay,
                 turnManager,
+                discardPile,
                 destDeck
         );
 
@@ -83,7 +87,8 @@ public class GameInitializer {
     }
 
     private ArrayList<Player> createPlayers(ArrayList<String> playerNames){
-        int trainCar = 15;
+        // TODO: this is hardcode, should change to factory
+        int trainCar = 17;
         ArrayList<Player> players = new ArrayList<>();
         TrainColour[] colors = TrainColour.values();
         if (playerNames.size()>colors.length){
@@ -92,12 +97,6 @@ public class GameInitializer {
         for (int i = 0; i<playerNames.size();i++){
             players.add(new Player(playerNames.get(i),colors[i], trainCar));
         }
-
-        // DEBUG:
-//        players.getFirst().addTrainCarCard(new TrainCarCard(Color.BLUE));
-//        players.getLast().addTrainCarCard(new TrainCarCard(Color.RED));
-//        players.get(0).addTrainCarCard(new TrainCarCard(Color.BLUE));
-//        players.get(0).addTrainCarCard(new TrainCarCard(Color.RED));
 
         return players;
     }

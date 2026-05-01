@@ -4,7 +4,6 @@ import actions.Action;
 import actions.DrawFaceUpCardAction;
 import actors.Player;
 import board.BoardMap;
-import cards.TrainCarCard;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
 import interfaces.listeners.BoardMapListener;
@@ -46,6 +45,7 @@ public class GameController implements BoardMapListener,
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
         gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
+        gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
     }
 
     // ---- single dispatcher (every action flows through here) ----
@@ -57,34 +57,20 @@ public class GameController implements BoardMapListener,
         }
 
         Player player = game.getCurrentPlayer();
-        if (!action.validate(player)) return;
+        if (!action.validate(player)) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Invalid Action selection!"
+            );
+            return;
+        }
 
         action.execute(player);
         turnCostUsed+= action.getTurnCost();
-        if (turnCostUsed >= MAX_TURN_COST || !hasAvailableMove()) {
+        if(turnCostUsed>= MAX_TURN_COST){
             endTurn();
-        } else {
-            gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
-        }
-    }
-
-    private boolean hasAvailableMove() {
-        int remaining = MAX_TURN_COST - turnCostUsed;
-        if (remaining <= 0) return false;
-
-        for (TrainCarCard card : game.getFaceUpDisplay().getVisibleCards()) {
-            if (card == null) continue;
-            int cost = card.isLocomotive()
-                    ? DrawFaceUpCardAction.LOCOMOTIVE_DRAW_COST
-                    : DrawFaceUpCardAction.NON_LOCOMOTIVE_DRAW_COST;
-            if (cost <= remaining) return true;
         }
 
-        if (!game.getTrainCarDeck().isEmpty() && remaining >= 1) return true;
-
-        if (turnCostUsed == 0 && !game.getDestTicketCardDeck().isEmpty() && remaining >= 2) return true;
-
-        return false;
     }
 
     // ---- click handlers (views close over these — each builds an Action) ----
@@ -123,7 +109,6 @@ public class GameController implements BoardMapListener,
     public void onTurnChange(Player currentPlayer) {
 
         gameFrame.getCardDisplayPanel().setPlayer(currentPlayer);
-        gameFrame.getHeaderPanel().refresh(currentPlayer, turnCostUsed);
         JOptionPane.showMessageDialog(
                 null,
                 currentPlayer.getName()+"'s turn!",
@@ -131,12 +116,14 @@ public class GameController implements BoardMapListener,
                 JOptionPane.INFORMATION_MESSAGE
 
         );
+        gameFrame.getPlayerPanel().setPlayer(currentPlayer);
     }
 
     @Override
     public void onPlayerChange(Player player) {
         if (player == game.getCurrentPlayer()) {
             gameFrame.getCardDisplayPanel().setPlayer(player);
+            gameFrame.getPlayerPanel().setPlayer(player);
         }
     }
 
