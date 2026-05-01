@@ -7,7 +7,7 @@ import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
 import decks.FaceUpDisplay;
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
 import enums.TrainColour;
 import interfaces.BoardMapFactory;
 import interfaces.DestinationDeckFactory;
@@ -22,6 +22,7 @@ public class GameInitializer {
     private final BoardMapFactory boardMapFactory;
     private final DestinationDeckFactory destinationDeckFactory;
     private final TrainCarDeckFactory trainCarDeckFactory;
+    public static final int INITIAL_DRAW_AMOUNT = 4;
 
     public GameInitializer(BoardMapFactory map,
                            DestinationDeckFactory destinationDeckFactory,
@@ -40,7 +41,6 @@ public class GameInitializer {
     }
 
     public Game createGame(ArrayList<String> playerNames){
-        int initialDraw = 4;
         // 1. Create board map
         BoardMap boardMap = boardMapFactory.createBoardMap();
 
@@ -48,36 +48,33 @@ public class GameInitializer {
         ArrayList<Player> players = createPlayers(playerNames);
 
         // 3. create the train card deck and shuffle
-        TrainCarDeck trainCarDeck = trainCarDeckFactory.createDeck();
+        TrainCarCardDeck trainCarCardDeck = trainCarDeckFactory.createDeck();
 
         // 4. create destinationTicketCard deck
         DestinationTicketCardDeck destDeck = destinationDeckFactory.createDeck(boardMap);
         for (int i = 0; i< players.size();i++){
 
             Player player = players.get(i);
-            for(int j= 0; j<initialDraw;j++){
-                TrainCarCard card = trainCarDeck.drawCard();
+            for(int j= 0; j < INITIAL_DRAW_AMOUNT; j++){
+                TrainCarCard card = trainCarCardDeck.drawCard();
                 player.addTrainCarCard(card);
-
             }
-
 
             DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck,new SwingChoiceHandler(),2);
             action.execute(player);
         }
 
-        FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarDeck);
+        FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck);
 
         // create turn manager and register players
         TurnManager turnManager = new TurnManager(players);
 
         DiscardPile discardPile = new DiscardPile();
 
-
         return new Game(
                 boardMap,
                 players,
-                trainCarDeck,
+                trainCarCardDeck,
                 faceUpDisplay,
                 turnManager,
                 discardPile,
@@ -90,6 +87,7 @@ public class GameInitializer {
     }
 
     private ArrayList<Player> createPlayers(ArrayList<String> playerNames){
+        // TODO: this is hardcode, should change to factory
         int trainCar = 17;
         ArrayList<Player> players = new ArrayList<>();
         TrainColour[] colors = TrainColour.values();
@@ -99,12 +97,6 @@ public class GameInitializer {
         for (int i = 0; i<playerNames.size();i++){
             players.add(new Player(playerNames.get(i),colors[i], trainCar));
         }
-
-        // DEBUG:
-//        players.getFirst().addTrainCarCard(new TrainCarCard(Color.BLUE));
-//        players.getLast().addTrainCarCard(new TrainCarCard(Color.RED));
-//        players.get(0).addTrainCarCard(new TrainCarCard(Color.BLUE));
-//        players.get(0).addTrainCarCard(new TrainCarCard(Color.RED));
 
         return players;
     }

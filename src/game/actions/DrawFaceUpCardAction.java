@@ -8,12 +8,17 @@ public class DrawFaceUpCardAction extends Action {
 
     private final FaceUpDisplay faceUpDisplay;
     private final int cardIndex;
-    private final int turnCost;
+    public static final int NON_LOCOMOTIVE_DRAW_COST = 1;
+    public static final int LOCOMOTIVE_DRAW_COST = 2;
 
-    public DrawFaceUpCardAction(FaceUpDisplay faceUpDisplay, int cardIndex, int turnCost) {
+    private final boolean targetIsLocomotive;
+
+    public DrawFaceUpCardAction(FaceUpDisplay faceUpDisplay, int cardIndex) {
         this.faceUpDisplay = faceUpDisplay;
         this.cardIndex = cardIndex;
-        this.turnCost = turnCost;
+        TrainCarCard[] visible = faceUpDisplay.getVisibleCards();
+        TrainCarCard card = (cardIndex >= 0 && cardIndex < visible.length) ? visible[cardIndex] : null;
+        this.targetIsLocomotive = card != null && card.isLocomotive();
     }
 
     @Override
@@ -28,11 +33,11 @@ public class DrawFaceUpCardAction extends Action {
     public int execute(Player player) {
         TrainCarCard card = faceUpDisplay.drawCard(cardIndex);
         player.addTrainCarCard(card);
-        return 0;
+        return getTurnCost();
     }
 
     @Override
     public int getTurnCost() {
-        return turnCost;
+        return targetIsLocomotive ? LOCOMOTIVE_DRAW_COST : NON_LOCOMOTIVE_DRAW_COST;
     }
 }

@@ -12,14 +12,25 @@ public class CardDisplayPanel extends JPanel {
 
     public CardDisplayPanel(Runnable onDestinationClicked) {
         this.setPreferredSize(new Dimension(300, 700));
-        this.setBackground(new Color(239, 239, 239));
+        this.setBackground(UITheme.PANEL_BG);
+        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        JLabel label = new JLabel("Player Card information");
+        JLabel label = new JLabel("Player Cards");
+        label.setFont(UITheme.HEADER_FONT);
+        label.setForeground(UITheme.ACCENT);
+        label.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         cardHandPanel = new CardHandPanel();
         destinationHandPanel = new DestinationHandPanel(onDestinationClicked);
 
+        cardHandPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        destinationHandPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         this.add(label);
+        this.add(Box.createVerticalStrut(8));
         this.add(cardHandPanel);
+        this.add(Box.createVerticalStrut(8));
         this.add(destinationHandPanel);
     }
 

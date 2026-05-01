@@ -4,7 +4,7 @@ import actions.Action;
 import actors.Player;
 import board.BoardMap;
 import decks.FaceUpDisplay;
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
 import interfaces.listeners.BoardMapListener;
 import interfaces.listeners.FaceUpDisplayListener;
 import interfaces.listeners.PlayerListener;
@@ -43,6 +43,7 @@ public class GameController implements BoardMapListener,
         }
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
+        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
         gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
     }
 
@@ -131,7 +132,7 @@ public class GameController implements BoardMapListener,
     }
 
     @Override
-    public void onDeckChange(TrainCarDeck deck) {
+    public void onDeckChange(TrainCarCardDeck deck) {
         gameFrame.getDeckDisplayPanel().getTrainCarCardDeckPanel().refresh();
     }
 

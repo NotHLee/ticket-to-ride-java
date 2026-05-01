@@ -1,37 +1,37 @@
 package factory;
 
 import cards.TrainCarCard;
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
+import enums.CardColour;
 import interfaces.TrainCarDeckFactory;
 
-import java.awt.*;
 import java.util.*;
 import java.util.List;
 
 public class DemoTrainCarDeckFactory implements TrainCarDeckFactory {
     @Override
-    public TrainCarDeck createDeck() {
+    public TrainCarCardDeck createDeck() {
 
         List<TrainCarCard> cards = new ArrayList<>();
-        // gray is always assumed to be locomotive
-        // colors and amount that are in london map
-        Map<Color, Integer> colorAmountMap = new HashMap<>();
-        colorAmountMap.put(Color.PINK, 2);
-        colorAmountMap.put(Color.WHITE, 2);
-        colorAmountMap.put(Color.BLUE, 2);
-        colorAmountMap.put(Color.YELLOW, 2);
-        colorAmountMap.put(Color.ORANGE, 2);
+        // colours and amount that are in london map
+        Map<CardColour, Integer> colourAmountMap = new HashMap<>();
+        colourAmountMap.put(CardColour.PINK, 2);
+        colourAmountMap.put(CardColour.WHITE, 2);
+        colourAmountMap.put(CardColour.BLUE, 2);
+        colourAmountMap.put(CardColour.YELLOW, 2);
+        colourAmountMap.put(CardColour.ORANGE, 2);
 
-        // 12 cards for each colour
-        colorAmountMap.forEach((color, amount) -> {
+        colourAmountMap.forEach((colour, amount) -> {
             for (int i = 0; i < amount; i++) {
-                cards.add(new TrainCarCard(color));
+                cards.add(new TrainCarCard(colour));
             }
         });
+        for (int i = 0; i < 5; i++) {
+            cards.add(new TrainCarCard(CardColour.LOCOMOTIVE));
+        }
 
-        // shuffle the cards
         Collections.shuffle(cards);
-        TrainCarDeck deck = new TrainCarDeck();
+        TrainCarCardDeck deck = new TrainCarCardDeck();
         deck.addCards(cards);
 
         return deck;

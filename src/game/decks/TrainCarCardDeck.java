@@ -5,17 +5,16 @@ import interfaces.listeners.TrainCarDeckListener;
 
 import java.util.*;
 
-public class TrainCarDeck {
+public class TrainCarCardDeck {
 
     public Queue<TrainCarCard> cards;
     public List<TrainCarDeckListener> listeners = new ArrayList<>();
 
-    public TrainCarDeck() {
+    public TrainCarCardDeck() {
         this.cards = new ArrayDeque<>();
     }
 
     public TrainCarCard drawCard() {
-        System.out.println(cards.size());
         TrainCarCard selectedCard = cards.remove();
         notifyListeners();
         return selectedCard;

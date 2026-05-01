@@ -3,6 +3,7 @@ package actions;
 import actors.Player;
 import board.Route;
 import decks.DiscardPile;
+import enums.CardColour;
 
 import java.awt.*;
 import java.util.Map;
@@ -33,7 +34,7 @@ public class ClaimRouteAction extends Action{
         // check if the player got enough cards to claim
         if (totalCards != route.getLength()) return false;
 
-        Map<Color, Integer> playerCards = player.getTrainCarCards();
+        Map<CardColour, Integer> playerCards = player.getTrainCarCards();
         for (Color color: cardToSpend.keySet()){
             int needed = cardToSpend.get(color);
             int owned = playerCards.getOrDefault(color,0);

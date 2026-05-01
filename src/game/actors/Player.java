@@ -1,6 +1,5 @@
 package actors;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -8,6 +7,7 @@ import java.util.Map;
 import board.Route;
 import cards.DestinationTicketCard;
 import cards.TrainCarCard;
+import enums.CardColour;
 import enums.TrainColour;
 import interfaces.listeners.PlayerListener;
 
@@ -16,21 +16,20 @@ public class Player {
     private String name;
     private TrainColour trainColour;
     private int trainCar;
-    private Map<Color, Integer> trainCarCards;
+    private Map<CardColour, Integer> trainCarCards;
     private ArrayList<DestinationTicketCard> destinationTicketCards;
     private ArrayList<Route> claimedRoute;
     private int score = 0;
 
     private ArrayList<PlayerListener> listeners = new ArrayList<>();
 
-
-    public Player(String name,TrainColour trainColour, int trainCar){
+    public Player(String name, TrainColour trainColor, int trainCar){
         this.name = name;
-        this.trainColour = trainColour;
-        this.trainCar = trainCar;
+        this.trainColour = trainColor;
         this.destinationTicketCards = new ArrayList<>();
         this.trainCarCards = new HashMap<>();
         this.claimedRoute = new ArrayList<>();
+        this.trainCar = trainCar;
     }
 
     public void addListener(PlayerListener listener){
@@ -72,7 +71,6 @@ public class Player {
 
 
     // getters
-
     public String getName(){
         return name;
     }
@@ -87,7 +85,7 @@ public class Player {
         return destinationTicketCards;
     }
 
-    public Map<Color,Integer> getTrainCarCards(){
+    public Map<CardColour,Integer> getTrainCarCards(){
         return trainCarCards;
     }
 

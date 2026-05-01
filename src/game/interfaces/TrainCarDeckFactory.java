@@ -1,8 +1,8 @@
 package interfaces;
 
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
 
 public interface TrainCarDeckFactory {
 
-    public TrainCarDeck createDeck();
+    public TrainCarCardDeck createDeck();
 }

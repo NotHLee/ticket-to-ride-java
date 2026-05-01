@@ -1,10 +1,10 @@
 package factory;
 
 import cards.TrainCarCard;
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
+import enums.CardColour;
 import interfaces.TrainCarDeckFactory;
 
-import java.awt.*;
 import java.util.*;
 import java.util.List;
 
@@ -12,33 +12,29 @@ public class LondonTrainCarDeckFactory implements TrainCarDeckFactory {
     public LondonTrainCarDeckFactory() {
     }
 
+    public static final int PER_COLOR_TRAIN_AMOUNT = 6;
+    public static final int LOCOMOTIVE_AMOUNT = 8;
+
     @Override
-    public TrainCarDeck createDeck() {
+    public TrainCarCardDeck createDeck() {
 
         List<TrainCarCard> cards = new ArrayList<>();
-        // gray is always assumed to be locomotive
-        // colors and amount that are in london map
-        Map<Color, Integer> colorAmountMap = new HashMap<>();
-        colorAmountMap.put(Color.PINK, 12);
-       // colorAmountMap.put(Color.WHITE, 12);
-        colorAmountMap.put(Color.BLUE, 12);
-        colorAmountMap.put(Color.YELLOW, 12);
-        colorAmountMap.put(Color.ORANGE, 12);
-        colorAmountMap.put(Color.BLACK, 12);
-       // colorAmountMap.put(Color.RED, 12);
-        colorAmountMap.put(Color.GREEN, 12);
-        colorAmountMap.put(Color.GRAY, 14);
+        List<CardColour> trainColours = List.of(
+                CardColour.PINK, CardColour.WHITE, CardColour.BLUE, CardColour.YELLOW,
+                CardColour.ORANGE, CardColour.BLACK, CardColour.RED, CardColour.GREEN);
 
-        // 12 cards for each colour
-        colorAmountMap.forEach((color, amount) -> {
-            for (int i = 0; i < amount; i++) {
-                cards.add(new TrainCarCard(color));
+        trainColours.forEach(colour -> {
+            for (int i = 0; i < PER_COLOR_TRAIN_AMOUNT; i++) {
+                cards.add(new TrainCarCard(colour));
             }
         });
 
-        // shuffle the cards
+        for (int i = 0; i < LOCOMOTIVE_AMOUNT; i++) {
+            cards.add(new TrainCarCard(CardColour.LOCOMOTIVE));
+        }
+
         Collections.shuffle(cards);
-        TrainCarDeck deck = new TrainCarDeck();
+        TrainCarCardDeck deck = new TrainCarCardDeck();
         deck.addCards(cards);
 
         return deck;
