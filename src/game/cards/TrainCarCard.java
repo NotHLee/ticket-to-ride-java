@@ -1,15 +1,20 @@
 package cards;
 
-import java.awt.*;
+import enums.CardColour;
 
 public class TrainCarCard {
-    private final Color color;
 
-    public TrainCarCard(Color colour) {
-        this.color = colour;
+    private final CardColour colour;
+
+    public TrainCarCard(CardColour colour) {
+        this.colour = colour;
     }
 
-    public Color getColour() {
-        return color;
+    public CardColour getColour() {
+        return colour;
+    }
+
+    public boolean isLocomotive() {
+        return colour == CardColour.LOCOMOTIVE;
     }
 }

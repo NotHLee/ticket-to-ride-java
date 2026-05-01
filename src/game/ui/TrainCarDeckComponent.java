@@ -11,14 +11,17 @@ public class TrainCarDeckComponent extends JLabel implements MouseListener{
     private final Runnable onClick;
 
     public TrainCarDeckComponent(Runnable onClick) {
+        super("DRAW", SwingConstants.CENTER);
         this.onClick = onClick;
-     //   super("?", SwingConstants.CENTER);
-        setPreferredSize(new Dimension(200, 300));
+        setPreferredSize(new Dimension(140, 190));
         setOpaque(true);
-        setBackground(Color.WHITE);
-        setForeground(Color.BLACK);
-        setBorder(new LineBorder(Color.BLACK, 2));
-        setFont(getFont().deriveFont(Font.BOLD, 80f));
+        setBackground(UITheme.ACCENT);
+        setForeground(UITheme.TEXT_LIGHT);
+        setBorder(new LineBorder(UITheme.ACCENT.darker(), 3));
+        setFont(new Font("Arial", Font.BOLD, 24));
+        setHorizontalAlignment(SwingConstants.CENTER);
+        setVerticalAlignment(SwingConstants.CENTER);
+        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         this.addMouseListener(this);
     }
 
@@ -39,11 +42,13 @@ public class TrainCarDeckComponent extends JLabel implements MouseListener{
 
     @Override
     public void mouseEntered(MouseEvent e) {
-
+        setBackground(UITheme.ACCENT_LIGHT);
+        setBorder(new LineBorder(UITheme.HIGHLIGHT, 3));
     }
 
     @Override
     public void mouseExited(MouseEvent e) {
-
+        setBackground(UITheme.ACCENT);
+        setBorder(new LineBorder(UITheme.ACCENT.darker(), 3));
     }
 }

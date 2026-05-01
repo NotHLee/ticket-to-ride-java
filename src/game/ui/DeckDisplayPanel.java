@@ -1,10 +1,7 @@
 package ui;
 
-import actions.DrawDestinationCardAction;
-import actions.DrawFromDeckAction;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
-import interfaces.TicketChoiceHandler;
 
 import javax.swing.*;
 import java.awt.*;
@@ -14,23 +11,27 @@ public class DeckDisplayPanel extends JPanel {
 
     private final FaceUpDisplayPanel faceUpDisplayPanel;
     private final TrainCarCardDeckPanel trainCarCardDeckPanel;
+
     public DeckDisplayPanel(FaceUpDisplay faceUpDisplay,
                             TrainCarDeck trainCarDeck,
-
                             IntConsumer onFaceUpClicked,
                             Runnable onDeckClicked) {
-        this.setPreferredSize(new Dimension(1000, 170));
-        this.setBackground(new Color(145, 177, 97));
+        this.setPreferredSize(new Dimension(1400, 260));
+        this.setBackground(UITheme.PANEL_BG);
+        this.setLayout(new BorderLayout(10, 0));
+        this.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
 
-
-
-        add(new JLabel("Deck"));
         faceUpDisplayPanel = new FaceUpDisplayPanel(faceUpDisplay, onFaceUpClicked);
+        faceUpDisplayPanel.setBorder(UITheme.titledBorder("Face Up Cards"));
+        faceUpDisplayPanel.setBackground(UITheme.PANEL_BG);
+
         trainCarCardDeckPanel = new TrainCarCardDeckPanel(trainCarDeck, onDeckClicked);
-        add(faceUpDisplayPanel);
-        add(trainCarCardDeckPanel);
+        trainCarCardDeckPanel.setBorder(UITheme.titledBorder("Draw Pile"));
+        trainCarCardDeckPanel.setBackground(UITheme.PANEL_BG);
+        trainCarCardDeckPanel.setPreferredSize(new Dimension(180, 240));
 
-
+        add(faceUpDisplayPanel, BorderLayout.CENTER);
+        add(trainCarCardDeckPanel, BorderLayout.EAST);
     }
 
     public FaceUpDisplayPanel getFaceUpDisplayPanel() {
@@ -38,7 +39,6 @@ public class DeckDisplayPanel extends JPanel {
     }
 
     public TrainCarCardDeckPanel getTrainCarCardDeckPanel() {
-
         return trainCarCardDeckPanel;
     }
 }

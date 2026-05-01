@@ -4,6 +4,7 @@ import actors.Player;
 import board.Route;
 import cards.TrainCarCard;
 
+import enums.CardColour;
 import interfaces.RouteChoiceHandler;
 
 import javax.swing.*;
@@ -24,7 +25,7 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-        Map<Color, Integer> hand = player.getTrainCarCards();
+        Map<CardColour, Integer> hand = player.getTrainCarCards();
 
         int[] colourCount = {0};
         int[] wildCount = {0};
@@ -38,9 +39,9 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
 
             colourPicker = new JComboBox<>();
 
-            for (Color c : hand.keySet()) {
+            for (CardColour c : hand.keySet()) {
                 //if (!c.equals(Color.GRAY)) {
-                    colourPicker.addItem(c);
+                    colourPicker.addItem(c.getColor());
                 //}
             }
 

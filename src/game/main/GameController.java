@@ -1,6 +1,7 @@
 package main;
 
 import actions.Action;
+import actions.DrawFaceUpCardAction;
 import actors.Player;
 import board.BoardMap;
 import decks.FaceUpDisplay;
@@ -43,6 +44,7 @@ public class GameController implements BoardMapListener,
         }
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
+        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
         gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
     }
 

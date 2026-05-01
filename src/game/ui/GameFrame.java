@@ -42,14 +42,13 @@ public class GameFrame extends JFrame {
 
         playerPanel = new PlayerPanel(game.getPlayers());
 
-        headerPanel = new HeaderPanel(controller::nextTurn);
+        headerPanel = new HeaderPanel();
         deckDisplayPanel = new DeckDisplayPanel(
                 game.getFaceUpDisplay(),
                 game.getTrainCarDeck(),
-                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(),cardIndex,1)),
-                () -> controller.execute(
-                        new DrawFromDeckAction(game.getTrainCarDeck(),1))
-        );
+                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(),cardIndex)),
+                () -> controller.execute(new DrawFromDeckAction(game.getTrainCarDeck(), 1))
+            );
 
         this.add(boardPanel, BorderLayout.CENTER);
         this.add(playerPanel, BorderLayout.WEST);
