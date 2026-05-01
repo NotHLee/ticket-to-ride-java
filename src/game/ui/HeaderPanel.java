@@ -11,11 +11,11 @@ public class HeaderPanel extends JPanel {
 
     public HeaderPanel() {
         this.setPreferredSize(new Dimension(300, 50));
-        this.setBackground(new Color(76, 104, 77));
+        this.setBackground(UITheme.ACCENT);
 
         statusLabel = new JLabel(" ");
-        statusLabel.setForeground(Color.WHITE);
-        statusLabel.setFont(statusLabel.getFont().deriveFont(Font.BOLD, 16f));
+        statusLabel.setForeground(UITheme.TEXT_LIGHT);
+        statusLabel.setFont(UITheme.HEADER_FONT);
         this.add(statusLabel);
     }
 

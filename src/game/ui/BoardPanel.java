@@ -19,7 +19,7 @@ public class BoardPanel extends JPanel{
         this.cities = map.getCities();
         this.routes = map.getRoutes();
         setPreferredSize(new Dimension(800,600));
-        setBackground(new Color(245,235,210));
+        setBackground(UITheme.BACKGROUND);
 
     }
 

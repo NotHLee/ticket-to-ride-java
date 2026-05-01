@@ -1,6 +1,7 @@
 package ui;
 
 import actors.Player;
+import cards.TrainCarCard;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,11 +12,11 @@ public class CardHandPanel extends JPanel {
     private Player player;
 
     public CardHandPanel(){
-        this.setPreferredSize(new Dimension(300,100));
-        this.setBorder(BorderFactory.createTitledBorder("Train Car Cards"));
+        this.setPreferredSize(new Dimension(280, 120));
+        this.setBackground(UITheme.PANEL_BG);
+        this.setBorder(UITheme.titledBorder("Train Car Cards"));
 
-        this.setLayout(new FlowLayout());
-
+        this.setLayout(new FlowLayout(FlowLayout.LEFT, 4, 4));
     }
 
     public void setPlayer(Player player){
@@ -24,12 +25,23 @@ public class CardHandPanel extends JPanel {
     }
 
     public JPanel createColorBox(Color color, int amount){
-        JPanel box = new JPanel();
-        box.setPreferredSize(new Dimension(30,30));
-        box.setBackground(color);
+        JPanel box = new JPanel(new BorderLayout());
+        box.setPreferredSize(new Dimension(60, 40));
+        box.setOpaque(false);
 
-       box.add(new JLabel(String.valueOf(amount)));
+        JLabel image = new JLabel(CardImages.load(TrainCarCard.imagePathFor(color), 60, 40));
+        image.setLayout(new BorderLayout());
 
+        JLabel count = new JLabel(String.valueOf(amount), SwingConstants.CENTER);
+        if (color == Color.WHITE) {
+            count.setForeground(Color.BLACK);
+        } else {
+            count.setForeground(Color.WHITE);
+        }
+        count.setFont(count.getFont().deriveFont(Font.BOLD, 14f));
+        image.add(count, BorderLayout.CENTER);
+
+        box.add(image, BorderLayout.CENTER);
         return box;
     }
 

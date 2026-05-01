@@ -13,11 +13,15 @@ public class DestinationHandPanel extends JPanel {
     private Player player;
 
     public DestinationHandPanel(Runnable onDestinationClicked){
-        this.setPreferredSize(new Dimension(300,480));
-        this.setBorder(BorderFactory.createTitledBorder("Destination Tickets"));
-        JButton button = new JButton("Draw Destination ticket");
+        this.setPreferredSize(new Dimension(280, 480));
+        this.setBackground(UITheme.PANEL_BG);
+        this.setBorder(UITheme.titledBorder("Destination Tickets"));
+        JButton button = new JButton("Draw Destination Ticket");
         button.addActionListener(e -> onDestinationClicked.run());
         button.setFocusable(false);
+        button.setBackground(UITheme.ACCENT);
+        button.setForeground(UITheme.TEXT_LIGHT);
+        button.setFont(UITheme.TITLE_FONT);
         this.add(button);
 
     }

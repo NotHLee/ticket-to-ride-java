@@ -8,11 +8,7 @@ public class PlayerPanel extends JPanel {
 
     public PlayerPanel(){
         this.setPreferredSize(new Dimension(300,700));
-        this.setBackground(new Color(180, 151, 78));
-
-
-
-
-
+        this.setBackground(UITheme.PANEL_BG);
+        this.setBorder(UITheme.titledBorder("Players"));
     }
 }
