@@ -38,6 +38,7 @@ public class GameController implements BoardMapListener,
         game.getTurnManager().addListener(this);
         game.getFaceUpDisplay().addListener(this);
         game.getTrainCarDeck().addListener(this);
+        game.getMaps().addListener(this);
         for (Player p : game.getPlayers()) {
             p.addListener(this);
         }
@@ -65,7 +66,9 @@ public class GameController implements BoardMapListener,
         }
 
         action.execute(player);
+
         turnCostUsed+= action.getTurnCost();
+        System.out.println(turnCostUsed);
         if(turnCostUsed>= MAX_TURN_COST){
             endTurn();
         }

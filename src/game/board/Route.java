@@ -1,6 +1,7 @@
 package board;
 
 import actors.Player;
+import enums.RouteColour;
 
 import java.awt.*;
 
@@ -10,10 +11,10 @@ public class Route {
     private City city2;
     private int length;
     private Player claimedBy;
-    private Color colour;
+    private RouteColour colour;
     private boolean wild;
 
-    public Route(City city1, City city2, int length,Color colour,Boolean wild ) {
+    public Route(City city1, City city2, int length, RouteColour colour, Boolean wild ) {
         this.city1 = city1;
         this.city2 = city2;
         this.length = length;
@@ -33,7 +34,7 @@ public class Route {
         return length;
     }
 
-    public Color getColour() {
+    public RouteColour getColour() {
         return colour;
     }
 
@@ -46,6 +47,10 @@ public class Route {
     public void claim(Player player){
         // should they do the checking here for the route?
         claimedBy = player;
+    }
+
+    public Player getClaimedBy() {
+        return claimedBy;
     }
 
     public boolean isClaimed(){

@@ -2,16 +2,13 @@ package ui;
 
 import actors.Player;
 import board.Route;
-import cards.TrainCarCard;
 
-import enums.CardColour;
+import enums.RouteColour;
 import interfaces.RouteChoiceHandler;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class SwingRouteChoiceHandler implements RouteChoiceHandler {
@@ -20,36 +17,35 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
     }
 
     @Override
-    public Map<Color, Integer> chooseCardsToSpend(Player player, Route route) {
+    public Map<RouteColour, Integer> chooseCardsToSpend(Player player, Route route) {
 
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-        Map<CardColour, Integer> hand = player.getTrainCarCards();
+        Map<RouteColour, Integer> hand = player.getTrainCarCards();
 
-        int[] colourCount = {0};
-        int[] wildCount = {0};
+        final int[] colourCount = {0};
+        final int[] wildCount = {0};
 
         // --- COLOUR SELECTION ---
-        JComboBox<Color> colourPicker = null;
-        Color chosenColour = route.getColour();
+        JComboBox<RouteColour> colourPicker;
 
         if (route.isWild()) {
-            // grey route → user picks colour
-
             colourPicker = new JComboBox<>();
+            // dont do string comparision TODO: logic not the best
+            Map<RouteColour, Integer> copyHand = new HashMap<>(hand);
+            copyHand.remove(RouteColour.GREY);
+            for (RouteColour c : copyHand.keySet()) {
 
-            for (CardColour c : hand.keySet()) {
-                //if (!c.equals(Color.GRAY)) {
-                    colourPicker.addItem(c.getColor());
-                //}
+                colourPicker.addItem(c);
+
             }
 
             panel.add(new JLabel("Choose colour:"));
             panel.add(colourPicker);
 
         } else {
-            // coloured route → fixed
+            colourPicker = null;
             panel.add(new JLabel("Colour: " + route.getColour()));
         }
 
@@ -69,13 +65,13 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
             }
         });
 
-        JComboBox<Color> finalColourPicker = colourPicker;
         plusC.addActionListener(e -> {
-            Color c = (finalColourPicker != null)
-                    ? (Color) finalColourPicker.getSelectedItem()
-                    : route.getColour();
+            RouteColour selected =
+                    (colourPicker != null && colourPicker.getSelectedIndex() >= 0)
+                            ? colourPicker.getItemAt(colourPicker.getSelectedIndex())
+                            : route.getColour();
 
-            int owned = hand.getOrDefault(c, 0);
+            int owned = hand.getOrDefault(selected, 0);
 
             if (colourCount[0] < owned) {
                 colourCount[0]++;
@@ -86,7 +82,6 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
         colourRow.add(minusC);
         colourRow.add(colourLabel);
         colourRow.add(plusC);
-
         panel.add(colourRow);
 
         // --- WILD COUNTER ---
@@ -96,7 +91,7 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
         JButton minusW = new JButton("-");
         JButton plusW = new JButton("+");
 
-        int wildOwned = hand.getOrDefault(Color.GRAY, 0);
+        int wildOwned = hand.getOrDefault(RouteColour.GREY, 0);
 
         minusW.addActionListener(e -> {
             if (wildCount[0] > 0) {
@@ -115,7 +110,6 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
         wildRow.add(minusW);
         wildRow.add(wildLabel);
         wildRow.add(plusW);
-
         panel.add(wildRow);
 
         // --- SHOW DIALOG ---
@@ -129,58 +123,23 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
         if (result != JOptionPane.OK_OPTION) return null;
 
         // --- BUILD RESULT ---
-        Map<Color, Integer> output = new HashMap<>();
+        Map<RouteColour, Integer> output = new HashMap<>();
 
-        Color finalColour = (route.getColour().equals(Color.GRAY))
-                ? (Color) colourPicker.getSelectedItem()
-                : route.getColour();
+        RouteColour finalColour =
+                route.isWild()
+                        ? (colourPicker != null && colourPicker.getSelectedIndex() >= 0
+                        ? colourPicker.getItemAt(colourPicker.getSelectedIndex())
+                        : null)
+                        : route.getColour();
 
-        if (colourCount[0] > 0) {
+        if (finalColour != null && colourCount[0] > 0) {
             output.put(finalColour, colourCount[0]);
         }
 
         if (wildCount[0] > 0) {
-            output.put(Color.GRAY, wildCount[0]);
+            output.put(RouteColour.GREY, wildCount[0]);
         }
 
         return output;
     }
-    private JPanel createCounter(String label, int max, int[] countHolder) {
-        JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JLabel countLabel = new JLabel("0");
-        JButton minus = new JButton("-");
-        JButton plus = new JButton("+");
-
-        minus.addActionListener(e -> {
-            if (countHolder[0] > 0) {
-                countHolder[0]--;
-                countLabel.setText(String.valueOf(countHolder[0]));
-            }
-        });
-
-        plus.addActionListener(e -> {
-            if (countHolder[0] < max) {
-                countHolder[0]++;
-                countLabel.setText(String.valueOf(countHolder[0]));
-            }
-        });
-
-        row.add(new JLabel(label + " (have " + max + "): "));
-        row.add(minus);
-        row.add(countLabel);
-        row.add(plus);
-        return row;
-    }
-
-    private String getColourName(Color colour) {
-        if (colour.equals(Color.BLUE)) return "BLUE";
-        if (colour.equals(Color.GREEN)) return "GREEN";
-        if (colour.equals(Color.BLACK)) return "BLACK";
-        if (colour.equals(Color.PINK)) return "PINK";
-        if (colour.equals(Color.YELLOW)) return "YELLOW";
-        if (colour.equals(Color.ORANGE)) return "ORANGE";
-        if (colour.equals(Color.GRAY)) return "WILD";
-        return "UNKNOWN";
-    }
-
 }
