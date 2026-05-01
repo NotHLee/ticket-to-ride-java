@@ -1,9 +1,7 @@
 package ui;
 
-import board.Route;
 import cards.TrainCarCard;
 import enums.CardColour;
-import enums.RouteColour;
 
 import javax.swing.ImageIcon;
 import java.awt.Image;
@@ -33,7 +31,7 @@ public final class CardImages {
         return icon;
     }
 
-    public static ImageIcon iconFor(RouteColour colour, int width, int height) {
+    public static ImageIcon iconFor(CardColour colour, int width, int height) {
         return load(pathFor(colour), width, height);
     }
 
@@ -41,7 +39,7 @@ public final class CardImages {
         return iconFor(card.getColour(), width, height);
     }
 
-    private static String pathFor(RouteColour colour) {
+    private static String pathFor(CardColour colour) {
         return IMAGE_DIR + colour.name().toLowerCase() + ".jpg";
     }
 }

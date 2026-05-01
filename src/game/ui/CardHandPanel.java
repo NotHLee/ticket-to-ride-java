@@ -1,9 +1,7 @@
 package ui;
 
 import actors.Player;
-import board.Route;
 import enums.CardColour;
-import enums.RouteColour;
 
 import javax.swing.*;
 import java.awt.*;
@@ -26,7 +24,7 @@ public class CardHandPanel extends JPanel {
         updateCards();
     }
 
-    public JPanel createColorBox(RouteColour colour, int amount){
+    public JPanel createColorBox(CardColour colour, int amount){
         JPanel box = new JPanel(new BorderLayout());
         box.setPreferredSize(new Dimension(60, 40));
         box.setOpaque(false);
@@ -50,9 +48,9 @@ public class CardHandPanel extends JPanel {
 
     public void updateCards(){
         removeAll();
-        Map<RouteColour,Integer> cards = player.getTrainCarCards();
+        Map<CardColour,Integer> cards = player.getTrainCarCards();
 
-        for(RouteColour colour: cards.keySet()){
+        for(CardColour colour: cards.keySet()){
             int amount =  cards.get(colour);
 
             JPanel box = createColorBox(colour,amount);

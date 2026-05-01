@@ -3,7 +3,7 @@ package ui;
 import actors.Player;
 import board.Route;
 
-import enums.RouteColour;
+import enums.CardColour;
 import interfaces.RouteChoiceHandler;
 
 import javax.swing.*;
@@ -17,25 +17,25 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
     }
 
     @Override
-    public Map<RouteColour, Integer> chooseCardsToSpend(Player player, Route route) {
+    public Map<CardColour, Integer> chooseCardsToSpend(Player player, Route route) {
 
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-        Map<RouteColour, Integer> hand = player.getTrainCarCards();
+        Map<CardColour, Integer> hand = player.getTrainCarCards();
 
         final int[] colourCount = {0};
         final int[] wildCount = {0};
 
         // --- COLOUR SELECTION ---
-        JComboBox<RouteColour> colourPicker;
+        JComboBox<CardColour> colourPicker;
 
         if (route.isWild()) {
             colourPicker = new JComboBox<>();
             // dont do string comparision TODO: logic not the best
-            Map<RouteColour, Integer> copyHand = new HashMap<>(hand);
-            copyHand.remove(RouteColour.GREY);
-            for (RouteColour c : copyHand.keySet()) {
+            Map<CardColour, Integer> copyHand = new HashMap<>(hand);
+            copyHand.remove(CardColour.GREY);
+            for (CardColour c : copyHand.keySet()) {
 
                 colourPicker.addItem(c);
 
@@ -66,7 +66,7 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
         });
 
         plusC.addActionListener(e -> {
-            RouteColour selected =
+            CardColour selected =
                     (colourPicker != null && colourPicker.getSelectedIndex() >= 0)
                             ? colourPicker.getItemAt(colourPicker.getSelectedIndex())
                             : route.getColour();
@@ -91,7 +91,7 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
         JButton minusW = new JButton("-");
         JButton plusW = new JButton("+");
 
-        int wildOwned = hand.getOrDefault(RouteColour.GREY, 0);
+        int wildOwned = hand.getOrDefault(CardColour.GREY, 0);
 
         minusW.addActionListener(e -> {
             if (wildCount[0] > 0) {
@@ -123,9 +123,9 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
         if (result != JOptionPane.OK_OPTION) return null;
 
         // --- BUILD RESULT ---
-        Map<RouteColour, Integer> output = new HashMap<>();
+        Map<CardColour, Integer> output = new HashMap<>();
 
-        RouteColour finalColour =
+        CardColour finalColour =
                 route.isWild()
                         ? (colourPicker != null && colourPicker.getSelectedIndex() >= 0
                         ? colourPicker.getItemAt(colourPicker.getSelectedIndex())
@@ -137,7 +137,7 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
         }
 
         if (wildCount[0] > 0) {
-            output.put(RouteColour.GREY, wildCount[0]);
+            output.put(CardColour.GREY, wildCount[0]);
         }
 
         return output;

@@ -4,8 +4,7 @@ import board.BoardMap;
 import board.City;
 import board.Route;
 
-import enums.RouteColour;
-import enums.TrainColour;
+import enums.CardColour;
 
 import javax.swing.*;
 import java.awt.*;
@@ -166,7 +165,7 @@ public class BoardPanel extends JPanel{
     public void drawRoutesSpaces(Graphics2D g, int x1, int y1,
                                  int x2, int y2, Route route){
         int spaces = route.getLength();
-        RouteColour routeColor = route.getColour();
+        CardColour routeColor = route.getColour();
         double dx = x2 - x1;
         double dy = y2 - y1;
         double totalLength = Math.sqrt(dx * dx + dy * dy);
