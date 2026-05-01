@@ -42,6 +42,24 @@ public class LongestPathScoringStrategy implements ScoringStrategy {
         return Map.of(playerWithLongestPath, LONGEST_PATH_BONUS);
     }
 
+
+    private int findLongestPath(List<Route> routes) {
+        int maxLength = 0;
+
+        Set<City> cities = new HashSet<>();
+
+        for (Route route : routes) {
+            cities.add(route.getCity1());
+            cities.add(route.getCity2());
+        }
+
+        for (City city : cities) {
+            maxLength = Math.max(maxLength, dfs(city, routes, new HashSet<>()));
+        }
+
+        return maxLength;
+    }
+
     private int dfs (City currentCity, List<Route> routes, Set<Route> visitedRoutes) {
 
         int maxLength = 0;
@@ -54,7 +72,7 @@ public class LongestPathScoringStrategy implements ScoringStrategy {
                  // route connects to current city
                  if (route.getCity1().equals(currentCity) || route.getCity2().equals(currentCity)) {
 
-                     //
+                     // mark route as visited
                      Set<Route> newVisitedRoutes = new HashSet<>(visitedRoutes);
                      newVisitedRoutes.add(route);
 
