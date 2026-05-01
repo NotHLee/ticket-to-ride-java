@@ -3,15 +3,13 @@ package enums;
 import java.awt.*;
 
 public enum CardColour {
-    BLACK(Color.BLACK),
-    BLUE(Color.BLUE),
-    GREEN(Color.GREEN),
-    ORANGE(Color.ORANGE),
-    PINK(Color.PINK),
-    RED(Color.RED),
-    WHITE(Color.WHITE),
-    YELLOW(Color.YELLOW),
-    LOCOMOTIVE(Color.GRAY);
+    BLUE(new Color(30, 80, 200)),
+    GREEN(new Color(30, 150, 30)),
+    YELLOW(new Color(220, 200, 30)),
+    BLACK(new Color(0, 0, 0)),
+    ORANGE(new Color(225, 165, 0)),
+    PINK(new Color(225, 192, 203)),
+    GREY(new Color(128, 128, 128));
 
     private final Color color;
 
