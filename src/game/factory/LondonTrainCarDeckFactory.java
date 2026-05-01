@@ -18,12 +18,12 @@ public class LondonTrainCarDeckFactory implements TrainCarDeckFactory {
         // colors and amount that are in london map
         Map<Color, Integer> colorAmountMap = new HashMap<>();
         colorAmountMap.put(Color.PINK, 12);
-        colorAmountMap.put(Color.WHITE, 12);
+       // colorAmountMap.put(Color.WHITE, 12);
         colorAmountMap.put(Color.BLUE, 12);
         colorAmountMap.put(Color.YELLOW, 12);
         colorAmountMap.put(Color.ORANGE, 12);
         colorAmountMap.put(Color.BLACK, 12);
-        colorAmountMap.put(Color.RED, 12);
+       // colorAmountMap.put(Color.RED, 12);
         colorAmountMap.put(Color.GREEN, 12);
         colorAmountMap.put(Color.GRAY, 14);
 
