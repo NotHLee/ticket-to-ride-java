@@ -9,6 +9,8 @@ import java.util.*;
 import java.util.List;
 
 public class LondonTrainCarDeckFactory implements TrainCarDeckFactory {
+    public LondonTrainCarDeckFactory() {
+    }
 
     @Override
     public TrainCarDeck createDeck() {
