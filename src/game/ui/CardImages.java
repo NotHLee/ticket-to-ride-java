@@ -1,5 +1,8 @@
 package ui;
 
+import cards.TrainCarCard;
+import enums.CardColour;
+
 import javax.swing.ImageIcon;
 import java.awt.Image;
 import java.net.URL;
@@ -8,6 +11,7 @@ import java.util.Map;
 
 public final class CardImages {
 
+    private static final String IMAGE_DIR = "/ui/images/";
     private static final Map<String, ImageIcon> CACHE = new HashMap<>();
 
     private CardImages() {}
@@ -25,5 +29,17 @@ public final class CardImages {
         ImageIcon icon = new ImageIcon(scaled);
         CACHE.put(key, icon);
         return icon;
+    }
+
+    public static ImageIcon iconFor(CardColour colour, int width, int height) {
+        return load(pathFor(colour), width, height);
+    }
+
+    public static ImageIcon iconFor(TrainCarCard card, int width, int height) {
+        return iconFor(card.getColour(), width, height);
+    }
+
+    private static String pathFor(CardColour colour) {
+        return IMAGE_DIR + colour.name().toLowerCase() + ".jpg";
     }
 }

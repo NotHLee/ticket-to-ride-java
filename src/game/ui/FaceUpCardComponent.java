@@ -17,7 +17,7 @@ public class FaceUpCardComponent extends JLabel implements MouseListener {
         this.card = card;
         this.onClick = onClick;
         this.setPreferredSize(new Dimension(width, height));
-        this.setIcon(CardImages.load(card.getImagePath(), width, height));
+        this.setIcon(CardImages.iconFor(card, width, height));
         this.setBorder(new LineBorder(UITheme.ACCENT, 2));
         this.setHorizontalAlignment(SwingConstants.CENTER);
         this.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));

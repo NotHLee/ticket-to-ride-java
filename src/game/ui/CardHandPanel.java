@@ -1,7 +1,7 @@
 package ui;
 
 import actors.Player;
-import cards.TrainCarCard;
+import enums.CardColour;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,16 +24,16 @@ public class CardHandPanel extends JPanel {
         updateCards();
     }
 
-    public JPanel createColorBox(Color color, int amount){
+    public JPanel createColorBox(CardColour colour, int amount){
         JPanel box = new JPanel(new BorderLayout());
         box.setPreferredSize(new Dimension(60, 40));
         box.setOpaque(false);
 
-        JLabel image = new JLabel(CardImages.load(TrainCarCard.imagePathFor(color), 60, 40));
+        JLabel image = new JLabel(CardImages.iconFor(colour, 60, 40));
         image.setLayout(new BorderLayout());
 
         JLabel count = new JLabel(String.valueOf(amount), SwingConstants.CENTER);
-        if (color == Color.WHITE) {
+        if (colour == CardColour.WHITE) {
             count.setForeground(Color.BLACK);
         } else {
             count.setForeground(Color.WHITE);
@@ -47,12 +47,12 @@ public class CardHandPanel extends JPanel {
 
     public void updateCards(){
         removeAll();
-        Map<Color,Integer> cards = player.getTrainCarCards();
+        Map<CardColour,Integer> cards = player.getTrainCarCards();
 
-        for(Color color: cards.keySet()){
-            int amount =  cards.get(color);
+        for(CardColour colour: cards.keySet()){
+            int amount =  cards.get(colour);
 
-            JPanel box = createColorBox(color,amount);
+            JPanel box = createColorBox(colour,amount);
 
             this.add(box);
 
