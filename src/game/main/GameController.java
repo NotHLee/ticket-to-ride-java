@@ -43,6 +43,7 @@ public class GameController implements BoardMapListener,
         }
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
+        gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
     }
 
     // ---- single dispatcher (every action flows through here) ----
@@ -113,12 +114,14 @@ public class GameController implements BoardMapListener,
                 JOptionPane.INFORMATION_MESSAGE
 
         );
+        gameFrame.getPlayerPanel().setPlayer(currentPlayer);
     }
 
     @Override
     public void onPlayerChange(Player player) {
         if (player == game.getCurrentPlayer()) {
             gameFrame.getCardDisplayPanel().setPlayer(player);
+            gameFrame.getPlayerPanel().setPlayer(player);
         }
     }
 
