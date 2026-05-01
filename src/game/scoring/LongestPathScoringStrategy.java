@@ -5,10 +5,7 @@ import board.BoardMap;
 import board.City;
 import board.Route;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Awards bonus points to the player with the longest continuous path of claimed routes.
@@ -33,13 +30,30 @@ public class LongestPathScoringStrategy implements ScoringStrategy {
     public Map<Player, Integer> calculateScores(List<Player> players) {
 
         // calculate each player's longest path length
+        int maxLength = 0;
 
+        List<Player> winners = new ArrayList<>(); // winner list
 
-        // get the player with largest longest path length
-        Player playerWithLongestPath = players.get(0);//players.getFirst();
+        for (Player player : players) {
+            int length = findLongestPath(player.getClaimedRoutes()); // find longest path length of each player
 
-        // return 10 points to player
-        return Map.of(playerWithLongestPath, LONGEST_PATH_BONUS);
+            if (length > maxLength) {
+                maxLength = length;
+                winners.clear();
+                winners.add(player);
+
+            } else if (length == maxLength) { // players have same longest path length
+                winners.add(player);
+            }
+        }
+
+        Map<Player, Integer> result = new HashMap<>();
+
+        for  (Player player : winners) {
+            result.put(player, LONGEST_PATH_BONUS);
+        }
+
+        return result;
     }
 
 
