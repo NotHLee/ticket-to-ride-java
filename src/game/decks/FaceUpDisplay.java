@@ -10,14 +10,14 @@ public class FaceUpDisplay {
 
     public static final int NUM_DISPLAY_CARDS = 5;
     private final TrainCarCard[] visibleCards;
-    private final TrainCarDeck trainCarDeck;
+    private final TrainCarCardDeck trainCarCardDeck;
     private final List<FaceUpDisplayListener> listeners = new ArrayList<>();
 
-    public FaceUpDisplay(TrainCarDeck trainCarDeck){
-        this.trainCarDeck = trainCarDeck;
+    public FaceUpDisplay(TrainCarCardDeck trainCarCardDeck){
+        this.trainCarCardDeck = trainCarCardDeck;
         this.visibleCards = new TrainCarCard[5];
         for (int i = 0; i < NUM_DISPLAY_CARDS; i++) {
-            visibleCards[i] = trainCarDeck.drawCard();
+            visibleCards[i] = trainCarCardDeck.drawCard();
         }
     }
 
@@ -27,8 +27,8 @@ public class FaceUpDisplay {
     public TrainCarCard drawCard(int cardIndex) {;
         TrainCarCard selectedCard = visibleCards[cardIndex];
 
-        if (!trainCarDeck.isEmpty()) {
-            visibleCards[cardIndex] = trainCarDeck.drawCard();
+        if (!trainCarCardDeck.isEmpty()) {
+            visibleCards[cardIndex] = trainCarCardDeck.drawCard();
         } else {
             visibleCards[cardIndex] = null;
         }

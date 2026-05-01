@@ -21,7 +21,7 @@ public class DiscardPile {
         cards.addAll(newCards);
     }
 
-    public void replenish(TrainCarDeck deck) {
+    public void replenish(TrainCarCardDeck deck) {
         deck.addCards(cards);
         cards.clear();
     }

@@ -1,7 +1,7 @@
 package ui;
 
 import decks.FaceUpDisplay;
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,7 +13,7 @@ public class DeckDisplayPanel extends JPanel {
     private final TrainCarCardDeckPanel trainCarCardDeckPanel;
 
     public DeckDisplayPanel(FaceUpDisplay faceUpDisplay,
-                            TrainCarDeck trainCarDeck,
+                            TrainCarCardDeck trainCarCardDeck,
                             IntConsumer onFaceUpClicked,
                             Runnable onDeckClicked) {
         this.setPreferredSize(new Dimension(1400, 260));
@@ -25,7 +25,7 @@ public class DeckDisplayPanel extends JPanel {
         faceUpDisplayPanel.setBorder(UITheme.titledBorder("Face Up Cards"));
         faceUpDisplayPanel.setBackground(UITheme.PANEL_BG);
 
-        trainCarCardDeckPanel = new TrainCarCardDeckPanel(trainCarDeck, onDeckClicked);
+        trainCarCardDeckPanel = new TrainCarCardDeckPanel(trainCarCardDeck, onDeckClicked);
         trainCarCardDeckPanel.setBorder(UITheme.titledBorder("Draw Pile"));
         trainCarCardDeckPanel.setBackground(UITheme.PANEL_BG);
         trainCarCardDeckPanel.setPreferredSize(new Dimension(180, 240));

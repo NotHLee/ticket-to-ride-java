@@ -1,11 +1,10 @@
 package main;
 
 import actions.Action;
-import actions.DrawFaceUpCardAction;
 import actors.Player;
 import board.BoardMap;
 import decks.FaceUpDisplay;
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
 import interfaces.listeners.BoardMapListener;
 import interfaces.listeners.FaceUpDisplayListener;
 import interfaces.listeners.PlayerListener;
@@ -133,7 +132,7 @@ public class GameController implements BoardMapListener,
     }
 
     @Override
-    public void onDeckChange(TrainCarDeck deck) {
+    public void onDeckChange(TrainCarCardDeck deck) {
         gameFrame.getDeckDisplayPanel().getTrainCarCardDeckPanel().refresh();
     }
 

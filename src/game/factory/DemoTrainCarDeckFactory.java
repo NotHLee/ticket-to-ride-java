@@ -1,7 +1,7 @@
 package factory;
 
 import cards.TrainCarCard;
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
 import enums.CardColour;
 import interfaces.TrainCarDeckFactory;
 
@@ -10,7 +10,7 @@ import java.util.List;
 
 public class DemoTrainCarDeckFactory implements TrainCarDeckFactory {
     @Override
-    public TrainCarDeck createDeck() {
+    public TrainCarCardDeck createDeck() {
 
         List<TrainCarCard> cards = new ArrayList<>();
         // colours and amount that are in london map
@@ -31,7 +31,7 @@ public class DemoTrainCarDeckFactory implements TrainCarDeckFactory {
         }
 
         Collections.shuffle(cards);
-        TrainCarDeck deck = new TrainCarDeck();
+        TrainCarCardDeck deck = new TrainCarCardDeck();
         deck.addCards(cards);
 
         return deck;

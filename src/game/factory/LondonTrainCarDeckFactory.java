@@ -1,7 +1,7 @@
 package factory;
 
 import cards.TrainCarCard;
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
 import enums.CardColour;
 import interfaces.TrainCarDeckFactory;
 
@@ -14,7 +14,7 @@ public class LondonTrainCarDeckFactory implements TrainCarDeckFactory {
     public static final int LOCOMOTIVE_AMOUNT = 8;
 
     @Override
-    public TrainCarDeck createDeck() {
+    public TrainCarCardDeck createDeck() {
 
         List<TrainCarCard> cards = new ArrayList<>();
         List<CardColour> trainColours = List.of(
@@ -32,7 +32,7 @@ public class LondonTrainCarDeckFactory implements TrainCarDeckFactory {
         }
 
         Collections.shuffle(cards);
-        TrainCarDeck deck = new TrainCarDeck();
+        TrainCarCardDeck deck = new TrainCarCardDeck();
         deck.addCards(cards);
 
         return deck;

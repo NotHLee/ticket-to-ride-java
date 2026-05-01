@@ -1,15 +1,15 @@
 package ui;
 
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
 
 import javax.swing.*;
 
 public class TrainCarCardDeckPanel extends JPanel {
 
-    private final TrainCarDeck deck;
+    private final TrainCarCardDeck deck;
     private final Runnable onDeckClicked;
 
-    public TrainCarCardDeckPanel(TrainCarDeck deck, Runnable onDeckClicked) {
+    public TrainCarCardDeckPanel(TrainCarCardDeck deck, Runnable onDeckClicked) {
         this.deck = deck;
         this.onDeckClicked = onDeckClicked;
         rebuild();

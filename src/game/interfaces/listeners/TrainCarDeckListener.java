@@ -1,8 +1,7 @@
 package interfaces.listeners;
 
-import decks.FaceUpDisplay;
-import decks.TrainCarDeck;
+import decks.TrainCarCardDeck;
 
 public interface TrainCarDeckListener {
-    void onDeckChange(TrainCarDeck deck);
+    void onDeckChange(TrainCarCardDeck deck);
 }
