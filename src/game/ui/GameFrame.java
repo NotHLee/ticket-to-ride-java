@@ -23,7 +23,7 @@ public class GameFrame extends JFrame {
         this.setLayout(new BorderLayout());
 
         boardPanel = new BoardPanel(game.getMaps());
-        playerPanel = new PlayerPanel();
+        playerPanel = new PlayerPanel(game.getPlayers());
         cardDisplayPanel = new CardDisplayPanel();
         headerPanel = new HeaderPanel(controller::nextTurn);
         deckDisplayPanel = new DeckDisplayPanel(
