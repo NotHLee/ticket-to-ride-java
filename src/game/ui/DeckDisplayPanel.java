@@ -18,8 +18,7 @@ public class DeckDisplayPanel extends JPanel {
                             TrainCarDeck trainCarDeck,
 
                             IntConsumer onFaceUpClicked,
-                            Runnable onDeckClicked,
-                            Runnable onDestinationClicked) {
+                            Runnable onDeckClicked) {
         this.setPreferredSize(new Dimension(1000, 170));
         this.setBackground(new Color(145, 177, 97));
 
@@ -31,9 +30,7 @@ public class DeckDisplayPanel extends JPanel {
         add(faceUpDisplayPanel);
         add(trainCarCardDeckPanel);
 
-        JButton drawDest = new JButton("Draw Destination Card");
-        drawDest.addActionListener(e -> onDestinationClicked.run());
-        add(drawDest);
+
     }
 
     public FaceUpDisplayPanel getFaceUpDisplayPanel() {

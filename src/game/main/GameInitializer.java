@@ -5,6 +5,7 @@ import actors.Player;
 import board.BoardMap;
 import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
+import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
 import enums.TrainColour;
@@ -14,7 +15,6 @@ import interfaces.TrainCarDeckFactory;
 import ui.GameFrame;
 import ui.SwingChoiceHandler;
 
-import java.awt.*;
 import java.util.ArrayList;
 
 public class GameInitializer {
@@ -33,7 +33,7 @@ public class GameInitializer {
 
     public GameFrame createApp(ArrayList<String> playerNames) {
         Game game = createGame(playerNames);
-        GameController controller = new GameController(game, new SwingChoiceHandler());
+        GameController controller = new GameController(game);
         GameFrame frame = new GameFrame(game, controller);
         controller.attachFrame(frame);
         return frame;
@@ -71,6 +71,8 @@ public class GameInitializer {
         // create turn manager and register players
         TurnManager turnManager = new TurnManager(players);
 
+        DiscardPile discardPile = new DiscardPile();
+
 
         return new Game(
                 boardMap,
@@ -78,6 +80,7 @@ public class GameInitializer {
                 trainCarDeck,
                 faceUpDisplay,
                 turnManager,
+                discardPile,
                 destDeck
         );
 
@@ -87,7 +90,7 @@ public class GameInitializer {
     }
 
     private ArrayList<Player> createPlayers(ArrayList<String> playerNames){
-        int trainCar = 15;
+        int trainCar = 17;
         ArrayList<Player> players = new ArrayList<>();
         TrainColour[] colors = TrainColour.values();
         if (playerNames.size()>colors.length){

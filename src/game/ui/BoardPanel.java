@@ -2,12 +2,16 @@ package ui;
 import board.BoardMap;
 import board.City;
 import board.Route;
-import enums.RouteColour;
+
 import enums.TrainColour;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.Color;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import java.util.function.Consumer;
 
 
 public class BoardPanel extends JPanel{
@@ -15,11 +19,60 @@ public class BoardPanel extends JPanel{
     private ArrayList<City> cities;
     private ArrayList<Route> routes;
 
-    public BoardPanel(BoardMap map){
+
+
+    public BoardPanel(BoardMap map, Consumer<Route> routeClickHandler){
         this.cities = map.getCities();
         this.routes = map.getRoutes();
         setPreferredSize(new Dimension(800,600));
         setBackground(new Color(245,235,210));
+
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+
+                Route clicked = getRouteAtPoint(e.getX(),e.getY());
+                System.out.println(clicked);
+                if(clicked != null && ! clicked.isClaimed()){
+                    routeClickHandler.accept(clicked);
+                }
+            }
+        });
+
+
+    }
+
+    private Route getRouteAtPoint(int mouseX, int mouseY){
+        for (Route route: routes){
+            int x1 = route.getCity1().getX();
+            int y1 = route.getCity1().getY();
+            int x2 = route.getCity2().getX();
+            int y2 = route.getCity2().getY();
+
+            double distance = distanceToLine(mouseX, mouseY,x1,y1,x2,y2);
+            if (distance<15){
+                return route;
+            }
+
+        }
+        return null;
+    }
+
+    private double distanceToLine(int px, int py, int x1, int y1, int x2, int y2){
+        double dx = x2 - x1;
+        double dy = y2 - y1;
+        double lengthSq = dx * dx + dy * dy;
+
+        // Project point onto line segment
+
+        double t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lengthSq));
+
+        double closestX = x1 + t * dx;
+        double closestY = y1 + t * dy;
+
+        double distX = px - closestX;
+        double distY = py - closestY;
+        return Math.sqrt(distX * distX + distY * distY);
 
     }
 
@@ -62,6 +115,7 @@ public class BoardPanel extends JPanel{
 
             // Background for text readability
             int labelY = y - radius - 5;
+
             g.setColor(new Color(245, 235, 210, 200));  // semi-transparent bg
             g.fillRect(x - textWidth / 2 - 2, labelY - 10, textWidth + 4, 13);
 
@@ -89,7 +143,7 @@ public class BoardPanel extends JPanel{
                 int offsetX = (int) (-dy/len * offset);
                 int offsetY = (int) (dx / len * offset);
 
-                x1 += offset;
+                x1 += offsetX;
                 y1 += offsetY;
                 x2 += offsetX;
                 y2 += offsetY;
@@ -108,7 +162,7 @@ public class BoardPanel extends JPanel{
     public void drawRoutesSpaces(Graphics2D g, int x1, int y1,
                                  int x2, int y2, Route route){
         int spaces = route.getLength();
-        Color routeColor = getRouteAwtColor(route.getColour());
+        Color routeColor = route.getColour();
         double dx = x2 - x1;
         double dy = y2 - y1;
         double totalLength = Math.sqrt(dx * dx + dy * dy);
@@ -189,18 +243,18 @@ public class BoardPanel extends JPanel{
     // =====================================================
     // COLOUR MAPPINGS
     // =====================================================
-    private Color getRouteAwtColor(RouteColour color) {
-        switch (color) {
-            case BLUE:   return new Color(50, 100, 200);
-            case GREEN:  return new Color(50, 150, 50);
-            case BLACK:  return new Color(40, 40, 40);
-            case PINK:   return new Color(220, 100, 150);
-            case YELLOW: return new Color(220, 200, 50);
-            case ORANGE: return new Color(230, 140, 30);
-            case GREY:   return new Color(160, 160, 160);
-            default:     return Color.GRAY;
-        }
-    }
+//    private Color getRouteAwtColor(RouteColour color) {
+//        switch (color) {
+//            case BLUE:   return new Color(50, 100, 200);
+//            case GREEN:  return new Color(50, 150, 50);
+//            case BLACK:  return new Color(40, 40, 40);
+//            case PINK:   return new Color(220, 100, 150);
+//            case YELLOW: return new Color(220, 200, 50);
+//            case ORANGE: return new Color(230, 140, 30);
+//            case GREY:   return new Color(160, 160, 160);
+//            default:     return Color.GRAY;
+//        }
+//    }
 
     private Color getPlayerAwtColor(TrainColour color) {
         switch (color) {

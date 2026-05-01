@@ -1,14 +1,16 @@
 package ui;
 
+import actions.ClaimRouteAction;
 import actions.DrawDestinationCardAction;
 import actions.DrawFaceUpCardAction;
 import actions.DrawFromDeckAction;
-import decks.FaceUpDisplay;
+import interfaces.RouteChoiceHandler;
 import main.Game;
 import main.GameController;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Map;
 
 public class GameFrame extends JFrame {
     private final BoardPanel boardPanel;
@@ -22,17 +24,31 @@ public class GameFrame extends JFrame {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLayout(new BorderLayout());
 
-        boardPanel = new BoardPanel(game.getMaps());
+        boardPanel = new BoardPanel(game.getMaps(), (route) -> {
+            // Player clicked a route
+            RouteChoiceHandler routeHandler = new SwingRouteChoiceHandler();
+            Map<Color, Integer> cards = routeHandler.chooseCardsToSpend(
+                    game.getCurrentPlayer(), route
+            );
+
+            // Player cancelled
+            if (cards == null) return;
+
+
+            controller.execute(new ClaimRouteAction(route,cards,game.getDiscardPile()));
+        });
+
+        cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2)));
+
         playerPanel = new PlayerPanel(game.getPlayers());
-        cardDisplayPanel = new CardDisplayPanel();
+
         headerPanel = new HeaderPanel(controller::nextTurn);
         deckDisplayPanel = new DeckDisplayPanel(
                 game.getFaceUpDisplay(),
                 game.getTrainCarDeck(),
                 (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(),cardIndex,1)),
                 () -> controller.execute(
-                        new DrawFromDeckAction(game.getTrainCarDeck(),1)),
-                ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2))
+                        new DrawFromDeckAction(game.getTrainCarDeck(),1))
         );
 
         this.add(boardPanel, BorderLayout.CENTER);
