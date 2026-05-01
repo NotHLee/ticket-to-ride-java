@@ -54,7 +54,13 @@ public class GameController implements BoardMapListener,
         }
 
         Player player = game.getCurrentPlayer();
-        if (!action.validate(player)) return;
+        if (!action.validate(player)) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Invalid Action selection!"
+            );
+            return;
+        }
 
         action.execute(player);
         turnCostUsed+= action.getTurnCost();

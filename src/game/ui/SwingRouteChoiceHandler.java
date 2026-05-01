@@ -20,121 +20,130 @@ public class SwingRouteChoiceHandler implements RouteChoiceHandler {
 
     @Override
     public Map<Color, Integer> chooseCardsToSpend(Player player, Route route) {
+
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-        panel.add(new JLabel("Route: " + route.getCity1().getName()
-                + " → " + route.getCity2().getName()));
-        panel.add(new JLabel("Length: " + route.getLength()));
-        panel.add(new JLabel("───────────────"));
-
-        Map<Color, Integer> cardCounts = player.getTrainCarCards();
-        int wildOwned = cardCounts.getOrDefault(Color.GRAY, 0);
+        Map<Color, Integer> hand = player.getTrainCarCards();
 
         int[] colourCount = {0};
         int[] wildCount = {0};
 
-        if (Color.GRAY == route.getColour()) {
-            // Grey route — dropdown with color names
-            panel.add(new JLabel("Choose colour to use:"));
+        // --- COLOUR SELECTION ---
+        JComboBox<Color> colourPicker = null;
+        Color chosenColour = route.getColour();
 
-            ArrayList<Color> available = new ArrayList<>();
-            for (Color colour : cardCounts.keySet()) {
-                if (!colour.equals(Color.GRAY) && cardCounts.get(colour) > 0) {
-                    available.add(colour);
-                }
+        if (route.isWild()) {
+            // grey route → user picks colour
+
+            colourPicker = new JComboBox<>();
+
+            for (Color c : hand.keySet()) {
+                //if (!c.equals(Color.GRAY)) {
+                    colourPicker.addItem(c);
+                //}
             }
 
-            String[] colourNames = new String[available.size()];
-            for (int i = 0; i < available.size(); i++) {
-                colourNames[i] = getColourName(available.get(i));
-            }
-
-            JComboBox<String> colourPicker = new JComboBox<>(colourNames);
+            panel.add(new JLabel("Choose colour:"));
             panel.add(colourPicker);
-            panel.add(new JLabel("───────────────"));
-
-            int initialOwned = available.isEmpty() ? 0 : cardCounts.getOrDefault(available.get(0), 0);
-            JPanel colourCounterPanel = createCounter(colourNames.length > 0 ? colourNames[0] : "None", initialOwned, colourCount);
-            panel.add(colourCounterPanel);
-            panel.add(createCounter("WILD", wildOwned, wildCount));
-
-            colourPicker.addActionListener(e -> {
-                int selectedIndex = colourPicker.getSelectedIndex();
-                Color selected = available.get(selectedIndex);
-                int owned = cardCounts.getOrDefault(selected, 0);
-                colourCount[0] = 0;
-
-                colourCounterPanel.removeAll();
-                JLabel label = new JLabel(colourNames[selectedIndex] + " (have " + owned + "): ");
-                JLabel countLabel = new JLabel("0");
-                JButton minus = new JButton("-");
-                JButton plus = new JButton("+");
-
-                minus.addActionListener(ev -> {
-                    if (colourCount[0] > 0) {
-                        colourCount[0]--;
-                        countLabel.setText(String.valueOf(colourCount[0]));
-                    }
-                });
-
-                plus.addActionListener(ev -> {
-                    if (colourCount[0] < owned) {
-                        colourCount[0]++;
-                        countLabel.setText(String.valueOf(colourCount[0]));
-                    }
-                });
-
-                colourCounterPanel.add(label);
-                colourCounterPanel.add(minus);
-                colourCounterPanel.add(countLabel);
-                colourCounterPanel.add(plus);
-                colourCounterPanel.revalidate();
-                colourCounterPanel.repaint();
-            });
-
-            // Validate loop
-            while (true) {
-                int result = JOptionPane.showConfirmDialog(null, panel, "Claim Route", JOptionPane.OK_CANCEL_OPTION);
-                if (result != JOptionPane.OK_OPTION) return null;
-
-                if (colourCount[0] + wildCount[0] != route.getLength()) {
-                    JOptionPane.showMessageDialog(null, "Must use exactly " + route.getLength() + " cards!");
-                    continue;
-                }
-
-                Map<Color, Integer> selectedCards = new HashMap<>();
-                Color chosenColour = available.get(colourPicker.getSelectedIndex());
-                if (colourCount[0] > 0) selectedCards.put(chosenColour, colourCount[0]);
-                if (wildCount[0] > 0) selectedCards.put(Color.GRAY, wildCount[0]);
-                return selectedCards;
-            }
 
         } else {
-            // Coloured route — just show route colour and wild
-            Color routeColour = route.getColour();
-            int colourOwned = cardCounts.getOrDefault(routeColour, 0);
-
-            panel.add(createCounter(getColourName(routeColour), colourOwned, colourCount));
-            panel.add(createCounter("WILD", wildOwned, wildCount));
-
-            while (true) {
-                int result = JOptionPane.showConfirmDialog(null, panel, "Claim Route", JOptionPane.OK_CANCEL_OPTION);
-                if (result != JOptionPane.OK_OPTION) return null;
-
-                if (colourCount[0] + wildCount[0] != route.getLength()) {
-                    JOptionPane.showMessageDialog(null, "Must use exactly " + route.getLength() + " cards!");
-                    continue;
-                }
-
-                Map<Color, Integer> selectedCards = new HashMap<>();
-                if (colourCount[0] > 0) selectedCards.put(routeColour, colourCount[0]);
-                if (wildCount[0] > 0) selectedCards.put(Color.GRAY, wildCount[0]);
-                return selectedCards;
-            }
+            // coloured route → fixed
+            panel.add(new JLabel("Colour: " + route.getColour()));
         }
-    }
 
+        panel.add(new JLabel("────────────"));
+
+        // --- COLOUR COUNTER ---
+        JPanel colourRow = new JPanel(new FlowLayout());
+
+        JLabel colourLabel = new JLabel("Colour: 0");
+        JButton minusC = new JButton("-");
+        JButton plusC = new JButton("+");
+
+        minusC.addActionListener(e -> {
+            if (colourCount[0] > 0) {
+                colourCount[0]--;
+                colourLabel.setText("Colour: " + colourCount[0]);
+            }
+        });
+
+        JComboBox<Color> finalColourPicker = colourPicker;
+        plusC.addActionListener(e -> {
+            Color c = (finalColourPicker != null)
+                    ? (Color) finalColourPicker.getSelectedItem()
+                    : route.getColour();
+
+            int owned = hand.getOrDefault(c, 0);
+
+            if (colourCount[0] < owned) {
+                colourCount[0]++;
+                colourLabel.setText("Colour: " + colourCount[0]);
+            }
+        });
+
+        colourRow.add(minusC);
+        colourRow.add(colourLabel);
+        colourRow.add(plusC);
+
+        panel.add(colourRow);
+
+        // --- WILD COUNTER ---
+        JPanel wildRow = new JPanel(new FlowLayout());
+
+        JLabel wildLabel = new JLabel("WILD: 0");
+        JButton minusW = new JButton("-");
+        JButton plusW = new JButton("+");
+
+        int wildOwned = hand.getOrDefault(Color.GRAY, 0);
+
+        minusW.addActionListener(e -> {
+            if (wildCount[0] > 0) {
+                wildCount[0]--;
+                wildLabel.setText("WILD: " + wildCount[0]);
+            }
+        });
+
+        plusW.addActionListener(e -> {
+            if (wildCount[0] < wildOwned) {
+                wildCount[0]++;
+                wildLabel.setText("WILD: " + wildCount[0]);
+            }
+        });
+
+        wildRow.add(minusW);
+        wildRow.add(wildLabel);
+        wildRow.add(plusW);
+
+        panel.add(wildRow);
+
+        // --- SHOW DIALOG ---
+        int result = JOptionPane.showConfirmDialog(
+                null,
+                panel,
+                "Choose Cards",
+                JOptionPane.OK_CANCEL_OPTION
+        );
+
+        if (result != JOptionPane.OK_OPTION) return null;
+
+        // --- BUILD RESULT ---
+        Map<Color, Integer> output = new HashMap<>();
+
+        Color finalColour = (route.getColour().equals(Color.GRAY))
+                ? (Color) colourPicker.getSelectedItem()
+                : route.getColour();
+
+        if (colourCount[0] > 0) {
+            output.put(finalColour, colourCount[0]);
+        }
+
+        if (wildCount[0] > 0) {
+            output.put(Color.GRAY, wildCount[0]);
+        }
+
+        return output;
+    }
     private JPanel createCounter(String label, int max, int[] countHolder) {
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JLabel countLabel = new JLabel("0");

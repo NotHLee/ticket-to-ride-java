@@ -5,6 +5,7 @@ import actors.Player;
 import board.BoardMap;
 import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
+import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
 import enums.TrainColour;
@@ -70,6 +71,8 @@ public class GameInitializer {
         // create turn manager and register players
         TurnManager turnManager = new TurnManager(players);
 
+        DiscardPile discardPile = new DiscardPile();
+
 
         return new Game(
                 boardMap,
@@ -77,6 +80,7 @@ public class GameInitializer {
                 trainCarDeck,
                 faceUpDisplay,
                 turnManager,
+                discardPile,
                 destDeck
         );
 

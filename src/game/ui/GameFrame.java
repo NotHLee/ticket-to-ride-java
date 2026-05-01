@@ -34,7 +34,8 @@ public class GameFrame extends JFrame {
             // Player cancelled
             if (cards == null) return;
 
-            controller.execute(new ClaimRouteAction());
+
+            controller.execute(new ClaimRouteAction(route,cards,game.getDiscardPile()));
         });
         playerPanel = new PlayerPanel();
         cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2)));

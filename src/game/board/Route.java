@@ -11,12 +11,14 @@ public class Route {
     private int length;
     private Player claimedBy;
     private Color colour;
+    private boolean wild;
 
-    public Route(City city1, City city2, int length,Color colour ) {
+    public Route(City city1, City city2, int length,Color colour,Boolean wild ) {
         this.city1 = city1;
         this.city2 = city2;
         this.length = length;
         this.colour = colour;
+        this.wild = wild;
     }
 
     public City getCity1() {
@@ -33,6 +35,12 @@ public class Route {
 
     public Color getColour() {
         return colour;
+    }
+
+
+
+    public boolean isWild(){
+        return wild;
     }
 
     public void claim(Player player){

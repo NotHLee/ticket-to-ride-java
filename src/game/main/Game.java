@@ -3,6 +3,7 @@ package main;
 import actors.Player;
 import board.BoardMap;
 import decks.DestinationTicketCardDeck;
+import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarDeck;
 
@@ -17,18 +18,25 @@ public class Game {
     private final FaceUpDisplay faceUpDisplay;
     private final TurnManager turnManager;
     private final DestinationTicketCardDeck destTicketCardDeck;
+    private final DiscardPile discardPile;
 
     public Game(BoardMap maps, ArrayList<Player> players,
                 TrainCarDeck trainCarDeck,
                 FaceUpDisplay faceUpDisplay,
                 TurnManager turnManager,
+                DiscardPile discardPile,
                 DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
         this.players = players;
         this.trainCarDeck = trainCarDeck;
         this.faceUpDisplay = faceUpDisplay;
         this.turnManager = turnManager;
+        this.discardPile = discardPile;
         this.destTicketCardDeck = destTicketCardDeck;
+    }
+
+    public DiscardPile getDiscardPile(){
+        return discardPile;
     }
 
     public BoardMap getMaps() {
