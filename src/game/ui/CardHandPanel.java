@@ -1,7 +1,9 @@
 package ui;
 
 import actors.Player;
+import board.Route;
 import enums.CardColour;
+import enums.RouteColour;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,7 +14,7 @@ public class CardHandPanel extends JPanel {
     private Player player;
 
     public CardHandPanel(){
-        this.setPreferredSize(new Dimension(280, 120));
+        this.setPreferredSize(new Dimension(280, 135));
         this.setBackground(UITheme.PANEL_BG);
         this.setBorder(UITheme.titledBorder("Train Car Cards"));
 
@@ -24,7 +26,7 @@ public class CardHandPanel extends JPanel {
         updateCards();
     }
 
-    public JPanel createColorBox(CardColour colour, int amount){
+    public JPanel createColorBox(RouteColour colour, int amount){
         JPanel box = new JPanel(new BorderLayout());
         box.setPreferredSize(new Dimension(60, 40));
         box.setOpaque(false);
@@ -33,11 +35,12 @@ public class CardHandPanel extends JPanel {
         image.setLayout(new BorderLayout());
 
         JLabel count = new JLabel(String.valueOf(amount), SwingConstants.CENTER);
-        if (colour == CardColour.WHITE) {
-            count.setForeground(Color.BLACK);
-        } else {
-            count.setForeground(Color.WHITE);
-        }
+
+//        if (colour == RouteColour.YELLOW) {
+//            count.setForeground(Color.BLACK);
+//        } else {
+        count.setForeground(Color.WHITE);
+
         count.setFont(count.getFont().deriveFont(Font.BOLD, 14f));
         image.add(count, BorderLayout.CENTER);
 
@@ -47,9 +50,9 @@ public class CardHandPanel extends JPanel {
 
     public void updateCards(){
         removeAll();
-        Map<CardColour,Integer> cards = player.getTrainCarCards();
+        Map<RouteColour,Integer> cards = player.getTrainCarCards();
 
-        for(CardColour colour: cards.keySet()){
+        for(RouteColour colour: cards.keySet()){
             int amount =  cards.get(colour);
 
             JPanel box = createColorBox(colour,amount);

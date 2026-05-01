@@ -1,8 +1,10 @@
 package ui;
+import actors.Player;
 import board.BoardMap;
 import board.City;
 import board.Route;
 
+import enums.RouteColour;
 import enums.TrainColour;
 
 import javax.swing.*;
@@ -75,6 +77,8 @@ public class BoardPanel extends JPanel{
         return Math.sqrt(distX * distX + distY * distY);
 
     }
+
+
 
     @Override
     public void paintComponent(Graphics g){
@@ -162,7 +166,7 @@ public class BoardPanel extends JPanel{
     public void drawRoutesSpaces(Graphics2D g, int x1, int y1,
                                  int x2, int y2, Route route){
         int spaces = route.getLength();
-        Color routeColor = route.getColour();
+        RouteColour routeColor = route.getColour();
         double dx = x2 - x1;
         double dy = y2 - y1;
         double totalLength = Math.sqrt(dx * dx + dy * dy);
@@ -180,14 +184,48 @@ public class BoardPanel extends JPanel{
             int ex = (int) (x1 + dx * t2);
             int ey = (int) (y1 + dy * t2);
 
-            // Draw the space as a thick line segment
-            g.setColor(routeColor);
+            if (route.isClaimed()) {
+
+                // Thick coloured border to make it obvious
+                Player p = route.getClaimedBy();
+                g.setColor(p.getTrainColour().getColor());
+                g.setStroke(new BasicStroke(14, BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
+                g.drawLine(sx, sy, ex, ey);
+
+                // White inner line
+                g.setColor(Color.WHITE);
+                g.setStroke(new BasicStroke(6, BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
+                g.drawLine(sx, sy, ex, ey);
+
+                // Small bus/circle in the middle of each space
+                int cx = (sx + ex) / 2;
+                int cy = (sy + ey) / 2;
+                g.setColor(p.getTrainColour().getColor());
+                g.fillOval(cx - 6, cy - 6, 12, 12);
+                g.setColor(Color.WHITE);
+                g.setStroke(new BasicStroke(1));
+                g.drawOval(cx - 6, cy - 6, 12, 12);
+
+            } else {
+                // Unclaimed — normal route colour
+                g.setColor(Color.BLACK);
+                g.setStroke(new BasicStroke(10, BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
+                g.drawLine(sx, sy, ex, ey);
+
+                g.setColor(route.getColour().getColor());
+                g.setStroke(new BasicStroke(8, BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
+                g.drawLine(sx, sy, ex, ey);
+            }
             g.setStroke(new BasicStroke(8, BasicStroke.CAP_ROUND,
                     BasicStroke.JOIN_ROUND));
             g.drawLine(sx, sy, ex, ey);
 
             // Draw outline
-            g.setColor(routeColor.darker());
+            g.setColor(Color.BLACK);
             g.setStroke(new BasicStroke(10, BasicStroke.CAP_ROUND,
                     BasicStroke.JOIN_ROUND));
             // Only draw outline below
@@ -240,31 +278,6 @@ public class BoardPanel extends JPanel{
                 (routeOneCityOne.equals(routeTwoCityTwo) && routeOneCityTwo.equals(routeTwoCityOne));
 
     }
-    // =====================================================
-    // COLOUR MAPPINGS
-    // =====================================================
-//    private Color getRouteAwtColor(RouteColour color) {
-//        switch (color) {
-//            case BLUE:   return new Color(50, 100, 200);
-//            case GREEN:  return new Color(50, 150, 50);
-//            case BLACK:  return new Color(40, 40, 40);
-//            case PINK:   return new Color(220, 100, 150);
-//            case YELLOW: return new Color(220, 200, 50);
-//            case ORANGE: return new Color(230, 140, 30);
-//            case GREY:   return new Color(160, 160, 160);
-//            default:     return Color.GRAY;
-//        }
-//    }
-
-//    private Color getPlayerAwtColor(TrainColour color) {
-//        switch (color) {
-//            case RED:    return new Color(200, 30, 30);
-//            case BLUE:   return new Color(30, 80, 200);
-//            case GREEN:  return new Color(30, 150, 30);
-//            case YELLOW: return new Color(220, 200, 30);
-//            default:     return Color.BLACK;
-//        }
-//    }
 
 
 

@@ -8,6 +8,7 @@ import board.Route;
 import cards.DestinationTicketCard;
 import cards.TrainCarCard;
 import enums.CardColour;
+import enums.RouteColour;
 import enums.TrainColour;
 import interfaces.listeners.PlayerListener;
 
@@ -16,7 +17,7 @@ public class Player {
     private String name;
     private TrainColour trainColour;
     private int trainCar;
-    private Map<CardColour, Integer> trainCarCards;
+    private Map<RouteColour, Integer> trainCarCards;
     private ArrayList<DestinationTicketCard> destinationTicketCards;
     private ArrayList<Route> claimedRoutes;
     private int score = 0;
@@ -37,6 +38,7 @@ public class Player {
     }
 
     private void notifyListeners(){
+
         listeners.forEach(l -> l.onPlayerChange(this));
     }
 
@@ -52,9 +54,20 @@ public class Player {
 
     }
 
-    public void removeTrainCarCard(TrainCarCard color, int amount){
 
+    public void usedTrainCar(int amount){
+        this.trainCar-=amount;
+    }
 
+    public void removeTrainCarCard(RouteColour color, int amount){
+
+        int current = trainCarCards.getOrDefault(color,0);
+        int remaining = current - amount;
+        if (remaining <= 0){
+            trainCarCards.remove(color);
+        }else{
+            trainCarCards.put(color,remaining);
+        }
         notifyListeners();
 
     }
@@ -85,7 +98,7 @@ public class Player {
         return destinationTicketCards;
     }
 
-    public Map<CardColour,Integer> getTrainCarCards(){
+    public Map<RouteColour,Integer> getTrainCarCards(){
         return trainCarCards;
     }
 
