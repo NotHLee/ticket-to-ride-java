@@ -3,6 +3,7 @@ package factory;
 import cards.TrainCarCard;
 import decks.TrainCarCardDeck;
 import enums.CardColour;
+import enums.RouteColour;
 import interfaces.TrainCarDeckFactory;
 
 import java.util.*;
@@ -19,18 +20,18 @@ public class LondonTrainCarDeckFactory implements TrainCarDeckFactory {
     public TrainCarCardDeck createDeck() {
 
         List<TrainCarCard> cards = new ArrayList<>();
-        List<CardColour> trainColours = List.of(
-                CardColour.PINK, CardColour.WHITE, CardColour.BLUE, CardColour.YELLOW,
-                CardColour.ORANGE, CardColour.BLACK, CardColour.RED, CardColour.GREEN);
+        List<RouteColour> trainColours = List.of(
+                RouteColour.PINK, RouteColour.BLUE, RouteColour.YELLOW,
+                RouteColour.ORANGE, RouteColour.BLACK, RouteColour.GREEN);
 
         trainColours.forEach(colour -> {
             for (int i = 0; i < PER_COLOR_TRAIN_AMOUNT; i++) {
-                cards.add(new TrainCarCard(colour));
+                cards.add(new TrainCarCard(colour,false));
             }
         });
 
         for (int i = 0; i < LOCOMOTIVE_AMOUNT; i++) {
-            cards.add(new TrainCarCard(CardColour.LOCOMOTIVE));
+            cards.add(new TrainCarCard(RouteColour.GREY,true));
         }
 
         Collections.shuffle(cards);
