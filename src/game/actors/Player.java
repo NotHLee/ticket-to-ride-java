@@ -91,6 +91,14 @@ public class Player {
         return trainCarCards;
     }
 
+    public int getTrainCardCardsCount(){
+        int totalCards = 0;
+        for (int count : trainCarCards.values()){
+            totalCards += count;
+        }
+        return totalCards;
+    }
+
     public ArrayList<Route> getClaimedRoutes(){
         return claimedRoute;
     }

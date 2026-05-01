@@ -1,7 +1,6 @@
 package ui;
 
 import actors.Player;
-import enums.TrainColour;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,14 +10,20 @@ import java.util.List;
 public class PlayerPanel extends JPanel {
 
     private List<Player> players;
+    private Player currentPlayer;
 
-    public PlayerPanel(List<Player> players){
+    public PlayerPanel(List<Player> players) {
 
         this.players = players;
 
         this.setPreferredSize(new Dimension(270,100));
         this.setBackground(new Color(180, 151, 78));
 
+    }
+
+    public void setPlayer(Player player) {
+        this.currentPlayer = player;
+        repaint();
     }
 
     @Override
@@ -37,16 +42,21 @@ public class PlayerPanel extends JPanel {
             g.setColor(p.getTrainColour().getColor());
             g.fillRoundRect(x, y, boxWidth, boxHeight, 8, 8);
 
+            // border
+            if (p.equals(currentPlayer)) {
+                g.setColor(Color.WHITE);
+                g.drawRoundRect(x - 2, y - 2, boxWidth + 4, boxHeight + 4, 12, 12);
+            }
+
             g.setColor(Color.BLACK);
             g.drawRoundRect(x, y, boxWidth, boxHeight, 8, 8);
 
             // text in box
-
             // name
             g.setFont(new Font("Arial", Font.BOLD, 12));
             g.drawString(p.getName(), x + 10, y + 20);
 
-
+            // info
             g.setFont(new Font("Arial", Font.PLAIN, 10));
 
             int infoY = y + 45;
@@ -54,7 +64,7 @@ public class PlayerPanel extends JPanel {
             // train car count
             g.drawString("Train Cars: " + String.valueOf(p.getTrainCar()), x + 10, infoY);
             // train car card count
-            g.drawString("Train Cards: " + String.valueOf(p.getTrainCarCards().size()), x + 80, infoY);
+            g.drawString("Train Cards: " + String.valueOf(p.getTrainCardCardsCount()), x + 80, infoY);
             // destination ticket card count
             g.drawString("Destination Cards: " + String.valueOf(p.getDestinationTicketCards().size()), x + 150, infoY);
             // score
