@@ -5,20 +5,18 @@ import board.BoardMap;
 import board.Route;
 import decks.DiscardPile;
 import enums.CardColour;
-import enums.RouteColour;
 
-import java.awt.*;
 import java.util.Map;
 
 public class ClaimRouteAction extends Action{
 
     private Route route;
-    private Map<RouteColour,Integer> cardToSpend;
+    private Map<CardColour,Integer> cardToSpend;
     private DiscardPile discardPile;
     private BoardMap map;
     private int turnCost;
 
-    public ClaimRouteAction(BoardMap map,Route route, Map<RouteColour,Integer> cardToSpend, DiscardPile discardPile, int turnCost){
+    public ClaimRouteAction(BoardMap map, Route route, Map<CardColour,Integer> cardToSpend, DiscardPile discardPile, int turnCost){
         this.route = route;
         this.cardToSpend = cardToSpend;
         this.discardPile = discardPile;
@@ -44,9 +42,9 @@ public class ClaimRouteAction extends Action{
         // then check if the player have enough of the card to claim the route check the colour
 
 
-        Map<RouteColour, Integer> playerCards = player.getTrainCarCards();
+        Map<CardColour, Integer> playerCards = player.getTrainCarCards();
 
-        for (RouteColour color: cardToSpend.keySet()){
+        for (CardColour color: cardToSpend.keySet()){
             int needed = cardToSpend.get(color);
             int owned = playerCards.getOrDefault(color,0);
             System.out.println();
@@ -66,7 +64,7 @@ public class ClaimRouteAction extends Action{
     public int execute(Player player) {
 
         // need to add listerner in board map to update the ui
-        for (RouteColour color: cardToSpend.keySet()){
+        for (CardColour color: cardToSpend.keySet()){
             int count = cardToSpend.get(color);
             player.removeTrainCarCard(color,count);
         }

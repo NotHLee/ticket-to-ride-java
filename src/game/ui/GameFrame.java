@@ -4,7 +4,7 @@ import actions.ClaimRouteAction;
 import actions.DrawDestinationCardAction;
 import actions.DrawFaceUpCardAction;
 import actions.DrawFromDeckAction;
-import enums.RouteColour;
+import enums.CardColour;
 import interfaces.RouteChoiceHandler;
 import main.Game;
 import main.GameController;
@@ -28,7 +28,7 @@ public class GameFrame extends JFrame {
         boardPanel = new BoardPanel(game.getMaps(), (route) -> {
             // Player clicked a route
             RouteChoiceHandler routeHandler = new SwingRouteChoiceHandler();
-            Map<RouteColour, Integer> cards = routeHandler.chooseCardsToSpend(
+            Map<CardColour, Integer> cards = routeHandler.chooseCardsToSpend(
                     game.getCurrentPlayer(), route
             );
 

@@ -1,19 +1,18 @@
 package cards;
 
 import enums.CardColour;
-import enums.RouteColour;
 
 public class TrainCarCard {
 
-    private final RouteColour colour;
+    private final CardColour colour;
     private boolean isLocomotive;
 
-    public TrainCarCard(RouteColour colour,boolean isLocomotive) {
+    public TrainCarCard(CardColour colour, boolean isLocomotive) {
         this.colour = colour;
         this.isLocomotive = isLocomotive;
     }
 
-    public RouteColour getColour() {
+    public CardColour getColour() {
         return colour;
     }
 
