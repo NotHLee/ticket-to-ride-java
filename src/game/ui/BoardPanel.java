@@ -256,15 +256,15 @@ public class BoardPanel extends JPanel{
 //        }
 //    }
 
-    private Color getPlayerAwtColor(TrainColour color) {
-        switch (color) {
-            case RED:    return new Color(200, 30, 30);
-            case BLUE:   return new Color(30, 80, 200);
-            case GREEN:  return new Color(30, 150, 30);
-            case YELLOW: return new Color(220, 200, 30);
-            default:     return Color.BLACK;
-        }
-    }
+//    private Color getPlayerAwtColor(TrainColour color) {
+//        switch (color) {
+//            case RED:    return new Color(200, 30, 30);
+//            case BLUE:   return new Color(30, 80, 200);
+//            case GREEN:  return new Color(30, 150, 30);
+//            case YELLOW: return new Color(220, 200, 30);
+//            default:     return Color.BLACK;
+//        }
+//    }
 
 
 

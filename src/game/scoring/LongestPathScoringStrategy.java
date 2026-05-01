@@ -2,9 +2,13 @@ package scoring;
 
 import actors.Player;
 import board.BoardMap;
+import board.City;
+import board.Route;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Awards bonus points to the player with the longest continuous path of claimed routes.
@@ -37,4 +41,34 @@ public class LongestPathScoringStrategy implements ScoringStrategy {
         // return 10 points to player
         return Map.of(playerWithLongestPath, LONGEST_PATH_BONUS);
     }
+
+    private int dfs (City currentCity, List<Route> routes, Set<Route> visitedRoutes) {
+
+        int maxLength = 0;
+
+         for (Route route : routes) {
+
+             // route not visited
+             if (!visitedRoutes.contains(route)) {
+
+                 // route connects to current city
+                 if (route.getCity1().equals(currentCity) || route.getCity2().equals(currentCity)) {
+
+                     //
+                     Set<Route> newVisitedRoutes = new HashSet<>(visitedRoutes);
+                     newVisitedRoutes.add(route);
+
+                     // move to next city
+                     City nextCity = route.getCity1().equals(currentCity) ? route.getCity2() : route.getCity1();
+
+                     int length = route.getLength() + dfs(nextCity, routes, newVisitedRoutes);
+
+                     maxLength = Math.max(maxLength, length);
+                 }
+             }
+         }
+
+         return maxLength;
+    }
+
 }
