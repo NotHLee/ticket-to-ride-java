@@ -22,6 +22,7 @@ public class BoardMap {
         notifyListeners();
     }
 
+
     private void notifyListeners(){
         for (BoardMapListener l: boardMapListeners){
             l.onMapChange(this);

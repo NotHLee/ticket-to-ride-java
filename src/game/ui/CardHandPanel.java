@@ -14,7 +14,7 @@ public class CardHandPanel extends JPanel {
     private Player player;
 
     public CardHandPanel(){
-        this.setPreferredSize(new Dimension(280, 135));
+        this.setPreferredSize(new Dimension(280, 140));
         this.setBackground(UITheme.PANEL_BG);
         this.setBorder(UITheme.titledBorder("Train Car Cards"));
 
@@ -36,9 +36,6 @@ public class CardHandPanel extends JPanel {
 
         JLabel count = new JLabel(String.valueOf(amount), SwingConstants.CENTER);
 
-//        if (colour == RouteColour.YELLOW) {
-//            count.setForeground(Color.BLACK);
-//        } else {
         count.setForeground(Color.WHITE);
 
         count.setFont(count.getFont().deriveFont(Font.BOLD, 14f));
@@ -54,6 +51,7 @@ public class CardHandPanel extends JPanel {
         Map<CardColour,List<TrainCarCard>> cards = player.getTrainCarCards();
 
         for(CardColour colour: cards.keySet()){
+
             int amount =  cards.get(colour).size();
 
             JPanel box = createColorBox(colour,amount);

@@ -3,15 +3,18 @@ package board;
 import actors.Player;
 import enums.CardColour;
 
-public class Route {
+import java.util.Map;
+
+public abstract class Route {
 
     private City city1;
     private City city2;
     private int length;
     private Player claimedBy;
+    private Connection connection;
     private CardColour colour;
     private boolean wild;
-    private Connection connection;
+
 
     public Route(City city1, City city2, int length, CardColour colour, Boolean wild ) {
         this.city1 = city1;
@@ -19,7 +22,23 @@ public class Route {
         this.length = length;
         this.colour = colour;
         this.wild = wild;
+
     }
+
+    public boolean canClaim(Player player,Map<CardColour,Integer> cardToSpend, int playerCount){
+        if (!getConnection().canBeClaimBy(player,playerCount)) return false;
+
+
+        // check if the player have enough cards go through car to spend
+        int totalCards = 0;
+        for (int count: cardToSpend.values()){
+            totalCards += count;
+        }
+        if (totalCards != getLength()) return false;
+        return true;
+
+    }
+
 
     public void setConnection(Connection connection) {
         this.connection = connection;
