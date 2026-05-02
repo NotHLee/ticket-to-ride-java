@@ -1,6 +1,5 @@
 package factory;
 
-import actions.DrawDestinationCardAction;
 import actors.Player;
 import board.BoardMap;
 import board.City;
@@ -9,15 +8,9 @@ import board.Route;
 import cards.DestinationTicketCard;
 import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
-import decks.DiscardPile;
-import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
 import enums.CardColour;
 import enums.TrainColour;
-import interfaces.GameFactory;
-import main.Game;
-import main.TurnManager;
-import ui.SwingChoiceHandler;
 
 import java.util.*;
 

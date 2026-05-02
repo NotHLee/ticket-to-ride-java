@@ -1,4 +1,4 @@
-package interfaces;
+package factory;
 
 
 import actions.DrawDestinationCardAction;
