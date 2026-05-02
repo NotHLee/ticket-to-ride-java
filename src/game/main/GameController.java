@@ -61,6 +61,7 @@ public class GameController implements BoardMapListener,
         }
 
         Player player = game.getCurrentPlayer();
+        System.out.println("we gonna validated action neow in controller");
         if (!action.validate(player)) {
             JOptionPane.showMessageDialog(
                     null,
@@ -72,7 +73,6 @@ public class GameController implements BoardMapListener,
         action.execute(player);
 
         turnCostUsed+= action.getTurnCost();
-        System.out.println(turnCostUsed);
         if(turnCostUsed>= MAX_TURN_COST){
             endTurn();
         }

@@ -20,16 +20,20 @@ public class TrainCarCardDeck {
         return selectedCard;
     }
 
+    /**
+     * Pulls the next card if available; returns null when empty.
+     */
+    public TrainCarCard drawIfAvailable() {
+        return cards.isEmpty() ? null : drawCard();
+    }
+
     public void addCards(Collection<TrainCarCard> newCards) {
         cards.addAll(newCards);
+        notifyListeners();
     }
 
     public boolean isEmpty() {
         return cards.isEmpty();
-    }
-
-    public int getSize() {
-        return cards.size();
     }
 
     public void addListener(TrainCarDeckListener listener) {
@@ -39,5 +43,4 @@ public class TrainCarCardDeck {
     public void notifyListeners() {
         listeners.forEach(l -> l.onDeckChange(this));
     }
-
 }

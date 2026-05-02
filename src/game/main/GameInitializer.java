@@ -8,6 +8,7 @@ import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
+import enums.CardColour;
 import enums.TrainColour;
 import interfaces.BoardMapFactory;
 import interfaces.DestinationDeckFactory;
@@ -65,7 +66,7 @@ public class GameInitializer {
             action.execute(player);
         }
 
-        FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck);
+        FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck::drawIfAvailable);
 
         // create turn manager and register players
         TurnManager turnManager = new TurnManager(players);
@@ -73,6 +74,8 @@ public class GameInitializer {
         ScoreManager scoreManager = new ScoreManager();
 
         DiscardPile discardPile = new DiscardPile();
+        trainCarCardDeck.addListener(discardPile);
+        faceUpDisplay.addListener(discardPile);
 
         return new Game(
                 boardMap,

@@ -5,9 +5,9 @@ import actions.DrawDestinationCardAction;
 import actions.DrawFaceUpCardAction;
 import actions.DrawFromDeckAction;
 import enums.CardColour;
-import interfaces.RouteChoiceHandler;
 import main.Game;
 import main.GameController;
+import scoring.ScoreManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -27,16 +27,17 @@ public class GameFrame extends JFrame {
 
         boardPanel = new BoardPanel(game.getMaps(), (route) -> {
             // Player clicked a route
-            RouteChoiceHandler routeHandler = new SwingRouteChoiceHandler();
+            SwingRouteChoiceHandler routeHandler = new SwingRouteChoiceHandler();
             Map<CardColour, Integer> cards = routeHandler.chooseCardsToSpend(
                     game.getCurrentPlayer(), route
             );
 
             // Player cancelled
             if (cards == null) return;
+            System.out.println("erm suppose im clicking u");
 
 
-            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),2));
+            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),new ScoreManager(),2,game.getPlayerCount()));
         });
 
         cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2)));
