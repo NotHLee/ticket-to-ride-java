@@ -10,20 +10,23 @@ import java.util.Map;
  *
  * @author Hao Yang
  */
-public class ScoreManager {
+public class EndGameBonusManager {
 
-    private ScoringStrategy strategy;
+    private EndGameBonusStrategy strategy;
 
-    public ScoreManager() {}
+    public EndGameBonusManager() {}
 
-    public void setStrategy(ScoringStrategy strategy) {
+    public void setStrategy(EndGameBonusStrategy strategy) {
         this.strategy = strategy;
     }
 
-    public void updateScores(List<Player> players) {
+    public Map<Player, Integer> calculateScores(List<Player> players) {
         // calculate score based on scoring strategy
         Map<Player, Integer> scores = strategy.calculateScores(players);
+        return scores;
+    }
 
+    public void updateScores(Map<Player, Integer> scores) {
         for (Map.Entry<Player, Integer> entry : scores.entrySet()) {
             entry.getKey().addScore(entry.getValue());
         }

@@ -10,11 +10,13 @@ import interfaces.listeners.FaceUpDisplayListener;
 import interfaces.listeners.PlayerListener;
 import interfaces.listeners.TrainCarDeckListener;
 import interfaces.listeners.TurnManagerListener;
-import scoring.LongestPathScoringStrategy;
-import scoring.TicketScoringStrategy;
+import scoring.EndGameBonusStrategy;
+import ui.EndGameDialog;
 import ui.GameFrame;
 
 import javax.swing.*;
+import java.util.HashMap;
+import java.util.Map;
 
 public class GameController implements BoardMapListener,
                                        FaceUpDisplayListener,
@@ -29,6 +31,7 @@ public class GameController implements BoardMapListener,
     private boolean finalRound = false;
     private boolean finalRoundNotified = false;
     private int finalTurns;
+    private boolean gameEnd = false;
 
 
 
@@ -56,6 +59,8 @@ public class GameController implements BoardMapListener,
     // ---- single dispatcher (every action flows through here) ----
 
     public void execute(Action action) {
+        if (gameEnd) return;
+
         if (action == null) return;
         if (turnCostUsed+action.getTurnCost()> MAX_TURN_COST){
             return;
@@ -113,11 +118,9 @@ public class GameController implements BoardMapListener,
 
 
     public void nextTurn() {
-        game.getTurnManager().nextTurn();
 
         if (finalRound && !finalRoundNotified){
-            JOptionPane.showMessageDialog(null, "Final Round",
-                    "Final Round", JOptionPane.INFORMATION_MESSAGE);
+            EndGameDialog.showFinalRound();
             finalRoundNotified = true;
         }
 
@@ -125,20 +128,35 @@ public class GameController implements BoardMapListener,
             finalTurns--;
             if (finalTurns < 0){
                 endGame();
+                return;
             }
         }
+
+        game.getTurnManager().nextTurn();
     }
 
     private void endGame() {
 
-        System.out.println("End game");
+        // TODO move this
+        Map<Player, Integer> results =  new HashMap<>();
 
-        game.getScoreManager().setStrategy(new LongestPathScoringStrategy());
-        game.getScoreManager().updateScores(game.getPlayers());
+        for (EndGameBonusStrategy endGameBonusStrategy : game.getScoringStrategies()) {
+            game.getScoreManager().setStrategy(endGameBonusStrategy);
+            Map<Player, Integer> scores = game.getScoreManager().calculateScores(game.getPlayers());
 
-        game.getScoreManager().setStrategy(new TicketScoringStrategy());
-        game.getScoreManager().updateScores(game.getPlayers());
+            for (Map.Entry<Player, Integer> entry : scores.entrySet()) {
+                results.merge(entry.getKey(), entry.getValue(), Integer::sum);
+            }
+        }
 
+        // update player scores
+        game.getScoreManager().updateScores(results);
+
+        // show end game ui
+        EndGameDialog.showFinalScore(game.getPlayers());
+        EndGameDialog.showGameOver();
+        gameFrame.dispose();
+        gameEnd = true;
     }
 
     // ---- model listeners (push fresh state into views) ----

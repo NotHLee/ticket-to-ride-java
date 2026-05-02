@@ -8,16 +8,19 @@ import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
-import enums.CardColour;
 import enums.TrainColour;
 import interfaces.BoardMapFactory;
 import interfaces.DestinationDeckFactory;
 import interfaces.TrainCarDeckFactory;
-import scoring.ScoreManager;
+import scoring.EndGameBonusManager;
+import scoring.LongestPathBonusStrategy;
+import scoring.EndGameBonusStrategy;
+import scoring.DestTicketBonusStrategy;
 import ui.GameFrame;
 import ui.SwingChoiceHandler;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class GameInitializer {
 
@@ -71,7 +74,10 @@ public class GameInitializer {
         // create turn manager and register players
         TurnManager turnManager = new TurnManager(players);
 
-        ScoreManager scoreManager = new ScoreManager();
+        EndGameBonusManager endGameBonusManager = new EndGameBonusManager();
+        List<EndGameBonusStrategy> scoringStrategies = new ArrayList<>();
+        scoringStrategies.add(new LongestPathBonusStrategy());
+        scoringStrategies.add(new DestTicketBonusStrategy());
 
         DiscardPile discardPile = new DiscardPile();
         trainCarCardDeck.addListener(discardPile);
@@ -83,7 +89,8 @@ public class GameInitializer {
                 trainCarCardDeck,
                 faceUpDisplay,
                 turnManager,
-                scoreManager,
+                endGameBonusManager,
+                scoringStrategies,
                 discardPile,
                 destDeck
         );
@@ -95,7 +102,7 @@ public class GameInitializer {
 
     private ArrayList<Player> createPlayers(ArrayList<String> playerNames){
         // TODO: this is hardcode, should change to factory
-        int trainCar = 6;
+        int trainCar = 17;
         ArrayList<Player> players = new ArrayList<>();
         TrainColour[] colors = TrainColour.values();
         if (playerNames.size()>colors.length){

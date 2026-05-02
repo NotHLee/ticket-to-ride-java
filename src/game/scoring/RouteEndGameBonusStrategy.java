@@ -11,12 +11,12 @@ import java.util.Map;
  *
  * @author Hao Yang
  */
-public class RouteScoringStrategy implements ScoringStrategy {
+public class RouteEndGameBonusStrategy implements EndGameBonusStrategy {
 
     private final Route route;
     private static final int[] ROUTE_SCORES = {0, 1, 2, 4, 7, 10, 15};
 
-    public RouteScoringStrategy(Route route) {
+    public RouteEndGameBonusStrategy(Route route) {
         this.route = route;
     }
 

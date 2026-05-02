@@ -13,9 +13,9 @@ import java.util.Map;
  *
  * @author Hao Yang Lee
  */
-public class TicketScoringStrategy implements ScoringStrategy {
+public class DestTicketBonusStrategy implements EndGameBonusStrategy {
 
-    public TicketScoringStrategy() {}
+    public DestTicketBonusStrategy() {}
 
     @Override
     public Map<Player, Integer> calculateScores(List<Player> players) {

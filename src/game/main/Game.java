@@ -6,7 +6,8 @@ import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
-import scoring.ScoreManager;
+import scoring.EndGameBonusManager;
+import scoring.EndGameBonusStrategy;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -18,7 +19,8 @@ public class Game {
     private final TrainCarCardDeck trainCarCardDeck;
     private final FaceUpDisplay faceUpDisplay;
     private final TurnManager turnManager;
-    private final ScoreManager scoreManager;
+    private final EndGameBonusManager endGameBonusManager;
+    private final List<EndGameBonusStrategy> scoringStrategies;
     private final DestinationTicketCardDeck destTicketCardDeck;
     private final DiscardPile discardPile;
 
@@ -26,7 +28,8 @@ public class Game {
                 TrainCarCardDeck trainCarCardDeck,
                 FaceUpDisplay faceUpDisplay,
                 TurnManager turnManager,
-                ScoreManager scoreManager,
+                EndGameBonusManager endGameBonusManager,
+                List<EndGameBonusStrategy> scoringStrategies,
                 DiscardPile discardPile,
                 DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
@@ -34,9 +37,11 @@ public class Game {
         this.trainCarCardDeck = trainCarCardDeck;
         this.faceUpDisplay = faceUpDisplay;
         this.turnManager = turnManager;
-        this.scoreManager = scoreManager;
+        this.endGameBonusManager = endGameBonusManager;
+        this.scoringStrategies = scoringStrategies;
         this.discardPile = discardPile;
         this.destTicketCardDeck = destTicketCardDeck;
+
     }
 
     public DiscardPile getDiscardPile(){
@@ -59,7 +64,9 @@ public class Game {
         return turnManager;
     }
 
-    public ScoreManager getScoreManager() {return scoreManager;}
+    public EndGameBonusManager getScoreManager() {return endGameBonusManager;}
+
+    public List<EndGameBonusStrategy> getScoringStrategies() {return scoringStrategies;}
 
     public DestinationTicketCardDeck getDestTicketCardDeck() {
         return destTicketCardDeck;

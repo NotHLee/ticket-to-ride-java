@@ -1,7 +1,6 @@
 package scoring;
 
 import actors.Player;
-import board.BoardMap;
 import board.City;
 import board.Route;
 
@@ -12,10 +11,10 @@ import java.util.*;
  *
  * @author Hao Yang
  */
-public class LongestPathScoringStrategy implements ScoringStrategy {
+public class LongestPathBonusStrategy implements EndGameBonusStrategy {
 
 
-    public LongestPathScoringStrategy() {}
+    public LongestPathBonusStrategy() {}
 
     public final static int LONGEST_PATH_BONUS = 10;
 

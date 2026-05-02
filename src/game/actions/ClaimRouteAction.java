@@ -6,9 +6,7 @@ import board.Route;
 import cards.TrainCarCard;
 import decks.DiscardPile;
 import enums.CardColour;
-import enums.TrainColour;
-import scoring.RouteScoringStrategy;
-import scoring.ScoreManager;
+import scoring.EndGameBonusManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,19 +19,19 @@ public class ClaimRouteAction extends Action{
     private DiscardPile discardPile;
     private BoardMap map;
     private int turnCost;
-    private ScoreManager scoreManager;
+    private EndGameBonusManager endGameBonusManager;
     private int playerCount;
 
     public ClaimRouteAction(BoardMap map,
                             Route route, Map<CardColour,Integer> cardToSpend,
-                            DiscardPile discardPile, ScoreManager scoreManager, int turnCost,
+                            DiscardPile discardPile, EndGameBonusManager endGameBonusManager, int turnCost,
                             int playerCount){
         this.route = route;
         this.cardToSpend = cardToSpend;
         this.discardPile = discardPile;
         this.map = map;
         this.turnCost = turnCost;
-        this.scoreManager = scoreManager;
+        this.endGameBonusManager = endGameBonusManager;
         this.playerCount = playerCount;
     }
 
@@ -94,9 +92,11 @@ public class ClaimRouteAction extends Action{
         player.addClaimRoute(route);
         player.usedTrainCar(route.getLength());
 
-        // add player score
-        scoreManager.setStrategy(new RouteScoringStrategy(route));
-        scoreManager.updateScores(List.of(player));
+//        // add player score
+//        endGameBonusManager.setStrategy(new RouteEndGameBonusStrategy(route));
+//        endGameBonusManager.updateScores(List.of(player));
+
+        player.addScore(route.getLength()); // TODO not correct
 
 
 
