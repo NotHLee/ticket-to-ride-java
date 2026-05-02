@@ -26,11 +26,14 @@ public class SwingRouteChoiceHandler {
 
         Map<CardColour, Integer> selectedCounts = new HashMap<>();
 
+
+
         // --- CREATE ROW FOR EACH COLOUR ---
         for (CardColour colour : hand.keySet()) {
 
             int owned = hand.get(colour).size();
             if (owned == 0) continue;
+
 
             JPanel row = new JPanel(new FlowLayout());
 

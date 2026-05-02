@@ -13,7 +13,7 @@ public class TrainCarDeckComponent extends JLabel implements MouseListener{
     public TrainCarDeckComponent(Runnable onClick) {
         super("DRAW", SwingConstants.CENTER);
         this.onClick = onClick;
-        setPreferredSize(new Dimension(140, 190));
+        setPreferredSize(new Dimension(130, 125));
         setOpaque(true);
         setBackground(UITheme.ACCENT);
         setForeground(UITheme.TEXT_LIGHT);

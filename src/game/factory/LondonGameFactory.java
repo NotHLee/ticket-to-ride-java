@@ -61,7 +61,7 @@ public class LondonGameFactory extends GameFactory {
         });
 
         for (int i = 0; i < LOCOMOTIVE_AMOUNT; i++) {
-            cards.add(new TrainCarCard(CardColour.GREY,true));
+            cards.add(new TrainCarCard(CardColour.LOCOMOTIVE,true));
         }
 
         Collections.shuffle(cards);

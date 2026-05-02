@@ -23,7 +23,7 @@ public class BoardPanel extends JPanel{
     public BoardPanel(BoardMap map, Consumer<Route> routeClickHandler){
         this.cities = map.getCities();
         this.routes = map.getRoutes();
-        setPreferredSize(new Dimension(800,600));
+        setPreferredSize(new Dimension(800,400));
         setBackground(UITheme.BACKGROUND);
 
         addMouseListener(new MouseAdapter() {
@@ -97,6 +97,8 @@ public class BoardPanel extends JPanel{
         super.paintComponent(g);
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
+
+
 
         // Enable smooth rendering
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,

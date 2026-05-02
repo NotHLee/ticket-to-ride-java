@@ -20,8 +20,8 @@ public class GreyRoute extends Route{
         // check if the player previous claim before this route
         if (!super.canClaim(player,cardToSpend, playerCount))return false;
         Map<CardColour, Integer> noWild = new HashMap<>(cardToSpend);
-        noWild.remove(CardColour.GREY);
-        int wildCard = cardToSpend.getOrDefault(CardColour.GREY,0);
+        noWild.remove(CardColour.LOCOMOTIVE);
+        int wildCard = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE,0);
         int colourType = 0;
         for (CardColour color: noWild.keySet()){
             if (noWild.get(color)>0){

@@ -16,7 +16,7 @@ public class DeckDisplayPanel extends JPanel {
                             TrainCarCardDeck trainCarCardDeck,
                             IntConsumer onFaceUpClicked,
                             Runnable onDeckClicked) {
-        this.setPreferredSize(new Dimension(1400, 260));
+        this.setPreferredSize(new Dimension(1400, 175));
         this.setBackground(UITheme.PANEL_BG);
         this.setLayout(new BorderLayout(10, 0));
         this.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
@@ -28,7 +28,7 @@ public class DeckDisplayPanel extends JPanel {
         trainCarCardDeckPanel = new TrainCarCardDeckPanel(trainCarCardDeck, onDeckClicked);
         trainCarCardDeckPanel.setBorder(UITheme.titledBorder("Draw Pile"));
         trainCarCardDeckPanel.setBackground(UITheme.PANEL_BG);
-        trainCarCardDeckPanel.setPreferredSize(new Dimension(180, 240));
+        trainCarCardDeckPanel.setPreferredSize(new Dimension(180, 60));
 
         add(faceUpDisplayPanel, BorderLayout.CENTER);
         add(trainCarCardDeckPanel, BorderLayout.EAST);

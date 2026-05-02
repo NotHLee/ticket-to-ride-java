@@ -26,7 +26,7 @@ public class ColourRoute extends Route{
         if (!super.canClaim(player,cardToSpend, playerCount))return false;
 
         int owned = cardToSpend.getOrDefault(getColour(),0);
-        int wild = cardToSpend.getOrDefault(CardColour.GREY,0);
+        int wild = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE,0);
 
         int cardClaim = owned + wild;
         return cardClaim == getLength();
