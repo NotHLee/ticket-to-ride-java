@@ -1,11 +1,13 @@
 package ui;
 
 import actors.Player;
+import cards.TrainCarCard;
 import enums.CardColour;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.Map;
+import java.util.List;
 
 public class CardHandPanel extends JPanel {
 
@@ -48,10 +50,11 @@ public class CardHandPanel extends JPanel {
 
     public void updateCards(){
         removeAll();
-        Map<CardColour,Integer> cards = player.getTrainCarCards();
+
+        Map<CardColour,List<TrainCarCard>> cards = player.getTrainCarCards();
 
         for(CardColour colour: cards.keySet()){
-            int amount =  cards.get(colour);
+            int amount =  cards.get(colour).size();
 
             JPanel box = createColorBox(colour,amount);
 
