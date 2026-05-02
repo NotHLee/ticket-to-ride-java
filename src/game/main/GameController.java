@@ -50,7 +50,7 @@ public class GameController implements BoardMapListener,
         //
         if (game.isGameEnd() || action == null) return;
 
-        // insufficient
+        // insufficient cost
         if (!game.canExecuteAction(action)) {
             JOptionPane.showMessageDialog(
                     null,
@@ -76,7 +76,7 @@ public class GameController implements BoardMapListener,
         action.execute(player);
         game.settle();
 
-        if(game.checkTurnEnd(action)){
+        if (game.checkTurnEnd(action) || game.isPlayerStuck()) {
             nextTurn();
         }
 
