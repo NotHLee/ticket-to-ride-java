@@ -62,7 +62,7 @@ public abstract class GameFactory {
                 player.addTrainCarCard(card);
             }
 
-            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck,new SwingChoiceHandler(),2);
+            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck,new SwingChoiceHandler(),3,2,3,2);
             action.execute(player);
         }
 

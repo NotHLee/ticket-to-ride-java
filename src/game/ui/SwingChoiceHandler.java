@@ -11,7 +11,7 @@ public class SwingChoiceHandler {
     }
 
 
-    public ArrayList<DestinationTicketCard> chooseTickets(ArrayList<DestinationTicketCard> drawn, int minKeep) {
+    public ArrayList<DestinationTicketCard> chooseTickets(ArrayList<DestinationTicketCard> drawn, int minKeep,int maxDraw) {
         // when ui come out press on dra destination card?
         // then 3 cards will appear
         // the user then can use checkbox to click what they want
@@ -44,9 +44,15 @@ public class SwingChoiceHandler {
             }
 
             if(chosenCards.size()<minKeep){
-                JOptionPane.showMessageDialog(null,"You need to pick at least 2 destination cards","Warning",JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null,"You need to pick at least " + minKeep+ " destination cards","Warning",JOptionPane.ERROR_MESSAGE);
                 continue;
+            }if (chosenCards.size()>maxDraw){
+                System.out.println(chosenCards.size());
+                JOptionPane.showMessageDialog(null,"You only can draw "+maxDraw+" destination cards","Warning",JOptionPane.ERROR_MESSAGE);
+                continue;
+
             }
+
             return chosenCards;
         }
        // return null;
