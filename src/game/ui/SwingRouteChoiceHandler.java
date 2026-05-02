@@ -3,12 +3,15 @@ package ui;
 import actors.Player;
 import board.Route;
 
+import cards.TrainCarCard;
 import enums.CardColour;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 public class SwingRouteChoiceHandler {
 
@@ -21,7 +24,7 @@ public class SwingRouteChoiceHandler {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-        Map<CardColour, Integer> hand = player.getTrainCarCards();
+        Map<CardColour, List<TrainCarCard>> hand = player.getTrainCarCards();
 
         final int[] colourCount = {0};
         final int[] wildCount = {0};
@@ -31,13 +34,10 @@ public class SwingRouteChoiceHandler {
 
         if (route.isWild()) {
             colourPicker = new JComboBox<>();
-            // dont do string comparision TODO: logic not the best
-            Map<CardColour, Integer> copyHand = new HashMap<>(hand);
-            copyHand.remove(CardColour.GREY);
-            for (CardColour c : copyHand.keySet()) {
-
-                colourPicker.addItem(c);
-
+            for (CardColour c : hand.keySet()) {
+                if (c != CardColour.GREY && !hand.get(c).isEmpty()) {
+                    colourPicker.addItem(c);
+                }
             }
 
             panel.add(new JLabel("Choose colour:"));
@@ -70,7 +70,7 @@ public class SwingRouteChoiceHandler {
                             ? colourPicker.getItemAt(colourPicker.getSelectedIndex())
                             : route.getColour();
 
-            int owned = hand.getOrDefault(selected, 0);
+            int owned = hand.getOrDefault(selected, new ArrayList<>()).size();
 
             if (colourCount[0] < owned) {
                 colourCount[0]++;
@@ -90,7 +90,7 @@ public class SwingRouteChoiceHandler {
         JButton minusW = new JButton("-");
         JButton plusW = new JButton("+");
 
-        int wildOwned = hand.getOrDefault(CardColour.GREY, 0);
+        int wildOwned = hand.getOrDefault(CardColour.GREY, new ArrayList<>()).size();
 
         minusW.addActionListener(e -> {
             if (wildCount[0] > 0) {

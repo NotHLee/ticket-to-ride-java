@@ -2,6 +2,7 @@ package actors;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import board.Route;
@@ -16,7 +17,7 @@ public class Player {
     private String name;
     private TrainColour trainColour;
     private int trainCar;
-    private Map<CardColour, Integer> trainCarCards;
+    private Map<CardColour, List<TrainCarCard>> trainCarCards;
     private ArrayList<DestinationTicketCard> destinationTicketCards;
     private ArrayList<Route> claimedRoute;
     private int score = 0;
@@ -46,9 +47,9 @@ public class Player {
     }
 
     public void addTrainCarCard(TrainCarCard card){
-        int amount = trainCarCards.getOrDefault(card.getColour(),0);
-
-        trainCarCards.put(card.getColour(),amount+1);
+        List<TrainCarCard> trainList = trainCarCards.getOrDefault(card.getColour(),new ArrayList<>());
+        trainList.add(card);
+        trainCarCards.put(card.getColour(),trainList);
         notifyListeners();
 
     }
@@ -58,17 +59,28 @@ public class Player {
         this.trainCar-=amount;
     }
 
-    public void removeTrainCarCard(CardColour color, int amount){
+    public void removeTrainCarCard(TrainCarCard card){
 
-        int current = trainCarCards.getOrDefault(color,0);
-        int remaining = current - amount;
-        if (remaining <= 0){
-            trainCarCards.remove(color);
-        }else{
-            trainCarCards.put(color,remaining);
+        List<TrainCarCard> trainList = trainCarCards.getOrDefault(card.getColour(),new ArrayList<>());
+        if (trainList.size()!=0){
+            trainList.remove(card);
+
         }
+
         notifyListeners();
 
+    }
+
+    public List<TrainCarCard> removeTrainCarCardByColour(CardColour color, int amount){
+        List<TrainCarCard> trainList = trainCarCards.getOrDefault(color,new ArrayList<>());
+        List<TrainCarCard> removeList = new ArrayList<>();
+        if (!trainList.isEmpty()){
+            for (int i=0; i<amount;i++){
+                removeList.add(trainList.removeFirst());
+            }
+        }
+
+        return  removeList;
     }
 
     public void addDestinationCard(DestinationTicketCard card){
@@ -97,14 +109,14 @@ public class Player {
         return destinationTicketCards;
     }
 
-    public Map<CardColour,Integer> getTrainCarCards(){
+    public Map<CardColour,List<TrainCarCard>> getTrainCarCards(){
         return trainCarCards;
     }
 
     public int getTrainCardCardsCount(){
         int totalCards = 0;
-        for (int count : trainCarCards.values()){
-            totalCards += count;
+        for (List<TrainCarCard> cards : trainCarCards.values()){
+            totalCards += cards.size();
         }
         return totalCards;
     }

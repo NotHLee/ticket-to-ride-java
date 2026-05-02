@@ -24,9 +24,12 @@ public class DiscardPile implements TrainCarDeckListener, FaceUpDisplayListener 
     }
 
     public void addCards(Collection<TrainCarCard> newCards) {
+
         for (TrainCarCard c : newCards) {
             if (c != null) cards.add(c);
         }
+
+
     }
 
     public void replenish(TrainCarCardDeck deck) {
