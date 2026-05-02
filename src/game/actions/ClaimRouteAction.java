@@ -5,7 +5,10 @@ import board.BoardMap;
 import board.Route;
 import decks.DiscardPile;
 import enums.CardColour;
+import scoring.RouteScoringStrategy;
+import scoring.ScoreManager;
 
+import java.util.List;
 import java.util.Map;
 
 public class ClaimRouteAction extends Action{
@@ -15,26 +18,37 @@ public class ClaimRouteAction extends Action{
     private DiscardPile discardPile;
     private BoardMap map;
     private int turnCost;
+    private ScoreManager scoreManager;
+    private int playerCount;
 
-    public ClaimRouteAction(BoardMap map, Route route, Map<CardColour,Integer> cardToSpend, DiscardPile discardPile, int turnCost){
+    public ClaimRouteAction(BoardMap map,
+                            Route route, Map<CardColour,Integer> cardToSpend,
+                            DiscardPile discardPile, ScoreManager scoreManager, int turnCost,
+                            int playerCount){
         this.route = route;
         this.cardToSpend = cardToSpend;
         this.discardPile = discardPile;
         this.map = map;
         this.turnCost = turnCost;
+        this.scoreManager = scoreManager;
+        this.playerCount = playerCount;
     }
 
 
     @Override
     public boolean validate(Player player) {
 
-        if (route.isClaimed()) return false;
+        //if (route.isClaimed()) return false;
+
+        if (!route.getConnection().canBeClaimBy(player,playerCount)){
+            return false;
+        }
         int totalCards = 0;
         for (int count: cardToSpend.values()){
             totalCards += count;
         }
 
-        System.out.println(totalCards+ " "+ route.getLength());
+        //System.out.println(totalCards+ " "+ route.getLength());
 
         // check if the player got enough cards to claim
         if (totalCards != route.getLength()) return false;
@@ -62,8 +76,9 @@ public class ClaimRouteAction extends Action{
 
     @Override
     public int execute(Player player) {
+        System.out.println("are u executing claim route?");
 
-        // need to add listerner in board map to update the ui
+        // need to add listener in board map to update the ui
         for (CardColour color: cardToSpend.keySet()){
             int count = cardToSpend.get(color);
             player.removeTrainCarCard(color,count);
@@ -74,6 +89,9 @@ public class ClaimRouteAction extends Action{
         player.usedTrainCar(route.getLength());
 
         // add player score
+        scoreManager.setStrategy(new RouteScoringStrategy(route));
+        scoreManager.updateScores(List.of(player));
+
 
 
 

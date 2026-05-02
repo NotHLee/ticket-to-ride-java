@@ -3,17 +3,18 @@ package actions;
 import actors.Player;
 import cards.DestinationTicketCard;
 import decks.DestinationTicketCardDeck;
-import interfaces.TicketChoiceHandler;
+import ui.SwingChoiceHandler;
+import ui.SwingRouteChoiceHandler;
 
 import java.util.ArrayList;
 
 public class DrawDestinationCardAction extends Action {
 
     private final DestinationTicketCardDeck deck;
-    private final TicketChoiceHandler choiceHandler;
+    private final SwingChoiceHandler choiceHandler;
     private final int turnCost;
 
-    public DrawDestinationCardAction(DestinationTicketCardDeck deck, TicketChoiceHandler choiceHandler, int turnCost) {
+    public DrawDestinationCardAction(DestinationTicketCardDeck deck, SwingChoiceHandler choiceHandler, int turnCost) {
         this.deck = deck;
         this.choiceHandler = choiceHandler;
         this.turnCost = turnCost;

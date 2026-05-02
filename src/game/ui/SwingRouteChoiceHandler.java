@@ -4,19 +4,18 @@ import actors.Player;
 import board.Route;
 
 import enums.CardColour;
-import interfaces.RouteChoiceHandler;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 
-public class SwingRouteChoiceHandler implements RouteChoiceHandler {
+public class SwingRouteChoiceHandler {
 
     public SwingRouteChoiceHandler() {
     }
 
-    @Override
+
     public Map<CardColour, Integer> chooseCardsToSpend(Player player, Route route) {
 
         JPanel panel = new JPanel();
