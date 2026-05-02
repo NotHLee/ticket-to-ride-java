@@ -29,10 +29,7 @@ public class ColourRoute extends Route{
         int wild = cardToSpend.getOrDefault(CardColour.GREY,0);
 
         int cardClaim = owned + wild;
-        if (cardClaim != getLength())return false;
-
-        return true;
-
+        return cardClaim == getLength();
 
 
     }

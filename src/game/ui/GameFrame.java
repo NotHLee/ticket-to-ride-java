@@ -4,11 +4,9 @@ import actions.ClaimRouteAction;
 import actions.DrawDestinationCardAction;
 import actions.DrawFaceUpCardAction;
 import actions.DrawFromDeckAction;
-import cards.TrainCarCard;
 import enums.CardColour;
 import main.Game;
 import main.GameController;
-import scoring.ScoreManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -39,7 +37,7 @@ public class GameFrame extends JFrame {
             System.out.println("erm suppose im clicking u");
 
 
-            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),new ScoreManager(),2,game.getPlayerCount()));
+            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),2,game.getPlayerCount()));
         });
 
         cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),3,1,3,2)));

@@ -1,7 +1,7 @@
 package main;
 
 import actors.Player;
-import interfaces.listeners.TurnManagerListener;
+import listeners.TurnManagerListener;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

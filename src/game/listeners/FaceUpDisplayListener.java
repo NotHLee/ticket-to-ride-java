@@ -1,6 +1,5 @@
-package interfaces.listeners;
+package listeners;
 
-import cards.TrainCarCard;
 import decks.FaceUpDisplay;
 
 public interface FaceUpDisplayListener {

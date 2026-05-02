@@ -5,27 +5,22 @@ import actors.Player;
 import board.BoardMap;
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
-import interfaces.listeners.BoardMapListener;
-import interfaces.listeners.FaceUpDisplayListener;
-import interfaces.listeners.PlayerListener;
-import interfaces.listeners.TrainCarDeckListener;
-import interfaces.listeners.TurnManagerListener;
+import listeners.*;
+import ui.EndGameDialog;
 import ui.GameFrame;
 
 import javax.swing.*;
 
 public class GameController implements BoardMapListener,
-                                       FaceUpDisplayListener,
-                                       PlayerListener,
-                                       TrainCarDeckListener,
-                                       TurnManagerListener {
+        FaceUpDisplayListener,
+        PlayerListener,
+        TrainCarDeckListener,
+        TurnManagerListener {
 
     private final Game game;
     private GameFrame gameFrame;
-    private int turnCostUsed = 0;
-    private static final int MAX_TURN_COST = 2;
 
-
+    private boolean finalRoundNotified = false;
 
     public GameController(Game game) {
         this.game = game;
@@ -44,65 +39,73 @@ public class GameController implements BoardMapListener,
         }
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
-        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
+        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer());
         gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
     }
 
     // ---- single dispatcher (every action flows through here) ----
 
     public void execute(Action action) {
-        if (action == null) return;
-        if (turnCostUsed+action.getTurnCost()> MAX_TURN_COST){
+
+        //
+        if (game.isGameEnd() || action == null) return;
+
+        // insufficient
+        if (!game.canExecuteAction(action)) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Choose another action:\n1. Draw non-locomotive train car card from face up cards\n2. Draw from blind deck",
+                    "Illegal action",
+                    JOptionPane.WARNING_MESSAGE
+            );
             return;
         }
 
+        // failed to perform action
         Player player = game.getCurrentPlayer();
-        System.out.println("we gonna validated action neow in controller");
         if (!action.validate(player)) {
             JOptionPane.showMessageDialog(
                     null,
-                    "Invalid Action selection!"
+                    "This action has failed to perform because you failed to meet the criteria",
+                    "Invalid action",
+                    JOptionPane.WARNING_MESSAGE
             );
             return;
         }
 
         action.execute(player);
+        game.settle();
 
-        turnCostUsed+= action.getTurnCost();
-        if(turnCostUsed>= MAX_TURN_COST){
-            endTurn();
+        if(game.checkTurnEnd(action)){
+            nextTurn();
         }
 
     }
 
-    // ---- click handlers (views close over these — each builds an Action) ----
+    public void nextTurn(){
+        game.checkFinalRound(game.getCurrentPlayer());
+        game.resetTurnCost();
 
-//    public void drawFaceUp(int cardIndex) {
-//
-//        execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(), cardIndex));
-//    }
-//
-//    public void drawFromDeck() {
-//
-//        execute(new DrawFromDeckAction(game.getTrainCarDeck()));
-//    }
-//
-//    public void drawDestinationTickets() {
-//        if(hasChosenAction) return;
-//        hasChosenAction= true;
-//        execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(), ticketChoiceHandler));
-//        endTurn();
-//    }
+        if (game.isFinalRound() && !finalRoundNotified){
+            EndGameDialog.showFinalRound();
+            finalRoundNotified = true;
+        }
 
-    public void endTurn(){
-        turnCostUsed = 0;
-        nextTurn();
+        if (game.finalRoundEnd()){
+            endGame();
+            return;
+        }
 
+        game.nextTurn();
     }
 
+    private void endGame() {
+        game.endGame();
 
-    public void nextTurn() {
-        game.getTurnManager().nextTurn();
+        // show end game ui
+        EndGameDialog.showFinalScore(game.getPlayers());
+        EndGameDialog.showGameOver();
+        gameFrame.dispose();
     }
 
     // ---- model listeners (push fresh state into views) ----
@@ -119,14 +122,13 @@ public class GameController implements BoardMapListener,
 
         );
         gameFrame.getPlayerPanel().setPlayer(currentPlayer);
+        gameFrame.getHeaderPanel().refresh(currentPlayer);
     }
 
     @Override
     public void onPlayerChange(Player player) {
-        if (player == game.getCurrentPlayer()) {
-            gameFrame.getCardDisplayPanel().setPlayer(player);
-            gameFrame.getPlayerPanel().setPlayer(player);
-        }
+        gameFrame.getCardDisplayPanel().setPlayer(player);
+        gameFrame.getPlayerPanel().setPlayer(player);
     }
 
     @Override

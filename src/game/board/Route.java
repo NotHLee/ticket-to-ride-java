@@ -7,13 +7,13 @@ import java.util.Map;
 
 public abstract class Route {
 
-    private City city1;
-    private City city2;
-    private int length;
+    private final City city1;
+    private final City city2;
+    private final int length;
     private Player claimedBy;
     private Connection connection;
-    private CardColour colour;
-    private boolean wild;
+    private final CardColour colour;
+    private final boolean wild;
 
 
     public Route(City city1, City city2, int length, CardColour colour, Boolean wild ) {
@@ -34,8 +34,7 @@ public abstract class Route {
         for (int count: cardToSpend.values()){
             totalCards += count;
         }
-        if (totalCards != getLength()) return false;
-        return true;
+        return totalCards == getLength();
 
     }
 
