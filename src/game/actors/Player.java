@@ -79,6 +79,12 @@ public class Player {
                 removeList.add(trainList.removeFirst());
             }
         }
+        if(trainList.isEmpty()){
+            trainCarCards.remove(color);
+        }
+
+
+
 
         return  removeList;
     }

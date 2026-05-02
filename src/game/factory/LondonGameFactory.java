@@ -1,33 +1,140 @@
 package factory;
 
-import board.BoardMap;
-import board.City;
-import board.Connection;
-import board.Route;
-
+import actors.Player;
+import board.*;
+import cards.DestinationTicketCard;
+import cards.TrainCarCard;
+import decks.DestinationTicketCardDeck;
+import decks.TrainCarCardDeck;
 import enums.CardColour;
-import interfaces.BoardMapFactory;
+import enums.TrainColour;
 
 import java.util.*;
 
-public class LondonBoardMapFactory implements BoardMapFactory {
+public class LondonGameFactory extends GameFactory {
 
-    public LondonBoardMapFactory() {
+    public static final int PER_COLOR_TRAIN_AMOUNT = 6;
+    public static final int LOCOMOTIVE_AMOUNT = 8;
+    public static final int INITIAL_DRAW_AMOUNT = 4;
+    public static final int TRAIN_PER_PLAYER = 17;
+
+    private List<String> playerNames;
+
+    public LondonGameFactory(List<String> playerNames, int initialDraw, int minDraw, int maxDraw) {
+        super(playerNames,initialDraw,minDraw,maxDraw);
     }
 
-    @Override
-    public BoardMap createBoardMap() {
+    /**
+     * Method to create all train car cards in the gam
+     * @return TrainCarCardDeck
+     */
+    public TrainCarCardDeck createTrainCarCardDeck() {
+
+        List<TrainCarCard> cards = new ArrayList<>();
+        List<CardColour> trainColours = List.of(
+                CardColour.PINK, CardColour.BLUE, CardColour.YELLOW,
+                CardColour.ORANGE, CardColour.BLACK, CardColour.GREEN);
+
+        trainColours.forEach(colour -> {
+            for (int i = 0; i < PER_COLOR_TRAIN_AMOUNT; i++) {
+                cards.add(new TrainCarCard(colour,false));
+            }
+        });
+
+        for (int i = 0; i < LOCOMOTIVE_AMOUNT; i++) {
+            cards.add(new TrainCarCard(CardColour.GREY,true));
+        }
+
+        Collections.shuffle(cards);
+        TrainCarCardDeck deck = new TrainCarCardDeck();
+        deck.addCards(cards);
+
+        return deck;
+    }
+
+    /**
+     * create the deck of destination cards
+     * @param map Board Map
+     * @return DestinationTicketCardDeck
+     */
+    protected DestinationTicketCardDeck createDestinationDeck(BoardMap map) {
+
+        ArrayList<DestinationTicketCard> tickets = createTickets(map);
+        Collections.shuffle(tickets);
+
+        return new DestinationTicketCardDeck(tickets);
+    }
+
+
+    /**
+     * helper function to create a destination ticket
+     * @param map board map
+     * @param city1
+     * @param city2
+     * @param points
+     * @return a DestinationTicketCard
+     */
+    private DestinationTicketCard createDestinationTicket(BoardMap map, String city1, String city2, int points){
+            City cityOne = map.getCityByName(city1);
+            City cityTwo = map.getCityByName(city2);
+
+
+            return new DestinationTicketCard(cityOne,cityTwo,points);
+        }
+
+    /**
+     * create 20 the destination tickets in the game
+     * @param boardMap
+     * @return a list of destination tickets
+     */
+    private ArrayList<DestinationTicketCard> createTickets(BoardMap boardMap){
+        ArrayList<DestinationTicketCard> tickets = new ArrayList<>();
+
+        tickets.add(createDestinationTicket(boardMap,"Baker Street","Brick Lane",4));
+        tickets.add(createDestinationTicket(boardMap,"Baker Street","St Paul's",9));
+        tickets.add(createDestinationTicket(boardMap,"St Paul's","Big Ben",5));
+        tickets.add(createDestinationTicket(boardMap,"King's Cross","Waterloo",8));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Palace","British Museum",4));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Palace","Tower of London",5));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Palace","Globe Theatre",5));
+        tickets.add(createDestinationTicket(boardMap,"Hyde Park","Globe Theatre",5));
+        tickets.add(createDestinationTicket(boardMap,"Hyde Park","Elephant & Castle",5));
+        tickets.add(createDestinationTicket(boardMap,"Waterloo","Brick Lane",4));
+        tickets.add(createDestinationTicket(boardMap,"Waterloo","Tower of London",6));
+        tickets.add(createDestinationTicket(boardMap,"Trafalgar Square","Brick Lane",7));
+        tickets.add(createDestinationTicket(boardMap,"Big Ben","Brick Lane",5));
+        tickets.add(createDestinationTicket(boardMap,"Covent Garden","Elephant & Castle",6));
+        tickets.add(createDestinationTicket(boardMap,"Regent's Park","Tower of London",12));
+        tickets.add(createDestinationTicket(boardMap,"The Charterhouse","Elephant & Castle",5));
+        tickets.add(createDestinationTicket(boardMap,"Piccadilly Circus","Elephant & Castle",11));
+        tickets.add(createDestinationTicket(boardMap,"British Museum","Globe Theatre",6));
+        tickets.add(createDestinationTicket(boardMap,"Brick Lane","Covent Garden",11));
+        tickets.add(createDestinationTicket(boardMap,"King's Cross","Waterloo",8));
+
+        return tickets;
+
+    }
+
+    /**
+     * created board map with the list of city and route
+     * @return the board map
+     */
+    protected BoardMap createBoardMap() {
         Map<String, City> city = createCities();
 
-        ArrayList <City> cityList = new ArrayList<>(city.values());
+        ArrayList<City> cityList = new ArrayList<>(city.values());
         ArrayList <Route> routes = createRoutes(city);
 
         BoardMap map = new BoardMap(cityList,routes);
 
-        
+
         return map;
     }
 
+    /**
+     * create all the cities in the London map
+     * @return a hash map of cities
+     */
     private Map<String, City> createCities(){
         Map<String, City> cities = new HashMap<>();
 
@@ -52,7 +159,12 @@ public class LondonBoardMapFactory implements BoardMapFactory {
         return cities;
     }
 
-    private ArrayList<Route> createRoutes(Map<String, City> c) {
+    /**
+     * helper function to create all the routes in the map
+     * @param c a hash map of cities where the key is the name of the city
+     * @return a list of routes
+     */
+    protected ArrayList<Route> createRoutes(Map<String, City> c) {
         ArrayList<Route> routes = new ArrayList<>();
 
         addConnection(routes, c.get("Regent's Park"), c.get("Baker Street"), 2, false, CardColour.BLUE);
@@ -131,6 +243,17 @@ public class LondonBoardMapFactory implements BoardMapFactory {
 
         return routes;
     }
+
+    /**
+     * a helper function to create connection between routes where each route will have a reference to who is connected to
+     * @param routes
+     * @param a
+     * @param b
+     * @param length
+     * @param isWild
+     * @param colours
+     */
+
     private void addConnection(List<Route> routes,
                                City a,
                                City b,
@@ -140,8 +263,16 @@ public class LondonBoardMapFactory implements BoardMapFactory {
 
         List<Route> connectionRoutes = new ArrayList<>();
 
+
+
         for (CardColour colour : colours) {
-            Route r = new Route(a, b, length, colour, isWild);
+            Route r;
+            if (isWild){
+                 r = new GreyRoute(a,b,length,colour,isWild);
+            }else{
+                 r = new ColourRoute(a, b, length, colour, isWild);
+            }
+
             connectionRoutes.add(r);
         }
 
@@ -152,4 +283,23 @@ public class LondonBoardMapFactory implements BoardMapFactory {
             routes.add(r);
         }
     }
+
+    /**
+     * Helper function to create all the players and assign their train car colour to them
+     * @return a list of players
+     */
+    protected ArrayList<Player> createPlayers(List<String>playerNames){
+
+        ArrayList<Player> players = new ArrayList<>();
+        TrainColour[] colors = TrainColour.values();
+        if (playerNames.size()>colors.length){
+            throw new IllegalArgumentException("Too many players");
+        }
+        for (int i = 0; i<playerNames.size();i++){
+            players.add(new Player(playerNames.get(i),colors[i], TRAIN_PER_PLAYER));
+        }
+
+        return players;
+    }
+
 }

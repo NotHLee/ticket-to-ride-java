@@ -2,8 +2,8 @@ package ui;
 import actors.Player;
 import board.BoardMap;
 import board.City;
-import board.Route;
 
+import board.Route;
 import enums.CardColour;
 
 import javax.swing.*;
