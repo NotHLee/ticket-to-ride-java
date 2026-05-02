@@ -3,6 +3,7 @@ package main;
 import actions.Action;
 import actors.Player;
 import board.BoardMap;
+import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
 import decks.FaceUpDisplay;
@@ -73,8 +74,6 @@ public class Game {
     public void resetTurnCost(){
         turnCostUsed = 0;
     }
-
-    public int getTurnCost(){return turnCostUsed;}
 
     public boolean isFinalRound(){
         return finalRound;
@@ -147,4 +146,55 @@ public class Game {
         return players.size();
     }
 
+    /**
+     * Run the card-flow cascade until it reaches a fixed point:
+     *   A. empty deck + non-empty discard → recycle discard into deck
+     *   B. face-up has null slot + deck non-empty → fill from deck
+     *   C. ≥3 locomotives face-up + enough cards available → discard face-up, refill
+     *
+     * Each rule mutates state via silent setters; no observer cascade re-enters.
+     * Call this once after every top-level player action.
+     */
+    public void settle() {
+        boolean changed = true;
+        while (changed) {
+            changed = false;
+
+            // Rule A: recycle discard into empty deck
+            if (trainCarCardDeck.isEmpty() && !discardPile.isEmpty()) {
+                discardPile.replenish(trainCarCardDeck);
+                changed = true;
+            }
+
+            // Rule B: refill face-up nulls from deck
+            TrainCarCard[] visible = faceUpDisplay.getVisibleCards();
+            for (int i = 0; i < visible.length; i++) {
+                if (visible[i] == null && !trainCarCardDeck.isEmpty()) {
+                    faceUpDisplay.setSlot(i, trainCarCardDeck.drawCard());
+                    changed = true;
+                }
+            }
+
+            // Rule C: locomotive rule — clear visible if too many locomotives
+            if (shouldTriggerLocomotiveRule()) {
+                discardPile.addCards(faceUpDisplay.discard());
+                changed = true;
+            }
+        }
+    }
+
+    private boolean shouldTriggerLocomotiveRule() {
+        if (faceUpDisplay.countLocomotives() < FaceUpDisplay.LOCOMOTIVE_THRESHOLD) {
+            return false;
+        }
+        long poolSize = trainCarCardDeck.getSize()
+                + discardPile.getSize()
+                + faceUpDisplay.getSize();
+        long poolNonLocomotives = trainCarCardDeck.getNonLocomotiveSize()
+                + discardPile.getNonLocomotiveSize()
+                + faceUpDisplay.countNonLocomotives();
+
+        return poolSize >= FaceUpDisplay.NUM_DISPLAY_CARDS
+                && poolNonLocomotives >= 3;
+    }
 }

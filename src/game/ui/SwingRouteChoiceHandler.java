@@ -1,7 +1,6 @@
 package ui;
 
 import actors.Player;
-
 import board.Route;
 import cards.TrainCarCard;
 import enums.CardColour;
@@ -9,8 +8,8 @@ import enums.CardColour;
 import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.List;
+import java.util.Map;
 
 public class SwingRouteChoiceHandler {
 

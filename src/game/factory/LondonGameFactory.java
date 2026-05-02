@@ -26,23 +26,18 @@ public class LondonGameFactory extends GameFactory {
     public static final int INITIAL_DEST_MIN = 2;
     public static final int INITIAL_DEST_MAX = 3;
 
-
-    private List<String> playerNames;
-
     public LondonGameFactory(List<String> playerNames) {
         super(playerNames);
     }
 
     public void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players){
-        for (int i = 0; i< players.size();i++){
-
-            Player player = players.get(i);
-            for(int j= 0; j < INITIAL_DRAW_AMOUNT; j++){
+        for (Player player : players) {
+            for (int j = 0; j < INITIAL_DRAW_AMOUNT; j++) {
                 TrainCarCard card = trainCarCardDeck.drawCard();
                 player.addTrainCarCard(card);
             }
 
-            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck,new SwingChoiceHandler(),INITIAL_DEST_DRAW,INITIAL_DEST_MIN,INITIAL_DEST_MAX,2);
+            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck, new SwingChoiceHandler(), INITIAL_DEST_DRAW, INITIAL_DEST_MIN, INITIAL_DEST_MAX, 2);
             action.execute(player);
         }
 
@@ -149,10 +144,7 @@ public class LondonGameFactory extends GameFactory {
         ArrayList<City> cityList = new ArrayList<>(city.values());
         ArrayList <Route> routes = createRoutes(city);
 
-        BoardMap map = new BoardMap(cityList,routes);
-
-
-        return map;
+        return new BoardMap(cityList,routes);
     }
 
     /**

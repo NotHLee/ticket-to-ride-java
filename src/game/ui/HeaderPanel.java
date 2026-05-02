@@ -19,14 +19,10 @@ public class HeaderPanel extends JPanel {
         this.add(statusLabel);
     }
 
-    public void refresh(Player currentPlayer, int turnCostUsed) {
+    public void refresh(Player currentPlayer) {
         String name = currentPlayer != null ? currentPlayer.getName() : "";
         String message;
-        if (turnCostUsed == 0) {
-            message = name + "'s turn — choose an action";
-        } else {
-            message = name + " — pick another train car card";
-        }
+        message = name + "'s turn — choose an action";
         statusLabel.setText(message);
     }
 }

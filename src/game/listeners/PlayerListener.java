@@ -1,4 +1,4 @@
-package interfaces.listeners;
+package listeners;
 
 import actors.Player;
 

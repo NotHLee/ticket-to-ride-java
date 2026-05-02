@@ -10,19 +10,19 @@ import cards.DestinationTicketCard;
 import cards.TrainCarCard;
 import enums.CardColour;
 import enums.TrainColour;
-import interfaces.listeners.PlayerListener;
+import listeners.PlayerListener;
 
 public class Player {
 
-    private String name;
-    private TrainColour trainColour;
+    private final String name;
+    private final TrainColour trainColour;
     private int trainCar;
-    private Map<CardColour, List<TrainCarCard>> trainCarCards;
-    private ArrayList<DestinationTicketCard> destinationTicketCards;
-    private ArrayList<Route> claimedRoutes;
+    private final Map<CardColour, List<TrainCarCard>> trainCarCards;
+    private final ArrayList<DestinationTicketCard> destinationTicketCards;
+    private final ArrayList<Route> claimedRoutes;
     private int score = 0;
 
-    private ArrayList<PlayerListener> listeners = new ArrayList<>();
+    private final ArrayList<PlayerListener> listeners = new ArrayList<>();
 
     public Player(String name, TrainColour trainColor, int trainCar){
         this.name = name;
@@ -38,7 +38,6 @@ public class Player {
     }
 
     private void notifyListeners(){
-
         listeners.forEach(l -> l.onPlayerChange(this));
     }
 
@@ -59,18 +58,6 @@ public class Player {
         this.trainCar-=amount;
     }
 
-    public void removeTrainCarCard(TrainCarCard card){
-
-        List<TrainCarCard> trainList = trainCarCards.getOrDefault(card.getColour(),new ArrayList<>());
-        if (trainList.size()!=0){
-            trainList.remove(card);
-
-        }
-
-        notifyListeners();
-
-    }
-
     public List<TrainCarCard> removeTrainCarCardByColour(CardColour color, int amount){
         List<TrainCarCard> trainList = trainCarCards.getOrDefault(color,new ArrayList<>());
         List<TrainCarCard> removeList = new ArrayList<>();
@@ -83,10 +70,7 @@ public class Player {
             trainCarCards.remove(color);
         }
 
-
-
-
-        return  removeList;
+        return removeList;
     }
 
     public void addDestinationCard(DestinationTicketCard card){
@@ -132,14 +116,5 @@ public class Player {
     }
 
     public int getScore() { return score; }
-
-    public int getTrainCarCardByColour(TrainCarCard color){
-        // not sure how are we going to store the train car cards for the player
-        return 0;
-    }
-
-    public int getTrainCardRemaining(){
-        return trainCar;
-    }
 
 }

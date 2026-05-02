@@ -5,24 +5,17 @@ import actors.Player;
 import board.BoardMap;
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
-import interfaces.listeners.BoardMapListener;
-import interfaces.listeners.FaceUpDisplayListener;
-import interfaces.listeners.PlayerListener;
-import interfaces.listeners.TrainCarDeckListener;
-import interfaces.listeners.TurnManagerListener;
-import scoring.EndGameBonusStrategy;
+import listeners.*;
 import ui.EndGameDialog;
 import ui.GameFrame;
 
 import javax.swing.*;
-import java.util.HashMap;
-import java.util.Map;
 
 public class GameController implements BoardMapListener,
-                                       FaceUpDisplayListener,
-                                       PlayerListener,
-                                       TrainCarDeckListener,
-                                       TurnManagerListener {
+        FaceUpDisplayListener,
+        PlayerListener,
+        TrainCarDeckListener,
+        TurnManagerListener {
 
     private final Game game;
     private GameFrame gameFrame;
@@ -46,7 +39,7 @@ public class GameController implements BoardMapListener,
         }
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
-        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), game.getTurnCost());
+        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer());
         gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
     }
 
@@ -54,20 +47,34 @@ public class GameController implements BoardMapListener,
 
     public void execute(Action action) {
 
+        //
         if (game.isGameEnd() || action == null) return;
 
-        Player player = game.getCurrentPlayer();
-        if (!action.validate(player)) {
+        // insufficient
+        if (!game.canExecuteAction(action)) {
             JOptionPane.showMessageDialog(
                     null,
-                    "Invalid Action selection!"
+                    "Choose another action:\n1. Draw non-locomotive train car card from face up cards\n2. Draw from blind deck",
+                    "Illegal action",
+                    JOptionPane.WARNING_MESSAGE
             );
             return;
         }
 
-        if (!game.canExecuteAction(action)) {return;}
+        // failed to perform action
+        Player player = game.getCurrentPlayer();
+        if (!action.validate(player)) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "This action has failed to perform because you failed to meet the criteria",
+                    "Invalid action",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
 
         action.execute(player);
+        game.settle();
 
         if(game.checkTurnEnd(action)){
             nextTurn();
@@ -115,14 +122,13 @@ public class GameController implements BoardMapListener,
 
         );
         gameFrame.getPlayerPanel().setPlayer(currentPlayer);
+        gameFrame.getHeaderPanel().refresh(currentPlayer);
     }
 
     @Override
     public void onPlayerChange(Player player) {
-        if (player == game.getCurrentPlayer()) {
-            gameFrame.getCardDisplayPanel().setPlayer(player);
-            gameFrame.getPlayerPanel().setPlayer(player);
-        }
+        gameFrame.getCardDisplayPanel().setPlayer(player);
+        gameFrame.getPlayerPanel().setPlayer(player);
     }
 
     @Override

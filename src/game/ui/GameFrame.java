@@ -7,7 +7,6 @@ import actions.DrawFromDeckAction;
 import enums.CardColour;
 import main.Game;
 import main.GameController;
-import scoring.EndGameBonusManager;
 
 import javax.swing.*;
 import java.awt.*;

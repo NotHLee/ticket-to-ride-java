@@ -1,44 +1,66 @@
 package decks;
 
 import cards.TrainCarCard;
-import interfaces.listeners.FaceUpDisplayListener;
+import listeners.FaceUpDisplayListener;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.Objects;
 
 public class FaceUpDisplay {
 
     public static final int NUM_DISPLAY_CARDS = 5;
+    public static final int LOCOMOTIVE_THRESHOLD = 3;
+
     private final TrainCarCard[] visibleCards;
-    private final Supplier<TrainCarCard> refillSource;
     private final List<FaceUpDisplayListener> changeListeners = new ArrayList<>();
 
-    public FaceUpDisplay(Supplier<TrainCarCard> refillSource){
-        this.refillSource = refillSource;
+    public FaceUpDisplay(TrainCarCardDeck trainCarCardDeck){
         this.visibleCards = new TrainCarCard[NUM_DISPLAY_CARDS];
-        for (int i = 0; i < NUM_DISPLAY_CARDS; i++) {
-            visibleCards[i] = refillSource.get();
-        }
+        Arrays.setAll(visibleCards, i -> trainCarCardDeck.drawCard());
     }
 
     public TrainCarCard drawCard(int slot) {
         TrainCarCard selectedCard = visibleCards[slot];
-        visibleCards[slot] = refillSource.get();
-        notifyListener();
+        visibleCards[slot] = null;
+        notifyListeners();
         return selectedCard;
     }
 
-    /**
-     * Drains every slot, refills each from the source, then notifies observers once.
-     */
-    public TrainCarCard[] drainAndRefill() {
-        TrainCarCard[] drawn = visibleCards.clone();
-        for (int i = 0; i < NUM_DISPLAY_CARDS; i++) {
-            visibleCards[i] = refillSource.get();
+    public void setSlot(int slot, TrainCarCard card) {
+        visibleCards[slot] = card;
+        notifyListeners();
+    }
+
+    public List<TrainCarCard> discard() {
+        List<TrainCarCard> discarded = new ArrayList<>();
+        for (int i = 0; i < visibleCards.length; i++) {
+            if (visibleCards[i] != null) {
+                discarded.add(visibleCards[i]);
+                visibleCards[i] = null;
+            }
         }
-        notifyListener();
-        return drawn;
+        notifyListeners();
+        return discarded;
+    }
+
+    public long countLocomotives() {
+        return Arrays.stream(visibleCards)
+                .filter(Objects::nonNull)
+                .filter(TrainCarCard::isLocomotive)
+                .count();
+    }
+
+    public long countNonLocomotives() {
+        return Arrays.stream(visibleCards)
+                .filter(Objects::nonNull)
+                .filter(card -> !card.isLocomotive())
+                .count();
+    }
+
+    public long getSize() {
+        return Arrays.stream(visibleCards).filter(Objects::nonNull).count();
     }
 
     public TrainCarCard[] getVisibleCards() {
@@ -49,8 +71,7 @@ public class FaceUpDisplay {
         this.changeListeners.add(listener);
     }
 
-    private void notifyListener() {
+    public void notifyListeners() {
         this.changeListeners.forEach(l -> l.onFaceUpChange(this));
     }
-
 }

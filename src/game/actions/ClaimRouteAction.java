@@ -7,7 +7,6 @@ import board.RouteScore;
 import cards.TrainCarCard;
 import decks.DiscardPile;
 import enums.CardColour;
-import scoring.EndGameBonusManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,12 +14,12 @@ import java.util.Map;
 
 public class ClaimRouteAction extends Action{
 
-    private Route claimRoute;
-    private Map<CardColour,Integer> cardToSpend;
-    private DiscardPile discardPile;
-    private BoardMap map;
-    private int turnCost;
-    private int playerCount;
+    private final Route claimRoute;
+    private final Map<CardColour,Integer> cardToSpend;
+    private final DiscardPile discardPile;
+    private final BoardMap map;
+    private final int turnCost;
+    private final int playerCount;
 
     public ClaimRouteAction(BoardMap map,
                             Route route, Map<CardColour,Integer> cardToSpend,

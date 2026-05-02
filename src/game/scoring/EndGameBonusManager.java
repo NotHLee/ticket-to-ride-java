@@ -22,8 +22,7 @@ public class EndGameBonusManager {
 
     public Map<Player, Integer> calculateScores(List<Player> players) {
         // calculate score based on scoring strategy
-        Map<Player, Integer> scores = strategy.calculateScores(players);
-        return scores;
+        return strategy.calculateScores(players);
     }
 
     public void updateScores(Map<Player, Integer> scores) {
