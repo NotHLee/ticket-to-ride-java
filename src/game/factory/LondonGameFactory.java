@@ -1,0 +1,307 @@
+package factory;
+
+import actions.DrawDestinationCardAction;
+import actors.Player;
+import board.BoardMap;
+import board.City;
+import board.Connection;
+import board.Route;
+import cards.DestinationTicketCard;
+import cards.TrainCarCard;
+import decks.DestinationTicketCardDeck;
+import decks.DiscardPile;
+import decks.FaceUpDisplay;
+import decks.TrainCarCardDeck;
+import enums.CardColour;
+import enums.TrainColour;
+import interfaces.GameFactory;
+import main.Game;
+import main.TurnManager;
+import ui.SwingChoiceHandler;
+
+import java.util.*;
+
+public class LondonGameFactory extends GameFactory {
+
+    public static final int PER_COLOR_TRAIN_AMOUNT = 6;
+    public static final int LOCOMOTIVE_AMOUNT = 8;
+    public static final int INITIAL_DRAW_AMOUNT = 4;
+    public static final int TRAIN_PER_PLAYER = 17;
+
+    private List<String> playerNames;
+
+    public LondonGameFactory(List<String> playerNames, int initialDraw, int minDraw, int maxDraw) {
+        super(playerNames,initialDraw,minDraw,maxDraw);
+    }
+
+    /**
+     * Method to create all train car cards in the gam
+     * @return TrainCarCardDeck
+     */
+    public TrainCarCardDeck createTrainCarCardDeck() {
+
+        List<TrainCarCard> cards = new ArrayList<>();
+        List<CardColour> trainColours = List.of(
+                CardColour.PINK, CardColour.BLUE, CardColour.YELLOW,
+                CardColour.ORANGE, CardColour.BLACK, CardColour.GREEN);
+
+        trainColours.forEach(colour -> {
+            for (int i = 0; i < PER_COLOR_TRAIN_AMOUNT; i++) {
+                cards.add(new TrainCarCard(colour,false));
+            }
+        });
+
+        for (int i = 0; i < LOCOMOTIVE_AMOUNT; i++) {
+            cards.add(new TrainCarCard(CardColour.GREY,true));
+        }
+
+        Collections.shuffle(cards);
+        TrainCarCardDeck deck = new TrainCarCardDeck();
+        deck.addCards(cards);
+
+        return deck;
+    }
+
+    /**
+     * create the deck of destination cards
+     * @param map Board Map
+     * @return DestinationTicketCardDeck
+     */
+    protected DestinationTicketCardDeck createDestinationDeck(BoardMap map) {
+
+        ArrayList<DestinationTicketCard> tickets = createTickets(map);
+        Collections.shuffle(tickets);
+
+        return new DestinationTicketCardDeck(tickets);
+    }
+
+
+    /**
+     * helper function to create a destination ticket
+     * @param map board map
+     * @param city1
+     * @param city2
+     * @param points
+     * @return a DestinationTicketCard
+     */
+    private DestinationTicketCard createDestinationTicket(BoardMap map, String city1, String city2, int points){
+            City cityOne = map.getCityByName(city1);
+            City cityTwo = map.getCityByName(city2);
+
+
+            return new DestinationTicketCard(cityOne,cityTwo,points);
+        }
+
+    /**
+     * create 20 the destination tickets in the game
+     * @param boardMap
+     * @return a list of destination tickets
+     */
+    private ArrayList<DestinationTicketCard> createTickets(BoardMap boardMap){
+        ArrayList<DestinationTicketCard> tickets = new ArrayList<>();
+
+        tickets.add(createDestinationTicket(boardMap,"Baker Street","Brick Lane",4));
+        tickets.add(createDestinationTicket(boardMap,"Baker Street","St Paul's",9));
+        tickets.add(createDestinationTicket(boardMap,"St Paul's","Big Ben",5));
+        tickets.add(createDestinationTicket(boardMap,"King's Cross","Waterloo",8));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Palace","British Museum",4));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Palace","Tower of London",5));
+        tickets.add(createDestinationTicket(boardMap,"Buckingham Palace","Globe Theatre",5));
+        tickets.add(createDestinationTicket(boardMap,"Hyde Park","Globe Theatre",5));
+        tickets.add(createDestinationTicket(boardMap,"Hyde Park","Elephant & Castle",5));
+        tickets.add(createDestinationTicket(boardMap,"Waterloo","Brick Lane",4));
+        tickets.add(createDestinationTicket(boardMap,"Waterloo","Tower of London",6));
+        tickets.add(createDestinationTicket(boardMap,"Trafalgar Square","Brick Lane",7));
+        tickets.add(createDestinationTicket(boardMap,"Big Ben","Brick Lane",5));
+        tickets.add(createDestinationTicket(boardMap,"Covent Garden","Elephant & Castle",6));
+        tickets.add(createDestinationTicket(boardMap,"Regent's Park","Tower of London",12));
+        tickets.add(createDestinationTicket(boardMap,"The Charterhouse","Elephant & Castle",5));
+        tickets.add(createDestinationTicket(boardMap,"Piccadilly Circus","Elephant & Castle",11));
+        tickets.add(createDestinationTicket(boardMap,"British Museum","Globe Theatre",6));
+        tickets.add(createDestinationTicket(boardMap,"Brick Lane","Covent Garden",11));
+        tickets.add(createDestinationTicket(boardMap,"King's Cross","Waterloo",8));
+
+        return tickets;
+
+    }
+
+    /**
+     * created board map with the list of city and route
+     * @return the board map
+     */
+    protected BoardMap createBoardMap() {
+        Map<String, City> city = createCities();
+
+        ArrayList<City> cityList = new ArrayList<>(city.values());
+        ArrayList <Route> routes = createRoutes(city);
+
+        BoardMap map = new BoardMap(cityList,routes);
+
+
+        return map;
+    }
+
+    /**
+     * create all the cities in the London map
+     * @return a hash map of cities
+     */
+    private Map<String, City> createCities(){
+        Map<String, City> cities = new HashMap<>();
+
+        cities.put("Regent's Park",      new City(250, 80,  "Regent's Park"));
+        cities.put("King's Cross",       new City(480, 80,  "King's Cross"));
+        cities.put("Baker Street",       new City(180, 220, "Baker Street"));
+        cities.put("The Charterhouse",   new City(530, 220, "The Charterhouse"));
+        cities.put("Brick Lane",         new City(730, 180, "Brick Lane"));
+        cities.put("British Museum",     new City(340, 280, "British Museum"));
+        cities.put("St Paul's",          new City(540, 330, "St Paul's"));
+        cities.put("Tower of London",    new City(750, 310, "Tower of London"));
+        cities.put("Piccadilly Circus",  new City(230, 390, "Piccadilly Circus"));
+        cities.put("Covent Garden",      new City(410, 380, "Covent Garden"));
+        cities.put("Globe Theatre",      new City(640, 390, "Globe Theatre"));
+        cities.put("Trafalgar Square",   new City(350, 450, "Trafalgar Square"));
+        cities.put("Waterloo",           new City(470, 470, "Waterloo"));
+        cities.put("Hyde Park",          new City(150, 480, "Hyde Park"));
+        cities.put("Buckingham Palace",  new City(270, 540, "Buckingham Palace"));
+        cities.put("Big Ben",            new City(390, 540, "Big Ben"));
+        cities.put("Elephant & Castle",  new City(570, 550, "Elephant & Castle"));
+
+        return cities;
+    }
+
+    /**
+     * helper function to create all the routes in the map
+     * @param c a hash map of cities where the key is the name of the city
+     * @return a list of routes
+     */
+    protected ArrayList<Route> createRoutes(Map<String, City> c) {
+        ArrayList<Route> routes = new ArrayList<>();
+
+        addConnection(routes, c.get("Regent's Park"), c.get("Baker Street"), 2, false, CardColour.BLUE);
+        addConnection(routes, c.get("Regent's Park"), c.get("King's Cross"), 3, false, CardColour.GREEN);
+        addConnection(routes, c.get("Regent's Park"), c.get("British Museum"), 3, false, CardColour.YELLOW);
+
+        addConnection(routes, c.get("Baker Street"), c.get("British Museum"), 4, false, CardColour.ORANGE);
+        addConnection(routes, c.get("Baker Street"), c.get("Hyde Park"), 4, false, CardColour.BLACK);
+
+        addConnection(routes, c.get("Baker Street"), c.get("Piccadilly Circus"), 4, true, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Hyde Park"), c.get("Piccadilly Circus"), 2, true,
+                CardColour.GREY, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Hyde Park"), c.get("Buckingham Palace"), 1, false,
+                CardColour.YELLOW, CardColour.ORANGE);
+
+        addConnection(routes, c.get("Buckingham Palace"), c.get("Piccadilly Circus"), 2, false, CardColour.PINK);
+        addConnection(routes, c.get("Buckingham Palace"), c.get("Trafalgar Square"), 2, true, CardColour.GREY);
+        addConnection(routes, c.get("Buckingham Palace"), c.get("Big Ben"), 2, false, CardColour.GREEN);
+
+        addConnection(routes, c.get("Big Ben"), c.get("Waterloo"), 1, false, CardColour.BLUE);
+        addConnection(routes, c.get("Big Ben"), c.get("Elephant & Castle"), 3, false, CardColour.YELLOW);
+        addConnection(routes, c.get("Big Ben"), c.get("Trafalgar Square"), 1, true, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Trafalgar Square"), c.get("Covent Garden"), 1, false,
+                CardColour.BLACK, CardColour.PINK);
+
+        // DOUBLE
+        addConnection(routes, c.get("Trafalgar Square"), c.get("Piccadilly Circus"), 1, false,
+                CardColour.BLUE, CardColour.ORANGE);
+
+        addConnection(routes, c.get("Trafalgar Square"), c.get("Waterloo"), 2, true, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Covent Garden"), c.get("British Museum"), 1, true,
+                CardColour.GREY, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Covent Garden"), c.get("Piccadilly Circus"), 1, false,
+                CardColour.GREEN, CardColour.YELLOW);
+
+        // DOUBLE
+        addConnection(routes, c.get("Covent Garden"), c.get("St Paul's"), 3, true,
+                CardColour.GREY, CardColour.GREY);
+
+        addConnection(routes, c.get("British Museum"), c.get("Piccadilly Circus"), 2, true, CardColour.GREY);
+        addConnection(routes, c.get("British Museum"), c.get("King's Cross"), 2, false, CardColour.BLACK);
+        addConnection(routes, c.get("British Museum"), c.get("The Charterhouse"), 4, false, CardColour.BLUE);
+
+        addConnection(routes, c.get("King's Cross"), c.get("The Charterhouse"), 2, false, CardColour.PINK);
+
+        addConnection(routes, c.get("Waterloo"), c.get("Globe Theatre"), 2, false, CardColour.PINK);
+        addConnection(routes, c.get("Waterloo"), c.get("Elephant & Castle"), 2, false, CardColour.ORANGE);
+
+        addConnection(routes, c.get("Globe Theatre"), c.get("Tower of London"), 3, true, CardColour.GREY);
+        addConnection(routes, c.get("Globe Theatre"), c.get("Elephant & Castle"), 2, false, CardColour.GREEN);
+
+        // DOUBLE
+        addConnection(routes, c.get("Globe Theatre"), c.get("St Paul's"), 1, true,
+                CardColour.GREY, CardColour.GREY);
+
+        addConnection(routes, c.get("Elephant & Castle"), c.get("Tower of London"), 4, false, CardColour.BLACK);
+
+        // DOUBLE
+        addConnection(routes, c.get("St Paul's"), c.get("Tower of London"), 3, false,
+                CardColour.PINK, CardColour.YELLOW);
+
+        addConnection(routes, c.get("St Paul's"), c.get("Brick Lane"), 3, false, CardColour.ORANGE);
+        addConnection(routes, c.get("St Paul's"), c.get("The Charterhouse"), 1, false, CardColour.BLACK);
+        addConnection(routes, c.get("The Charterhouse"), c.get("Brick Lane"), 3, false, CardColour.GREEN);
+        addConnection(routes, c.get("Brick Lane"), c.get("Tower of London"), 3, false, CardColour.BLUE);
+
+        return routes;
+    }
+
+    /**
+     * a helper function to create connection between routes where each route will have a reference to who is connected to
+     * @param routes
+     * @param a
+     * @param b
+     * @param length
+     * @param isWild
+     * @param colours
+     */
+
+    private void addConnection(List<Route> routes,
+                               City a,
+                               City b,
+                               int length,
+                               boolean isWild,
+                               CardColour... colours) {
+
+        List<Route> connectionRoutes = new ArrayList<>();
+
+        for (CardColour colour : colours) {
+            Route r = new Route(a, b, length, colour, isWild);
+            connectionRoutes.add(r);
+        }
+
+        Connection conn = new Connection(a, b, connectionRoutes);
+
+        for (Route r : connectionRoutes) {
+            r.setConnection(conn);
+            routes.add(r);
+        }
+    }
+
+    /**
+     * Helper function to create all the players and assign their train car colour to them
+     * @return a list of players
+     */
+    protected ArrayList<Player> createPlayers(List<String>playerNames){
+
+        ArrayList<Player> players = new ArrayList<>();
+        TrainColour[] colors = TrainColour.values();
+        if (playerNames.size()>colors.length){
+            throw new IllegalArgumentException("Too many players");
+        }
+        for (int i = 0; i<playerNames.size();i++){
+            players.add(new Player(playerNames.get(i),colors[i], TRAIN_PER_PLAYER));
+        }
+
+        return players;
+    }
+
+}

@@ -1,8 +1,6 @@
 
-import factory.DemoTrainCarDeckFactory;
-import factory.LondonBoardMapFactory;
-import factory.LondonDestinationsFactory;
-import factory.LondonTrainCarDeckFactory;
+import factory.*;
+import interfaces.GameFactory;
 import main.GameInitializer;
 import ui.GameFrame;
 
@@ -22,11 +20,15 @@ public class TicketToRide {
                     new LondonDestinationsFactory(),
                     new LondonTrainCarDeckFactory()
             );
+
+
+
             ArrayList<String> names = new ArrayList<>();
             names.add("Player 1");
             names.add("Player 2");
-
-            GameFrame frame = init.createApp(names);
+            GameFactory factory = new LondonGameFactory(names,4,2,3);
+            GameFrame frame = factory.createApp();
+//            GameFrame frame = init.createApp(names);
             frame.setVisible(true);
         });
     }

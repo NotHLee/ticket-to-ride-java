@@ -9,7 +9,7 @@ public class Connection {
     private final City city1;
     private final City city2;
     private final List<Route> routes;
-    private static final int playerRuleCount =3;
+    private static final int PLAYER_RULE_COUNT =3;
 
     public Connection(City city1, City city2, List<Route> routes) {
         this.city1 = city1;
@@ -27,7 +27,7 @@ public class Connection {
 
         }
 
-        if(playerCount <= playerRuleCount){
+        if(playerCount <= PLAYER_RULE_COUNT){
             for(Route r: routes){
                 if (r.isClaimed()) return false;
             }
@@ -35,7 +35,5 @@ public class Connection {
         return true;
     }
 
-    public List<Route> getRoutes(){
-        return routes;
-    }
+
 }
