@@ -5,13 +5,19 @@ import cards.DestinationTicketCard;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 
+/**
+ * A class that represent the panel for the destination card for the player
+ * @author Lim Lay Ean
+ */
 public class DestinationHandPanel extends JPanel {
 
     private Player player;
 
+    /**
+     * constructor for destination hand panel
+     * @param onDestinationClicked on clicked method
+     */
     public DestinationHandPanel(Runnable onDestinationClicked){
         this.setPreferredSize(new Dimension(280, 480));
         this.setBackground(UITheme.PANEL_BG);

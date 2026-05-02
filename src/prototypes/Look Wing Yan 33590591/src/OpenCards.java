@@ -13,7 +13,7 @@ public class OpenCards extends JFrame {
             "/cards/black.jpg",
             "/cards/blue.jpg",
             "/cards/green.jpg",
-            "/cards/grey.jpg",
+            "/cards/locomotive.jpg",
             "/cards/orange.jpg",
             "/cards/pink.jpg",
             "/cards/red.jpg",

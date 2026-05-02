@@ -9,7 +9,8 @@ public enum CardColour {
     BLACK(new Color(0, 0, 0)),
     ORANGE(new Color(225, 165, 0)),
     PINK(new Color(225, 192, 203)),
-    GREY(new Color(128, 128, 128));
+    GREY(new Color(128, 128, 128)),
+    LOCOMOTIVE(new Color(117, 177, 156));
 
     private final Color color;
 

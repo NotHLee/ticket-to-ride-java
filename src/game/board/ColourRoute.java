@@ -5,28 +5,39 @@ import enums.CardColour;
 
 import java.util.Map;
 
+/**
+ *
+ * A class that represent a coloured route
+ * @author  Lim Lay Ean
+ */
 public class ColourRoute extends Route{
 
-    // take in player count here
-    public ColourRoute(City city1, City city2, int length, CardColour colour, Boolean wild) {
-        super(city1, city2, length, colour, wild);
+    /**
+     * a colour route constructor
+     * @param city1
+     * @param city2
+     * @param length length of the route
+     * @param colour colour of the route
+     */
+    public ColourRoute(City city1, City city2, int length, CardColour colour) {
+        super(city1, city2, length, colour);
 
     }
 
+    /**
+     * method to validate the claim
+     * @param player player claiming the route
+     * @param cardToSpend card use to claim the route
+     * @param playerCount number of player in the game
+     * @return boolean
+     */
     @Override
     public boolean canClaim(Player player, Map<CardColour,Integer> cardToSpend, int playerCount) {
-        // check if the player have enough cards go through car to spend
-        // first check if the total amount of cards in the card to spend is the same as the route it wants to claim
-        // then check get the colour from the hash map and also get the wild card coolour if u get and adds up to the route
-        // then pass
 
-        // needs the card
-
-        // check if the player previous claim before this route
         if (!super.canClaim(player,cardToSpend, playerCount))return false;
 
         int owned = cardToSpend.getOrDefault(getColour(),0);
-        int wild = cardToSpend.getOrDefault(CardColour.GREY,0);
+        int wild = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE,0);
 
         int cardClaim = owned + wild;
         return cardClaim == getLength();

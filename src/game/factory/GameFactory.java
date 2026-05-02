@@ -17,17 +17,28 @@ import ui.GameFrame;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * A class representing game factory
+ * @author Lim Lay Ean
+ */
 public abstract class GameFactory {
 
     private final List<String> playerNames;
 
-
+    /**
+     * a constructor for game factory
+     * @param playerNames a list of player names
+     */
     public GameFactory(List<String> playerNames) {
         this.playerNames = playerNames;
-        System.out.println(playerNames);
+
 
     }
 
+    /**
+     * create the game frame of the game
+     * @return
+     */
     public GameFrame createApp() {
         Game game = createGame();
         GameController controller = new GameController(game);
@@ -36,7 +47,10 @@ public abstract class GameFactory {
         return frame;
     }
 
-
+    /**
+     * method to create all the game components
+     * @return
+     */
     public Game createGame(){
         // 1. Create board map
         BoardMap boardMap = createBoardMap();

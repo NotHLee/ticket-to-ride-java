@@ -9,10 +9,17 @@ import java.awt.*;
 import java.util.Map;
 import java.util.List;
 
+/**
+ * A class representing the train car cards the player has
+ * @author Lim Lay Ean
+ */
 public class CardHandPanel extends JPanel {
 
     private Player player;
 
+    /**
+     * a constructor for CardHandPanel
+     */
     public CardHandPanel(){
         this.setPreferredSize(new Dimension(280, 140));
         this.setBackground(UITheme.PANEL_BG);
@@ -26,6 +33,12 @@ public class CardHandPanel extends JPanel {
         updateCards();
     }
 
+    /**
+     * method to show the cards in the ui
+     * @param colour colour of the card
+     * @param amount number of cards
+     * @return
+     */
     public JPanel createColorBox(CardColour colour, int amount){
         JPanel box = new JPanel(new BorderLayout());
         box.setPreferredSize(new Dimension(60, 40));
@@ -45,6 +58,9 @@ public class CardHandPanel extends JPanel {
         return box;
     }
 
+    /**
+     * repaint the ui
+     */
     public void updateCards(){
         removeAll();
 
