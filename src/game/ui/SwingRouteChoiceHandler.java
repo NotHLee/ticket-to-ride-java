@@ -11,13 +11,22 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * A class representing the ui for player to pick the cards they want to use to claim a route
+ */
 public class SwingRouteChoiceHandler {
-
+    /**
+     * a constructor for SwingRouteChoiceHandler
+     */
     public SwingRouteChoiceHandler() {
     }
 
-
-    public Map<CardColour, Integer> chooseCardsToSpend(Player player, Route route) {
+    /**
+     * a method that shows the ui for the player to pick which colour of cards they want to use to claim the route
+     * @param player player claiming the route
+     * @return a hash map of cards selected
+     */
+    public Map<CardColour, Integer> chooseCardsToSpend(Player player) {
 
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));

@@ -12,6 +12,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * An action class where it executes Claim Route action
+ * @author Lim Lay Ean
+ */
+
 public class ClaimRouteAction extends Action{
 
     private final Route claimRoute;
@@ -21,6 +26,15 @@ public class ClaimRouteAction extends Action{
     private final int turnCost;
     private final int playerCount;
 
+    /**
+     * Constructor of Claim Action Route
+     * @param map Boardmap that the route is in
+     * @param route the route that is claim
+     * @param cardToSpend cards to claim the route
+     * @param discardPile discard pile where the cards will be places after the cards is used to claim the route
+     * @param turnCost
+     * @param playerCount number of players in this game
+     */
     public ClaimRouteAction(BoardMap map,
                             Route route, Map<CardColour,Integer> cardToSpend,
                             DiscardPile discardPile, int turnCost,
@@ -33,6 +47,11 @@ public class ClaimRouteAction extends Action{
         this.playerCount = playerCount;
     }
 
+    /**
+     * to validate if the action can be executed
+     * @param player player executing the action
+     * @return boolean
+     */
     @Override
     public boolean validate(Player player) {
 
@@ -40,6 +59,11 @@ public class ClaimRouteAction extends Action{
 
     }
 
+    /**
+     * the method to execute the action
+     * @param player player doing the action
+     * @return int: the turn cost
+     */
     @Override
     public int execute(Player player) {
 

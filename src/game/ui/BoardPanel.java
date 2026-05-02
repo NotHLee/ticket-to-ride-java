@@ -14,12 +14,20 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 
-
+/**
+ * a class that represent the ui of the board map
+ * @author Lim Lay Ean
+ */
 public class BoardPanel extends JPanel{
 
     private final ArrayList<City> cities;
     private final ArrayList<Route> routes;
 
+    /**
+     * a constructor for BoardPanel
+     * @param map board map
+     * @param routeClickHandler on click method
+     */
     public BoardPanel(BoardMap map, Consumer<Route> routeClickHandler){
         this.cities = map.getCities();
         this.routes = map.getRoutes();
@@ -31,7 +39,7 @@ public class BoardPanel extends JPanel{
             public void mouseClicked(MouseEvent e) {
                 Route clicked = getRouteAtPoint(e.getX(),e.getY());
                 if(clicked != null && ! clicked.isClaimed()){
-                    System.out.println(clicked.getCity1()+" "+clicked.getCity2());
+
                     routeClickHandler.accept(clicked);
                 }
             }
@@ -39,6 +47,13 @@ public class BoardPanel extends JPanel{
 
 
     }
+
+    /**
+     * a method to detect which route has been clicked
+     * @param mouseX
+     * @param mouseY
+     * @return a route that has been clicked
+     */
     private Route getRouteAtPoint(int mouseX, int mouseY) {
         Route closest = null;
         double closestDistance = Double.MAX_VALUE;
@@ -72,6 +87,22 @@ public class BoardPanel extends JPanel{
 
         return closest;
     }
+    /**
+     * Calculates the shortest distance from a point (px, py)
+     * to a line segment defined by (x1, y1) → (x2, y2).
+     *
+     * This works by projecting the point onto the line,
+     * clamping it to the segment, then measuring the distance
+     * to the closest point.
+     *
+     * @param px x-coordinate of the point
+     * @param py y-coordinate of the point
+     * @param x1 x-coordinate of line start
+     * @param y1 y-coordinate of line start
+     * @param x2 x-coordinate of line end
+     * @param y2 y-coordinate of line end
+     * @return shortest distance from point to the line segment
+     */
     private double distanceToLine(int px, int py, int x1, int y1, int x2, int y2){
         double dx = x2 - x1;
         double dy = y2 - y1;
@@ -112,6 +143,11 @@ public class BoardPanel extends JPanel{
 
 
     }
+
+    /**
+     * method to draw the cities
+     * @param g
+     */
     private void drawCities(Graphics2D g) {
         int radius = 18;
 
@@ -142,7 +178,10 @@ public class BoardPanel extends JPanel{
         }
     }
 
-
+    /**
+     * a method to draw the routes
+     * @param g
+     */
     private void drawRoutes(Graphics2D g){
         for (Route route: routes){
             City city1 = route.getCity1();
@@ -170,7 +209,7 @@ public class BoardPanel extends JPanel{
 
             }
 
-//
+
             drawRoutesSpaces(g, x1, y1, x2, y2, route);
 
 
@@ -261,7 +300,11 @@ public class BoardPanel extends JPanel{
 
     }
 
-
+    /**
+     * get offset to render double routes
+     * @param route
+     * @return
+     */
     private int getDoubleRouteOffset(Route route){
         int count = 0;
         int index = 0;
@@ -280,6 +323,12 @@ public class BoardPanel extends JPanel{
         return 8; // second route offset right
     }
 
+    /**
+     * a method to check if the two routes are connected to the same cities
+     * @param r1 route 1
+     * @param r2 route 2
+     * @return
+     */
     private boolean connectsSameCities(Route r1, Route r2){
         String routeOneCityOne = r1.getCity1().getName();
         String routeOneCityTwo = r1.getCity2().getName();

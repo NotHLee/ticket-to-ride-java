@@ -16,6 +16,10 @@ import ui.SwingChoiceHandler;
 
 import java.util.*;
 
+/**
+ * A class representing factory to initialise london map game
+ * @author Lim Lay Ean
+ */
 public class LondonGameFactory extends GameFactory {
 
     public static final int PER_COLOR_TRAIN_AMOUNT = 6;
@@ -26,10 +30,20 @@ public class LondonGameFactory extends GameFactory {
     public static final int INITIAL_DEST_MIN = 2;
     public static final int INITIAL_DEST_MAX = 3;
 
+    /**
+     * constructor for london game factory
+     * @param playerNames
+     */
     public LondonGameFactory(List<String> playerNames) {
         super(playerNames);
     }
 
+    /**
+     * method to give out the initial cards to the player
+     * @param trainCarCardDeck deck of train car cards
+     * @param destDeck destination ticket card deck
+     * @param players list of players
+     */
     public void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players){
         for (Player player : players) {
             for (int j = 0; j < INITIAL_DRAW_AMOUNT; j++) {
@@ -284,9 +298,9 @@ public class LondonGameFactory extends GameFactory {
         for (CardColour colour : colours) {
             Route r;
             if (isWild){
-                 r = new GreyRoute(a,b,length,colour,isWild);
+                 r = new GreyRoute(a,b,length,colour);
             }else{
-                 r = new ColourRoute(a, b, length, colour, isWild);
+                 r = new ColourRoute(a, b, length, colour);
             }
 
             connectionRoutes.add(r);

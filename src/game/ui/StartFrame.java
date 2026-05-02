@@ -7,8 +7,15 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * A class that represent the start game frame
+ * @author Lim Lay Ean
+ */
 public class StartFrame extends JFrame {
-
+    /**
+     * a constructor for start frame
+     * @param playerName a list of player name
+     */
     public StartFrame(ArrayList<String> playerName){
 
         setTitle("Ticket To Ride");

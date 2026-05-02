@@ -6,14 +6,31 @@ import enums.CardColour;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * a class represent a Grey Route
+ * @author Lim Lay Ean
+ */
 public class GreyRoute extends Route{
-
-    public GreyRoute(City city1, City city2, int length, CardColour colour, Boolean wild) {
-        super(city1, city2, length, colour, wild);
+    /**
+     * constructor for grey route
+     * @param city1
+     * @param city2
+     * @param length length of the route
+     * @param colour colour of the route
+     */
+    public GreyRoute(City city1, City city2, int length, CardColour colour) {
+        super(city1, city2, length, colour);
 
 
     }
 
+    /**
+     * validated if the player can claim this route with the cards it has
+     * @param player player claiming the route
+     * @param cardToSpend card use to claim the route
+     * @param playerCount number of player in the game
+     * @return boolean
+     */
     @Override
     public boolean canClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
 

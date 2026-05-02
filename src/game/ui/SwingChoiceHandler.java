@@ -6,18 +6,27 @@ import cards.DestinationTicketCard;
 import javax.swing.*;
 import java.util.ArrayList;
 
+/**
+ * A class representing ui to handle choice for destination ticket card
+ * @author Lim Lay Ean
+ */
 public class SwingChoiceHandler {
-
+    /**
+     * a constructor for swing choice handler
+     */
     public SwingChoiceHandler() {
     }
 
-
-    public ArrayList<DestinationTicketCard> chooseTickets(ArrayList<DestinationTicketCard> drawn, int minKeep, int maxDraw, Player player) {
-        // when ui come out press on dra destination card?
-        // then 3 cards will appear
-        // the user then can use checkbox to click what they want
-        // do validation where if click less than 2 cards then it will promopt a error using jdiaglog
-        // once done then move on
+    /**
+     * a method to show the ui for the user to choose their destination ticket card
+     * @param drawn cards drawn
+     * @param minKeep minimum cards to keep
+     * @param maxDraw maximum cards to keep
+     * @param player player that draw
+     * @return a list of cards the player picked
+     */
+    public ArrayList<DestinationTicketCard> chooseTickets
+            (ArrayList<DestinationTicketCard> drawn, int minKeep, int maxDraw, Player player) {
 
         while (true){
             JCheckBox[] cards = new JCheckBox[drawn.size()];
@@ -30,7 +39,8 @@ public class SwingChoiceHandler {
                 panel.add(cards[i]);
             }
 
-            int result = JOptionPane.showConfirmDialog(null,panel, player.getName() + " - Draw Destination Tickets (pick at least " + minKeep + ")",JOptionPane.OK_CANCEL_OPTION);
+            int result = JOptionPane.showConfirmDialog(null,panel, player.getName() +
+                    " - Draw Destination Tickets (pick at least " + minKeep + ")",JOptionPane.OK_CANCEL_OPTION);
 
             if(result != JOptionPane.OK_OPTION){
                 continue;
@@ -56,6 +66,6 @@ public class SwingChoiceHandler {
 
             return chosenCards;
         }
-       // return null;
+
     }
 }

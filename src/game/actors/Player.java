@@ -12,6 +12,10 @@ import enums.CardColour;
 import enums.TrainColour;
 import listeners.PlayerListener;
 
+/**
+ * A class that present the player
+ * @author Lim Lay Ean
+ */
 public class Player {
 
     private final String name;
@@ -24,6 +28,12 @@ public class Player {
 
     private final ArrayList<PlayerListener> listeners = new ArrayList<>();
 
+    /**
+     * constructor for player class
+     * @param name name of the player
+     * @param trainColor the colour of the players train
+     * @param trainCar the number of train car the player have
+     */
     public Player(String name, TrainColour trainColor, int trainCar){
         this.name = name;
         this.trainColour = trainColor;
@@ -33,10 +43,17 @@ public class Player {
         this.trainCar = trainCar;
     }
 
+    /**
+     * a method to add players listener
+     * @param listener
+     */
     public void addListener(PlayerListener listener){
         listeners.add(listener);
     }
 
+    /**
+     * a method to notify all the listener to update the ui
+     */
     private void notifyListeners(){
         listeners.forEach(l -> l.onPlayerChange(this));
     }
@@ -45,6 +62,10 @@ public class Player {
         this.score+= score;
     }
 
+    /**
+     * a method to add train car cards
+     * @param card card that need to be added into players inventory
+     */
     public void addTrainCarCard(TrainCarCard card){
         List<TrainCarCard> trainList = trainCarCards.getOrDefault(card.getColour(),new ArrayList<>());
         trainList.add(card);
@@ -53,11 +74,20 @@ public class Player {
 
     }
 
-
+    /**
+     * a method to decrement players train car  amount as it has been used
+     * @param amount the amount of train cars that has been used
+     */
     public void usedTrainCar(int amount){
         this.trainCar-=amount;
     }
 
+    /**
+     * a method to remove train car cards by colour
+     * @param color colour that want to be removed
+     * @param amount the amount of cards that want to be removed
+     * @return a list of remove cards
+     */
     public List<TrainCarCard> removeTrainCarCardByColour(CardColour color, int amount){
         List<TrainCarCard> trainList = trainCarCards.getOrDefault(color,new ArrayList<>());
         List<TrainCarCard> removeList = new ArrayList<>();
@@ -73,12 +103,20 @@ public class Player {
         return removeList;
     }
 
+    /**
+     * add destination card to players inventory
+     * @param card destination ticket card
+     */
     public void addDestinationCard(DestinationTicketCard card){
 
         destinationTicketCards.add(card);
         notifyListeners();
     }
 
+    /**
+     * add claim routes
+     * @param route route that has been claimed by the player
+     */
     public void addClaimRoute(Route route){
         claimedRoutes.add(route);
     }
