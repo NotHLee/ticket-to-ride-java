@@ -1,5 +1,6 @@
 package ui;
 
+import actors.Player;
 import cards.DestinationTicketCard;
 
 import javax.swing.*;
@@ -11,7 +12,7 @@ public class SwingChoiceHandler {
     }
 
 
-    public ArrayList<DestinationTicketCard> chooseTickets(ArrayList<DestinationTicketCard> drawn, int minKeep,int maxDraw) {
+    public ArrayList<DestinationTicketCard> chooseTickets(ArrayList<DestinationTicketCard> drawn, int minKeep, int maxDraw, Player player) {
         // when ui come out press on dra destination card?
         // then 3 cards will appear
         // the user then can use checkbox to click what they want
@@ -29,7 +30,7 @@ public class SwingChoiceHandler {
                 panel.add(cards[i]);
             }
 
-            int result = JOptionPane.showConfirmDialog(null,panel,"Choose at least "+minKeep+" tickets",JOptionPane.OK_CANCEL_OPTION);
+            int result = JOptionPane.showConfirmDialog(null,panel, player.getName() + " - Draw Destination Tickets (pick at least " + minKeep + ")",JOptionPane.OK_CANCEL_OPTION);
 
             if(result != JOptionPane.OK_OPTION){
                 continue;

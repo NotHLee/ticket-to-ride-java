@@ -2,6 +2,7 @@
 import factory.*;
 import factory.GameFactory;
 import ui.GameFrame;
+import ui.StartFrame;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -21,10 +22,12 @@ public class TicketToRide {
             ArrayList<String> names = new ArrayList<>();
             names.add("Player 1");
             names.add("Player 2");
-            GameFactory factory = new LondonGameFactory(names);
-            GameFrame frame = factory.createApp();
-//            GameFrame frame = init.createApp(names);
-            frame.setVisible(true);
+            StartFrame startFrame = new StartFrame(names);
+            startFrame.setVisible(true);
+//            GameFactory factory = new LondonGameFactory(names);
+//            GameFrame frame = factory.createApp();
+////            GameFrame frame = init.createApp(names);
+//            frame.setVisible(true);
         });
     }
 }

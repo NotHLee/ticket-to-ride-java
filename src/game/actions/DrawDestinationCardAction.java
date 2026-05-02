@@ -57,7 +57,7 @@ public class DrawDestinationCardAction extends Action {
             drawn.add(deck.draw());
         }
 
-        ArrayList<DestinationTicketCard> kept = choiceHandler.chooseTickets(drawn, minDraw,maxDraw);
+        ArrayList<DestinationTicketCard> kept = choiceHandler.chooseTickets(drawn, minDraw,maxDraw,player);
 
         for (DestinationTicketCard card : kept) {
             player.addDestinationCard(card);
