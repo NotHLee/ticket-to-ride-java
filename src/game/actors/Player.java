@@ -1,26 +1,44 @@
 package actors;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import board.Route;
-import decks.DestinationTicketCard;
-import decks.TrainCarCard;
+import cards.DestinationTicketCard;
+import cards.TrainCarCard;
+import enums.CardColour;
 import enums.TrainColour;
+import interfaces.listeners.PlayerListener;
+
 public class Player {
 
     private String name;
     private TrainColour trainColour;
     private int trainCar;
-    private ArrayList<TrainCarCard> trainCarCards;
+    private Map<CardColour, Integer> trainCarCards;
     private ArrayList<DestinationTicketCard> destinationTicketCards;
     private ArrayList<Route> claimedRoute;
     private int score = 0;
 
+    private ArrayList<PlayerListener> listeners = new ArrayList<>();
 
-
-    public Player(String name,TrainColour trainColor){
+    public Player(String name, TrainColour trainColor, int trainCar){
         this.name = name;
         this.trainColour = trainColor;
+        this.destinationTicketCards = new ArrayList<>();
+        this.trainCarCards = new HashMap<>();
+        this.claimedRoute = new ArrayList<>();
+        this.trainCar = trainCar;
+    }
+
+    public void addListener(PlayerListener listener){
+        listeners.add(listener);
+    }
+
+    private void notifyListeners(){
+
+        listeners.forEach(l -> l.onPlayerChange(this));
     }
 
     public void addScore(int score){
@@ -28,32 +46,82 @@ public class Player {
     }
 
     public void addTrainCarCard(TrainCarCard card){
-        trainCarCards.add(card);
+        int amount = trainCarCards.getOrDefault(card.getColour(),0);
+
+        trainCarCards.put(card.getColour(),amount+1);
+        notifyListeners();
+
+    }
+
+
+    public void usedTrainCar(int amount){
+        this.trainCar-=amount;
+    }
+
+    public void removeTrainCarCard(CardColour color, int amount){
+
+        int current = trainCarCards.getOrDefault(color,0);
+        int remaining = current - amount;
+        if (remaining <= 0){
+            trainCarCards.remove(color);
+        }else{
+            trainCarCards.put(color,remaining);
+        }
+        notifyListeners();
 
     }
 
     public void addDestinationCard(DestinationTicketCard card){
+
         destinationTicketCards.add(card);
+        notifyListeners();
     }
 
     public void addClaimRoute(Route route){
         claimedRoute.add(route);
     }
 
-    public ArrayList<Route> getClaimedRoute(){
+
+    // getters
+    public String getName(){
+        return name;
+    }
+
+    public TrainColour getTrainColour(){
+        return trainColour;
+    }
+
+    public int getTrainCar(){ return trainCar; }
+
+    public ArrayList<DestinationTicketCard> getDestinationTicketCards(){
+        return destinationTicketCards;
+    }
+
+    public Map<CardColour,Integer> getTrainCarCards(){
+        return trainCarCards;
+    }
+
+    public int getTrainCardCardsCount(){
+        int totalCards = 0;
+        for (int count : trainCarCards.values()){
+            totalCards += count;
+        }
+        return totalCards;
+    }
+
+    public ArrayList<Route> getClaimedRoutes(){
         return claimedRoute;
+    }
+
+    public int getScore() { return score; }
+
+    public int getTrainCarCardByColour(TrainCarCard color){
+        // not sure how are we going to store the train car cards for the player
+        return 0;
     }
 
     public int getTrainCardRemaining(){
         return trainCar;
     }
-
-
-
-
-
-
-
-
 
 }

@@ -6,6 +6,11 @@ import board.BoardMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Awards bonus points to the player with the longest continuous path of claimed routes.
+ *
+ * @author Hao Yang
+ */
 public class LongestPathScoringStrategy implements ScoringStrategy {
 
     private final BoardMap map;
@@ -27,7 +32,7 @@ public class LongestPathScoringStrategy implements ScoringStrategy {
 
 
         // get the player with largest longest path length
-        Player playerWithLongestPath = players.get(0);
+        Player playerWithLongestPath = players.get(0);//players.getFirst();
 
         // return 10 points to player
         return Map.of(playerWithLongestPath, LONGEST_PATH_BONUS);

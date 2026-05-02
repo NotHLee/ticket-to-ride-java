@@ -1,13 +1,18 @@
 package ui;
+import actors.Player;
 import board.BoardMap;
 import board.City;
 import board.Route;
-import enums.RouteColour;
-import enums.TrainColour;
+
+import enums.CardColour;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.Color;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import java.util.function.Consumer;
 
 
 public class BoardPanel extends JPanel{
@@ -15,13 +20,64 @@ public class BoardPanel extends JPanel{
     private ArrayList<City> cities;
     private ArrayList<Route> routes;
 
-    public BoardPanel(BoardMap map){
+
+
+    public BoardPanel(BoardMap map, Consumer<Route> routeClickHandler){
         this.cities = map.getCities();
         this.routes = map.getRoutes();
-        setPreferredSize(new Dimension(1000,700));
-        setBackground(new Color(245,235,210));
+        setPreferredSize(new Dimension(800,600));
+        setBackground(UITheme.BACKGROUND);
+
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+
+                Route clicked = getRouteAtPoint(e.getX(),e.getY());
+                System.out.println(clicked);
+                if(clicked != null && ! clicked.isClaimed()){
+                    routeClickHandler.accept(clicked);
+                }
+            }
+        });
+
 
     }
+
+    private Route getRouteAtPoint(int mouseX, int mouseY){
+        for (Route route: routes){
+            int x1 = route.getCity1().getX();
+            int y1 = route.getCity1().getY();
+            int x2 = route.getCity2().getX();
+            int y2 = route.getCity2().getY();
+
+            double distance = distanceToLine(mouseX, mouseY,x1,y1,x2,y2);
+            if (distance<15){
+                return route;
+            }
+
+        }
+        return null;
+    }
+
+    private double distanceToLine(int px, int py, int x1, int y1, int x2, int y2){
+        double dx = x2 - x1;
+        double dy = y2 - y1;
+        double lengthSq = dx * dx + dy * dy;
+
+        // Project point onto line segment
+
+        double t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lengthSq));
+
+        double closestX = x1 + t * dx;
+        double closestY = y1 + t * dy;
+
+        double distX = px - closestX;
+        double distY = py - closestY;
+        return Math.sqrt(distX * distX + distY * distY);
+
+    }
+
+
 
     @Override
     public void paintComponent(Graphics g){
@@ -45,8 +101,8 @@ public class BoardPanel extends JPanel{
         int radius = 18;
 
         for (City city : cities) {
-            int x = city.getxCoordinate();
-            int y = city.getyCoordinate();
+            int x = city.getX();
+            int y = city.getY();
 
             // City circle - white fill with black border
             g.setColor(Color.WHITE);
@@ -62,6 +118,7 @@ public class BoardPanel extends JPanel{
 
             // Background for text readability
             int labelY = y - radius - 5;
+
             g.setColor(new Color(245, 235, 210, 200));  // semi-transparent bg
             g.fillRect(x - textWidth / 2 - 2, labelY - 10, textWidth + 4, 13);
 
@@ -75,10 +132,10 @@ public class BoardPanel extends JPanel{
         for (Route route: routes){
             City city1 = route.getCity1();
             City city2 = route.getCity2();
-            int x1 = city1.getxCoordinate();
-            int y1 = city1.getyCoordinate();
-            int x2 = city2.getxCoordinate();
-            int y2 = city2.getyCoordinate();
+            int x1 = city1.getX();
+            int y1 = city1.getY();
+            int x2 = city2.getX();
+            int y2 = city2.getY();
 
             int offset = getDoubleRouteOffset(route);
             if(offset != 0){
@@ -89,7 +146,7 @@ public class BoardPanel extends JPanel{
                 int offsetX = (int) (-dy/len * offset);
                 int offsetY = (int) (dx / len * offset);
 
-                x1 += offset;
+                x1 += offsetX;
                 y1 += offsetY;
                 x2 += offsetX;
                 y2 += offsetY;
@@ -108,7 +165,7 @@ public class BoardPanel extends JPanel{
     public void drawRoutesSpaces(Graphics2D g, int x1, int y1,
                                  int x2, int y2, Route route){
         int spaces = route.getLength();
-        Color routeColor = getRouteAwtColor(route.getColour());
+        CardColour routeColor = route.getColour();
         double dx = x2 - x1;
         double dy = y2 - y1;
         double totalLength = Math.sqrt(dx * dx + dy * dy);
@@ -126,14 +183,48 @@ public class BoardPanel extends JPanel{
             int ex = (int) (x1 + dx * t2);
             int ey = (int) (y1 + dy * t2);
 
-            // Draw the space as a thick line segment
-            g.setColor(routeColor);
+            if (route.isClaimed()) {
+
+                // Thick coloured border to make it obvious
+                Player p = route.getClaimedBy();
+                g.setColor(p.getTrainColour().getColor());
+                g.setStroke(new BasicStroke(14, BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
+                g.drawLine(sx, sy, ex, ey);
+
+                // White inner line
+                g.setColor(Color.WHITE);
+                g.setStroke(new BasicStroke(6, BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
+                g.drawLine(sx, sy, ex, ey);
+
+                // Small bus/circle in the middle of each space
+                int cx = (sx + ex) / 2;
+                int cy = (sy + ey) / 2;
+                g.setColor(p.getTrainColour().getColor());
+                g.fillOval(cx - 6, cy - 6, 12, 12);
+                g.setColor(Color.WHITE);
+                g.setStroke(new BasicStroke(1));
+                g.drawOval(cx - 6, cy - 6, 12, 12);
+
+            } else {
+                // Unclaimed — normal route colour
+                g.setColor(Color.BLACK);
+                g.setStroke(new BasicStroke(10, BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
+                g.drawLine(sx, sy, ex, ey);
+
+                g.setColor(route.getColour().getColor());
+                g.setStroke(new BasicStroke(8, BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
+                g.drawLine(sx, sy, ex, ey);
+            }
             g.setStroke(new BasicStroke(8, BasicStroke.CAP_ROUND,
                     BasicStroke.JOIN_ROUND));
             g.drawLine(sx, sy, ex, ey);
 
             // Draw outline
-            g.setColor(routeColor.darker());
+            g.setColor(Color.BLACK);
             g.setStroke(new BasicStroke(10, BasicStroke.CAP_ROUND,
                     BasicStroke.JOIN_ROUND));
             // Only draw outline below
@@ -185,31 +276,6 @@ public class BoardPanel extends JPanel{
         return (routeOneCityOne.equals(routeTwoCityOne) && routeTwoCityTwo.equals(routeOneCityTwo)) ||
                 (routeOneCityOne.equals(routeTwoCityTwo) && routeOneCityTwo.equals(routeTwoCityOne));
 
-    }
-    // =====================================================
-    // COLOUR MAPPINGS
-    // =====================================================
-    private Color getRouteAwtColor(RouteColour color) {
-        switch (color) {
-            case BLUE:   return new Color(50, 100, 200);
-            case GREEN:  return new Color(50, 150, 50);
-            case BLACK:  return new Color(40, 40, 40);
-            case PINK:   return new Color(220, 100, 150);
-            case YELLOW: return new Color(220, 200, 50);
-            case ORANGE: return new Color(230, 140, 30);
-            case GREY:   return new Color(160, 160, 160);
-            default:     return Color.GRAY;
-        }
-    }
-
-    private Color getPlayerAwtColor(TrainColour color) {
-        switch (color) {
-            case RED:    return new Color(200, 30, 30);
-            case BLUE:   return new Color(30, 80, 200);
-            case GREEN:  return new Color(30, 150, 30);
-            case YELLOW: return new Color(220, 200, 30);
-            default:     return Color.BLACK;
-        }
     }
 
 
