@@ -66,8 +66,7 @@ public abstract class GameFactory {
 
         // 5. create discard pile & face up display
         DiscardPile discardPile = new DiscardPile();
-        trainCarCardDeck.addListener(discardPile);
-        FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck, discardPile);
+        FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck);
 
         // 6. create turn manager
         TurnManager turnManager = new TurnManager(players);

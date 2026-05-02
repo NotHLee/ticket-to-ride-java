@@ -53,6 +53,12 @@ public class GameController implements BoardMapListener,
     public void execute(Action action) {
         if (action == null) return;
         if (turnCostUsed+action.getTurnCost()> MAX_TURN_COST){
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Choose another non-locomotive train car card from blind deck or face up cards",
+                    "Illegal action",
+                    JOptionPane.WARNING_MESSAGE
+            );
             return;
         }
 
@@ -61,14 +67,17 @@ public class GameController implements BoardMapListener,
         if (!action.validate(player)) {
             JOptionPane.showMessageDialog(
                     null,
-                    "Invalid Action selection!"
+                    "This action has failed to perform because you failed to meet the criteria",
+                    "Invalid action",
+                    JOptionPane.WARNING_MESSAGE
             );
             return;
         }
 
-        action.execute(player);
+        int spent = action.execute(player);
+        game.settle();
 
-        turnCostUsed+= action.getTurnCost();
+        turnCostUsed += spent;
         if(turnCostUsed>= MAX_TURN_COST){
             endTurn();
         }
