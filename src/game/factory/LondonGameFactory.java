@@ -1,10 +1,7 @@
 package factory;
 
 import actors.Player;
-import board.BoardMap;
-import board.City;
-import board.Connection;
-import board.Route;
+import board.*;
 import cards.DestinationTicketCard;
 import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
@@ -266,8 +263,16 @@ public class LondonGameFactory extends GameFactory {
 
         List<Route> connectionRoutes = new ArrayList<>();
 
+
+
         for (CardColour colour : colours) {
-            Route r = new Route(a, b, length, colour, isWild);
+            Route r;
+            if (isWild){
+                 r = new GreyRoute(a,b,length,colour,isWild);
+            }else{
+                 r = new ColourRoute(a, b, length, colour, isWild);
+            }
+
             connectionRoutes.add(r);
         }
 
