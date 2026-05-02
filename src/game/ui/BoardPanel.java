@@ -33,7 +33,10 @@ public class BoardPanel extends JPanel{
             public void mouseClicked(MouseEvent e) {
 
                 Route clicked = getRouteAtPoint(e.getX(),e.getY());
+
+
                 if(clicked != null && ! clicked.isClaimed()){
+                    System.out.println(clicked.getCity1()+" "+clicked.getCity2());
                     routeClickHandler.accept(clicked);
                 }
             }
@@ -41,23 +44,39 @@ public class BoardPanel extends JPanel{
 
 
     }
+    private Route getRouteAtPoint(int mouseX, int mouseY) {
+        Route closest = null;
+        double closestDistance = Double.MAX_VALUE;
 
-    private Route getRouteAtPoint(int mouseX, int mouseY){
-        for (Route route: routes){
+        for (Route route : routes) {
             int x1 = route.getCity1().getX();
             int y1 = route.getCity1().getY();
             int x2 = route.getCity2().getX();
             int y2 = route.getCity2().getY();
 
-            double distance = distanceToLine(mouseX, mouseY,x1,y1,x2,y2);
-            if (distance<15){
-                return route;
+            // Apply same offset as drawing
+            int offset = getDoubleRouteOffset(route);
+            if (offset != 0) {
+                double dx = x2 - x1;
+                double dy = y2 - y1;
+                double len = Math.sqrt(dx * dx + dy * dy);
+                int offsetX = (int) (-dy / len * offset);
+                int offsetY = (int) (dx / len * offset);
+                x1 += offsetX;
+                y1 += offsetY;
+                x2 += offsetX;
+                y2 += offsetY;
             }
 
+            double distance = distanceToLine(mouseX, mouseY, x1, y1, x2, y2);
+            if (distance < 15 && distance < closestDistance) {
+                closestDistance = distance;
+                closest = route;
+            }
         }
-        return null;
-    }
 
+        return closest;
+    }
     private double distanceToLine(int px, int py, int x1, int y1, int x2, int y2){
         double dx = x2 - x1;
         double dy = y2 - y1;

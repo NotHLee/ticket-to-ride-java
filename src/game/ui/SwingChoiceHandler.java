@@ -1,17 +1,16 @@
 package ui;
 
 import cards.DestinationTicketCard;
-import interfaces.TicketChoiceHandler;
 
 import javax.swing.*;
 import java.util.ArrayList;
 
-public class SwingChoiceHandler implements TicketChoiceHandler {
+public class SwingChoiceHandler {
 
     public SwingChoiceHandler() {
     }
 
-    @Override
+
     public ArrayList<DestinationTicketCard> chooseTickets(ArrayList<DestinationTicketCard> drawn, int minKeep) {
         // when ui come out press on dra destination card?
         // then 3 cards will appear

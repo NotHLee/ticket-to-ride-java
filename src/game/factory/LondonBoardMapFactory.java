@@ -2,6 +2,7 @@ package factory;
 
 import board.BoardMap;
 import board.City;
+import board.Connection;
 import board.Route;
 
 import enums.CardColour;
@@ -51,59 +52,104 @@ public class LondonBoardMapFactory implements BoardMapFactory {
         return cities;
     }
 
-    private ArrayList<Route> createRoutes(Map<String,City> c){
+    private ArrayList<Route> createRoutes(Map<String, City> c) {
         ArrayList<Route> routes = new ArrayList<>();
 
-        routes.add(new Route(c.get("Regent's Park"), c.get("Baker Street"), 2, CardColour.BLUE,false));
-        routes.add(new Route(c.get("Regent's Park"), c.get("King's Cross"), 3, CardColour.GREEN,false)); // ASSUME
-        routes.add(new Route(c.get("Regent's Park"), c.get("British Museum"), 3, CardColour.YELLOW,false));
-        routes.add(new Route(c.get("Baker Street"), c.get("British Museum"), 4, CardColour.ORANGE,false));
-        routes.add(new Route(c.get("Baker Street"), c.get("Hyde Park"), 4  , CardColour.BLACK,false));
-        routes.add(new Route(c.get("Baker Street"), c.get("Piccadilly Circus"), 4, CardColour.GREY,true));
-        routes.add(new Route(c.get("Hyde Park"), c.get("Piccadilly Circus"), 2, CardColour.GREY,true));
-        routes.add(new Route(c.get("Hyde Park"), c.get("Piccadilly Circus"), 2, CardColour.GREY,true));
-        routes.add(new Route(c.get("Hyde Park"), c.get("Buckingham Palace"), 1, CardColour.YELLOW,false));
-        routes.add(new Route(c.get("Hyde Park"), c.get("Buckingham Palace"), 1, CardColour.ORANGE,false));
-        routes.add(new Route(c.get("Buckingham Palace"), c.get("Piccadilly Circus"), 2, CardColour.PINK,false));
-        routes.add(new Route(c.get("Buckingham Palace"), c.get("Trafalgar Square"), 2, CardColour.GREY,true));
-        routes.add(new Route(c.get("Buckingham Palace"), c.get("Big Ben"), 2, CardColour.GREEN,false));
-        routes.add(new Route(c.get("Big Ben"), c.get("Waterloo"), 1, CardColour.BLUE,false));
-        routes.add(new Route(c.get("Big Ben"), c.get("Elephant & Castle"), 3, CardColour.YELLOW,false));
-        routes.add(new Route(c.get("Big Ben"), c.get("Trafalgar Square"), 1, CardColour.GREY,true));
-        routes.add(new Route(c.get("Trafalgar Square"), c.get("Covent Garden"), 1, CardColour.BLACK,false));
-        routes.add(new Route(c.get("Trafalgar Square"), c.get("Covent Garden"), 1, CardColour.PINK,false));
-        routes.add(new Route(c.get("Trafalgar Square"), c.get("Piccadilly Circus"), 1, CardColour.BLUE,false));
-        routes.add(new Route(c.get("Trafalgar Square"), c.get("Piccadilly Circus"), 1, CardColour.ORANGE,false));
-        routes.add(new Route(c.get("Trafalgar Square"), c.get("Waterloo"), 2, CardColour.GREY,true));
-        routes.add(new Route(c.get("Covent Garden"), c.get("British Museum"), 1, CardColour.GREY,true));
-        routes.add(new Route(c.get("Covent Garden"), c.get("British Museum"), 1, CardColour.GREY,true));
-        routes.add(new Route(c.get("Covent Garden"), c.get("Piccadilly Circus"), 1, CardColour.GREEN,false));
-        routes.add(new Route(c.get("Covent Garden"), c.get("Piccadilly Circus"), 1, CardColour.YELLOW,false));
-        routes.add(new Route(c.get("Covent Garden"), c.get("St Paul's"), 3, CardColour.GREY,true));
-        routes.add(new Route(c.get("Covent Garden"), c.get("St Paul's"), 3, CardColour.GREY,true));
-        routes.add(new Route(c.get("British Museum"), c.get("Piccadilly Circus"), 2, CardColour.GREY,true));
-        routes.add(new Route(c.get("British Museum"), c.get("King's Cross"), 2, CardColour.BLACK,false));
-        routes.add(new Route(c.get("British Museum"), c.get("The Charterhouse"), 4, CardColour.BLUE,false));
-        routes.add(new Route(c.get("King's Cross"), c.get("The Charterhouse"), 2, CardColour.PINK,false));
-        routes.add(new Route(c.get("Waterloo"), c.get("Globe Theatre"), 2, CardColour.PINK,false));
-        routes.add(new Route(c.get("Waterloo"), c.get("Elephant & Castle"), 2, CardColour.ORANGE,false));
-        routes.add(new Route(c.get("Globe Theatre"), c.get("Tower of London"), 3, CardColour.GREY,true));
-        routes.add(new Route(c.get("Globe Theatre"), c.get("Elephant & Castle"), 2, CardColour.GREEN,false));
-        routes.add(new Route(c.get("Globe Theatre"), c.get("St Paul's"), 1, CardColour.GREY,true));
-        routes.add(new Route(c.get("Globe Theatre"), c.get("St Paul's"), 1, CardColour.GREY,true));
-        routes.add(new Route(c.get("Elephant & Castle"), c.get("Tower of London"), 4, CardColour.BLACK,false));
+        addConnection(routes, c.get("Regent's Park"), c.get("Baker Street"), 2, false, CardColour.BLUE);
+        addConnection(routes, c.get("Regent's Park"), c.get("King's Cross"), 3, false, CardColour.GREEN);
+        addConnection(routes, c.get("Regent's Park"), c.get("British Museum"), 3, false, CardColour.YELLOW);
 
-        routes.add(new Route(c.get("St Paul's"), c.get("Tower of London"), 3, CardColour.PINK,false));
-        routes.add(new Route(c.get("St Paul's"), c.get("Tower of London"), 3, CardColour.YELLOW,false));
-        routes.add(new Route(c.get("St Paul's"), c.get("Brick Lane"), 3, CardColour.ORANGE,false));
-        routes.add(new Route(c.get("St Paul's"), c.get("The Charterhouse"), 1, CardColour.BLACK,false));
-        routes.add(new Route(c.get("The Charterhouse"), c.get("Brick Lane"), 3, CardColour.GREEN,false));
-        routes.add(new Route(c.get("Brick Lane"), c.get("Tower of London"), 3, CardColour.BLUE,false));
+        addConnection(routes, c.get("Baker Street"), c.get("British Museum"), 4, false, CardColour.ORANGE);
+        addConnection(routes, c.get("Baker Street"), c.get("Hyde Park"), 4, false, CardColour.BLACK);
+
+        addConnection(routes, c.get("Baker Street"), c.get("Piccadilly Circus"), 4, true, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Hyde Park"), c.get("Piccadilly Circus"), 2, true,
+                CardColour.GREY, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Hyde Park"), c.get("Buckingham Palace"), 1, false,
+                CardColour.YELLOW, CardColour.ORANGE);
+
+        addConnection(routes, c.get("Buckingham Palace"), c.get("Piccadilly Circus"), 2, false, CardColour.PINK);
+        addConnection(routes, c.get("Buckingham Palace"), c.get("Trafalgar Square"), 2, true, CardColour.GREY);
+        addConnection(routes, c.get("Buckingham Palace"), c.get("Big Ben"), 2, false, CardColour.GREEN);
+
+        addConnection(routes, c.get("Big Ben"), c.get("Waterloo"), 1, false, CardColour.BLUE);
+        addConnection(routes, c.get("Big Ben"), c.get("Elephant & Castle"), 3, false, CardColour.YELLOW);
+        addConnection(routes, c.get("Big Ben"), c.get("Trafalgar Square"), 1, true, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Trafalgar Square"), c.get("Covent Garden"), 1, false,
+                CardColour.BLACK, CardColour.PINK);
+
+        // DOUBLE
+        addConnection(routes, c.get("Trafalgar Square"), c.get("Piccadilly Circus"), 1, false,
+                CardColour.BLUE, CardColour.ORANGE);
+
+        addConnection(routes, c.get("Trafalgar Square"), c.get("Waterloo"), 2, true, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Covent Garden"), c.get("British Museum"), 1, true,
+                CardColour.GREY, CardColour.GREY);
+
+        // DOUBLE
+        addConnection(routes, c.get("Covent Garden"), c.get("Piccadilly Circus"), 1, false,
+                CardColour.GREEN, CardColour.YELLOW);
+
+        // DOUBLE
+        addConnection(routes, c.get("Covent Garden"), c.get("St Paul's"), 3, true,
+                CardColour.GREY, CardColour.GREY);
+
+        addConnection(routes, c.get("British Museum"), c.get("Piccadilly Circus"), 2, true, CardColour.GREY);
+        addConnection(routes, c.get("British Museum"), c.get("King's Cross"), 2, false, CardColour.BLACK);
+        addConnection(routes, c.get("British Museum"), c.get("The Charterhouse"), 4, false, CardColour.BLUE);
+
+        addConnection(routes, c.get("King's Cross"), c.get("The Charterhouse"), 2, false, CardColour.PINK);
+
+        addConnection(routes, c.get("Waterloo"), c.get("Globe Theatre"), 2, false, CardColour.PINK);
+        addConnection(routes, c.get("Waterloo"), c.get("Elephant & Castle"), 2, false, CardColour.ORANGE);
+
+        addConnection(routes, c.get("Globe Theatre"), c.get("Tower of London"), 3, true, CardColour.GREY);
+        addConnection(routes, c.get("Globe Theatre"), c.get("Elephant & Castle"), 2, false, CardColour.GREEN);
+
+        // DOUBLE
+        addConnection(routes, c.get("Globe Theatre"), c.get("St Paul's"), 1, true,
+                CardColour.GREY, CardColour.GREY);
+
+        addConnection(routes, c.get("Elephant & Castle"), c.get("Tower of London"), 4, false, CardColour.BLACK);
+
+        // DOUBLE
+        addConnection(routes, c.get("St Paul's"), c.get("Tower of London"), 3, false,
+                CardColour.PINK, CardColour.YELLOW);
+
+        addConnection(routes, c.get("St Paul's"), c.get("Brick Lane"), 3, false, CardColour.ORANGE);
+        addConnection(routes, c.get("St Paul's"), c.get("The Charterhouse"), 1, false, CardColour.BLACK);
+        addConnection(routes, c.get("The Charterhouse"), c.get("Brick Lane"), 3, false, CardColour.GREEN);
+        addConnection(routes, c.get("Brick Lane"), c.get("Tower of London"), 3, false, CardColour.BLUE);
 
         return routes;
+    }
+    private void addConnection(List<Route> routes,
+                               City a,
+                               City b,
+                               int length,
+                               boolean isWild,
+                               CardColour... colours) {
 
+        List<Route> connectionRoutes = new ArrayList<>();
 
+        for (CardColour colour : colours) {
+            Route r = new Route(a, b, length, colour, isWild);
+            connectionRoutes.add(r);
+        }
 
+        Connection conn = new Connection(a, b, connectionRoutes);
 
+        for (Route r : connectionRoutes) {
+            r.setConnection(conn);
+            routes.add(r);
+        }
     }
 }

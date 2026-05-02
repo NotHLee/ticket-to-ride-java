@@ -57,6 +57,7 @@ public class GameController implements BoardMapListener,
         }
 
         Player player = game.getCurrentPlayer();
+        System.out.println("we gonna validated action neow in controller");
         if (!action.validate(player)) {
             JOptionPane.showMessageDialog(
                     null,

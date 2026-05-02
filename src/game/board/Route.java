@@ -11,6 +11,7 @@ public class Route {
     private Player claimedBy;
     private CardColour colour;
     private boolean wild;
+    private Connection connection;
 
     public Route(City city1, City city2, int length, CardColour colour, Boolean wild ) {
         this.city1 = city1;
@@ -18,6 +19,10 @@ public class Route {
         this.length = length;
         this.colour = colour;
         this.wild = wild;
+    }
+
+    public void setConnection(Connection connection) {
+        this.connection = connection;
     }
 
     public City getCity1() {
@@ -53,6 +58,10 @@ public class Route {
 
     public boolean isClaimed(){
         return claimedBy != null;
+    }
+
+    public Connection getConnection(){
+        return connection;
     }
 
 
