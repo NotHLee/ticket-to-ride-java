@@ -32,4 +32,11 @@ public class DiscardPile {
     public int getSize() {
         return cards.size();
     }
+
+    public long getNonLocomotiveSize() {
+        return cards.stream()
+                .filter(Objects::nonNull)
+                .filter(card -> !card.isLocomotive())
+                .count();
+    }
 }

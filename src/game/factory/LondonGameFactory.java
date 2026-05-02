@@ -1,16 +1,18 @@
 package factory;
 
+import actions.DrawDestinationCardAction;
 import actors.Player;
-import board.BoardMap;
-import board.City;
-import board.Connection;
-import board.Route;
+import board.*;
 import cards.DestinationTicketCard;
 import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
 import decks.TrainCarCardDeck;
 import enums.CardColour;
 import enums.TrainColour;
+import scoring.DestTicketBonusStrategy;
+import scoring.EndGameBonusStrategy;
+import scoring.LongestPathBonusStrategy;
+import ui.SwingChoiceHandler;
 
 import java.util.*;
 
@@ -20,11 +22,25 @@ public class LondonGameFactory extends GameFactory {
     public static final int LOCOMOTIVE_AMOUNT = 8;
     public static final int INITIAL_DRAW_AMOUNT = 4;
     public static final int TRAIN_PER_PLAYER = 17;
+    public static final int INITIAL_DEST_DRAW = 3;
+    public static final int INITIAL_DEST_MIN = 2;
+    public static final int INITIAL_DEST_MAX = 3;
 
-    private List<String> playerNames;
+    public LondonGameFactory(List<String> playerNames) {
+        super(playerNames);
+    }
 
-    public LondonGameFactory(List<String> playerNames, int initialDraw, int minDraw, int maxDraw) {
-        super(playerNames,initialDraw,minDraw,maxDraw);
+    public void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players){
+        for (Player player : players) {
+            for (int j = 0; j < INITIAL_DRAW_AMOUNT; j++) {
+                TrainCarCard card = trainCarCardDeck.drawCard();
+                player.addTrainCarCard(card);
+            }
+
+            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck, new SwingChoiceHandler(), INITIAL_DEST_DRAW, INITIAL_DEST_MIN, INITIAL_DEST_MAX, 2);
+            action.execute(player);
+        }
+
     }
 
     /**
@@ -128,10 +144,7 @@ public class LondonGameFactory extends GameFactory {
         ArrayList<City> cityList = new ArrayList<>(city.values());
         ArrayList <Route> routes = createRoutes(city);
 
-        BoardMap map = new BoardMap(cityList,routes);
-
-
-        return map;
+        return new BoardMap(cityList,routes);
     }
 
     /**
@@ -266,8 +279,16 @@ public class LondonGameFactory extends GameFactory {
 
         List<Route> connectionRoutes = new ArrayList<>();
 
+
+
         for (CardColour colour : colours) {
-            Route r = new Route(a, b, length, colour, isWild);
+            Route r;
+            if (isWild){
+                 r = new GreyRoute(a,b,length,colour,isWild);
+            }else{
+                 r = new ColourRoute(a, b, length, colour, isWild);
+            }
+
             connectionRoutes.add(r);
         }
 
@@ -297,4 +318,10 @@ public class LondonGameFactory extends GameFactory {
         return players;
     }
 
+    protected List<EndGameBonusStrategy> createEndGameBonusStrategies(){
+        List<EndGameBonusStrategy> endGameBonusStrategies = new ArrayList<>();
+        endGameBonusStrategies.add(new LongestPathBonusStrategy());
+        endGameBonusStrategies.add(new DestTicketBonusStrategy());
+        return endGameBonusStrategies;
+    }
 }

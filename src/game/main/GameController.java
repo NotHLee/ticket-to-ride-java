@@ -5,27 +5,22 @@ import actors.Player;
 import board.BoardMap;
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
-import interfaces.listeners.BoardMapListener;
-import interfaces.listeners.FaceUpDisplayListener;
-import interfaces.listeners.PlayerListener;
-import interfaces.listeners.TrainCarDeckListener;
-import interfaces.listeners.TurnManagerListener;
+import listeners.*;
+import ui.EndGameDialog;
 import ui.GameFrame;
 
 import javax.swing.*;
 
 public class GameController implements BoardMapListener,
-                                       FaceUpDisplayListener,
-                                       PlayerListener,
-                                       TrainCarDeckListener,
-                                       TurnManagerListener {
+        FaceUpDisplayListener,
+        PlayerListener,
+        TrainCarDeckListener,
+        TurnManagerListener {
 
     private final Game game;
     private GameFrame gameFrame;
-    private int turnCostUsed = 0;
-    private static final int MAX_TURN_COST = 2;
 
-
+    private boolean finalRoundNotified = false;
 
     public GameController(Game game) {
         this.game = game;
@@ -44,26 +39,30 @@ public class GameController implements BoardMapListener,
         }
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
-        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
+        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer());
         gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
     }
 
     // ---- single dispatcher (every action flows through here) ----
 
     public void execute(Action action) {
-        if (action == null) return;
-        if (turnCostUsed+action.getTurnCost()> MAX_TURN_COST){
+
+        //
+        if (game.isGameEnd() || action == null) return;
+
+        // insufficient
+        if (!game.canExecuteAction(action)) {
             JOptionPane.showMessageDialog(
                     null,
-                    "Choose another non-locomotive train car card from blind deck or face up cards",
+                    "Choose another action:\n1. Draw non-locomotive train car card from face up cards\n2. Draw from blind deck",
                     "Illegal action",
                     JOptionPane.WARNING_MESSAGE
             );
             return;
         }
 
+        // failed to perform action
         Player player = game.getCurrentPlayer();
-        System.out.println("we gonna validated action neow in controller");
         if (!action.validate(player)) {
             JOptionPane.showMessageDialog(
                     null,
@@ -74,25 +73,39 @@ public class GameController implements BoardMapListener,
             return;
         }
 
-        int spent = action.execute(player);
+        action.execute(player);
         game.settle();
 
-        turnCostUsed += spent;
-        if(turnCostUsed>= MAX_TURN_COST){
-            endTurn();
+        if(game.checkTurnEnd(action)){
+            nextTurn();
         }
 
     }
 
-    public void endTurn(){
-        turnCostUsed = 0;
-        nextTurn();
+    public void nextTurn(){
+        game.checkFinalRound(game.getCurrentPlayer());
+        game.resetTurnCost();
 
+        if (game.isFinalRound() && !finalRoundNotified){
+            EndGameDialog.showFinalRound();
+            finalRoundNotified = true;
+        }
+
+        if (game.finalRoundEnd()){
+            endGame();
+            return;
+        }
+
+        game.nextTurn();
     }
 
+    private void endGame() {
+        game.endGame();
 
-    public void nextTurn() {
-        game.getTurnManager().nextTurn();
+        // show end game ui
+        EndGameDialog.showFinalScore(game.getPlayers());
+        EndGameDialog.showGameOver();
+        gameFrame.dispose();
     }
 
     // ---- model listeners (push fresh state into views) ----
@@ -109,6 +122,7 @@ public class GameController implements BoardMapListener,
 
         );
         gameFrame.getPlayerPanel().setPlayer(currentPlayer);
+        gameFrame.getHeaderPanel().refresh(currentPlayer);
     }
 
     @Override

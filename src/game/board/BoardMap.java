@@ -1,16 +1,16 @@
 package board;
 
 import actors.Player;
-import interfaces.listeners.BoardMapListener;
+import listeners.BoardMapListener;
 
 import java.util.ArrayList;
 
 public class BoardMap {
 
-    private ArrayList<City> cities;
-    private ArrayList<Route> routes;
+    private final ArrayList<City> cities;
+    private final ArrayList<Route> routes;
 
-    private ArrayList<BoardMapListener> boardMapListeners = new ArrayList<>();
+    private final ArrayList<BoardMapListener> boardMapListeners = new ArrayList<>();
 
     public BoardMap(ArrayList<City> listCity, ArrayList<Route> listRoute){
         this.cities = listCity;
@@ -22,6 +22,7 @@ public class BoardMap {
         notifyListeners();
     }
 
+
     private void notifyListeners(){
         for (BoardMapListener l: boardMapListeners){
             l.onMapChange(this);
@@ -30,18 +31,6 @@ public class BoardMap {
 
     public void addListener(BoardMapListener listener){
         boardMapListeners.add(listener);
-    }
-
-    public ArrayList<Route> getAvailableRoutes(){
-
-        ArrayList<Route> availableRoute = new ArrayList<>();
-        for (Route route : routes) {
-            if (route.isClaimed()) {
-                availableRoute.add(route);
-            }
-
-        }
-        return availableRoute;
     }
 
     public City getCityByName(String name){

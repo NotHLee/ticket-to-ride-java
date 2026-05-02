@@ -2,8 +2,8 @@ package ui;
 import actors.Player;
 import board.BoardMap;
 import board.City;
-import board.Route;
 
+import board.Route;
 import enums.CardColour;
 
 import javax.swing.*;
@@ -17,10 +17,8 @@ import java.util.function.Consumer;
 
 public class BoardPanel extends JPanel{
 
-    private ArrayList<City> cities;
-    private ArrayList<Route> routes;
-
-
+    private final ArrayList<City> cities;
+    private final ArrayList<Route> routes;
 
     public BoardPanel(BoardMap map, Consumer<Route> routeClickHandler){
         this.cities = map.getCities();
@@ -31,10 +29,7 @@ public class BoardPanel extends JPanel{
         addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-
                 Route clicked = getRouteAtPoint(e.getX(),e.getY());
-
-
                 if(clicked != null && ! clicked.isClaimed()){
                     System.out.println(clicked.getCity1()+" "+clicked.getCity2());
                     routeClickHandler.accept(clicked);
@@ -268,14 +263,12 @@ public class BoardPanel extends JPanel{
     private int getDoubleRouteOffset(Route route){
         int count = 0;
         int index = 0;
-        for (int i = 0; i< routes.size();i++){
-            Route r = routes.get(i);
-            if(connectsSameCities(r,route)){
-                if (r == route){
+        for (Route r : routes) {
+            if (connectsSameCities(r, route)) {
+                if (r == route) {
                     index = count;
-
                 }
-                count ++;
+                count++;
             }
 
         }

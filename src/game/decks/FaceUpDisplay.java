@@ -1,7 +1,7 @@
 package decks;
 
 import cards.TrainCarCard;
-import interfaces.listeners.FaceUpDisplayListener;
+import listeners.FaceUpDisplayListener;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -57,6 +57,10 @@ public class FaceUpDisplay {
                 .filter(Objects::nonNull)
                 .filter(card -> !card.isLocomotive())
                 .count();
+    }
+
+    public long getSize() {
+        return Arrays.stream(visibleCards).filter(Objects::nonNull).count();
     }
 
     public TrainCarCard[] getVisibleCards() {

@@ -1,7 +1,7 @@
 package decks;
 
 import cards.TrainCarCard;
-import interfaces.listeners.TrainCarDeckListener;
+import listeners.TrainCarDeckListener;
 
 import java.util.*;
 

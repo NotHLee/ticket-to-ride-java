@@ -24,7 +24,7 @@ public class SwingChoiceHandler {
 
             for (int i = 0; i< drawn.size();i++){
                 cards[i] = new JCheckBox(drawn.get(i).toString());
-               // System.out.println(drawn.get(i).toString());
+
 
                 panel.add(cards[i]);
             }

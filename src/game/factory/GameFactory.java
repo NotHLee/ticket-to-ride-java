@@ -1,10 +1,8 @@
 package factory;
 
 
-import actions.DrawDestinationCardAction;
 import actors.Player;
 import board.BoardMap;
-import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
 import decks.FaceUpDisplay;
@@ -12,25 +10,22 @@ import decks.TrainCarCardDeck;
 import main.Game;
 import main.GameController;
 import main.TurnManager;
+import scoring.EndGameBonusManager;
+import scoring.EndGameBonusStrategy;
 import ui.GameFrame;
-import ui.SwingChoiceHandler;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class GameFactory {
 
-    private List<String> playerNames;
-    private int initialDraw;
-    private int minDraw;
-    private int maxDraw;
+    private final List<String> playerNames;
 
-    public GameFactory(List<String> playerNames, int initialDraw, int minDraw, int maxDraw) {
+
+    public GameFactory(List<String> playerNames) {
         this.playerNames = playerNames;
         System.out.println(playerNames);
-        this.initialDraw = initialDraw;
-        this.minDraw = minDraw;
-        this.maxDraw = maxDraw;
+
     }
 
     public GameFrame createApp() {
@@ -54,22 +49,17 @@ public abstract class GameFactory {
 
         // 4. create destinationTicketCard deck
         DestinationTicketCardDeck destDeck = createDestinationDeck(boardMap);
-        for (Player player : players) {
-            for (int j = 0; j < initialDraw; j++) {
-                TrainCarCard card = trainCarCardDeck.drawCard();
-                player.addTrainCarCard(card);
-            }
+        drawInitialCards(trainCarCardDeck,destDeck,players);
 
-            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck, new SwingChoiceHandler(), 3, 2, 3, 2);
-            action.execute(player);
-        }
-
-        // 5. create discard pile & face up display
-        DiscardPile discardPile = new DiscardPile();
         FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck);
 
-        // 6. create turn manager
+        // create turn manager and register players
         TurnManager turnManager = new TurnManager(players);
+        DiscardPile discardPile = new DiscardPile();
+
+
+        EndGameBonusManager endGameBonusManager= new EndGameBonusManager();
+        List<EndGameBonusStrategy> endGameBonusStrategies = createEndGameBonusStrategies();
 
         return new Game(
                 boardMap,
@@ -77,31 +67,19 @@ public abstract class GameFactory {
                 trainCarCardDeck,
                 faceUpDisplay,
                 turnManager,
+                endGameBonusManager,
+                endGameBonusStrategies,
                 discardPile,
                 destDeck);
 
     }
 
-    public int getInitialDraw() {
-        return initialDraw;
-    }
-
-    public List<String> getPlayerNames() {
-        return playerNames;
-    }
-
-    public int getMinDraw() {
-        return minDraw;
-    }
-
-    public int getMaxDraw() {
-        return maxDraw;
-    }
-
+    public abstract void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players);
     protected abstract BoardMap createBoardMap();
     protected abstract ArrayList<Player> createPlayers(List<String> playerNames);
     protected abstract TrainCarCardDeck createTrainCarCardDeck();
     protected abstract DestinationTicketCardDeck createDestinationDeck(BoardMap map);
+    protected abstract List<EndGameBonusStrategy> createEndGameBonusStrategies();
 
 
 }
