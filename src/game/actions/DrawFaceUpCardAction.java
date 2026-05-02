@@ -12,7 +12,6 @@ public class DrawFaceUpCardAction extends Action {
     public static final int LOCOMOTIVE_DRAW_COST = 2;
 
     private final boolean targetIsLocomotive;
-    private final boolean targetIsSingleNonLocomotive;
 
     public DrawFaceUpCardAction(FaceUpDisplay faceUpDisplay, int cardIndex) {
         this.faceUpDisplay = faceUpDisplay;
@@ -20,7 +19,6 @@ public class DrawFaceUpCardAction extends Action {
         TrainCarCard[] visible = faceUpDisplay.getVisibleCards();
         TrainCarCard card = (cardIndex >= 0 && cardIndex < visible.length) ? visible[cardIndex] : null;
         this.targetIsLocomotive = card != null && card.isLocomotive();
-        this.targetIsSingleNonLocomotive = faceUpDisplay.countNonLocomotives() == 1;
     }
 
     @Override
@@ -35,11 +33,6 @@ public class DrawFaceUpCardAction extends Action {
     public int execute(Player player) {
         TrainCarCard card = faceUpDisplay.drawCard(cardIndex);
         player.addTrainCarCard(card);
-        // TODO: hotfix to prevent soft locking
-        // if 1/5 card is non-locomotive, we will end turn after taking that card
-        if (targetIsSingleNonLocomotive) {
-            return LOCOMOTIVE_DRAW_COST;
-        }
         return getTurnCost();
     }
 
