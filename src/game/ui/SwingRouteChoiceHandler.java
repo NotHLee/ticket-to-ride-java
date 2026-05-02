@@ -32,6 +32,8 @@ public class SwingRouteChoiceHandler {
         // --- COLOUR SELECTION ---
         JComboBox<CardColour> colourPicker;
 
+        //render all player coloyr
+
         if (route.isWild()) {
             colourPicker = new JComboBox<>();
             for (CardColour c : hand.keySet()) {
