@@ -54,26 +54,23 @@ public abstract class GameFactory {
 
         // 4. create destinationTicketCard deck
         DestinationTicketCardDeck destDeck = createDestinationDeck(boardMap);
-        for (int i = 0; i< players.size();i++){
-
-            Player player = players.get(i);
-            for(int j= 0; j < initialDraw; j++){
+        for (Player player : players) {
+            for (int j = 0; j < initialDraw; j++) {
                 TrainCarCard card = trainCarCardDeck.drawCard();
                 player.addTrainCarCard(card);
             }
 
-            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck,new SwingChoiceHandler(),3,2,3,2);
+            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck, new SwingChoiceHandler(), 3, 2, 3, 2);
             action.execute(player);
         }
 
-        FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck::drawIfAvailable);
-
-        // create turn manager and register players
-        TurnManager turnManager = new TurnManager(players);
+        // 5. create discard pile & face up display
         DiscardPile discardPile = new DiscardPile();
         trainCarCardDeck.addListener(discardPile);
-        faceUpDisplay.addListener(discardPile);
+        FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck, discardPile);
 
+        // 6. create turn manager
+        TurnManager turnManager = new TurnManager(players);
 
         return new Game(
                 boardMap,

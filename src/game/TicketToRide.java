@@ -21,7 +21,8 @@ public class TicketToRide {
             ArrayList<String> names = new ArrayList<>();
             names.add("Player 1");
             names.add("Player 2");
-            GameFactory factory = new LondonGameFactory(names,4,2,3);
+//            GameFactory factory = new LondonGameFactory(names,4,2,3);
+            GameFactory factory = new DemoGameFactory(names,4,2,3);
             GameFrame frame = factory.createApp();
 //            GameFrame frame = init.createApp(names);
             frame.setVisible(true);
