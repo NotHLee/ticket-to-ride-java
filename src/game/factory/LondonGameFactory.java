@@ -1,5 +1,6 @@
 package factory;
 
+import actions.DrawDestinationCardAction;
 import actors.Player;
 import board.*;
 import cards.DestinationTicketCard;
@@ -8,6 +9,7 @@ import decks.DestinationTicketCardDeck;
 import decks.TrainCarCardDeck;
 import enums.CardColour;
 import enums.TrainColour;
+import ui.SwingChoiceHandler;
 
 import java.util.*;
 
@@ -17,11 +19,30 @@ public class LondonGameFactory extends GameFactory {
     public static final int LOCOMOTIVE_AMOUNT = 8;
     public static final int INITIAL_DRAW_AMOUNT = 4;
     public static final int TRAIN_PER_PLAYER = 17;
+    public static final int INITIAL_DEST_DRAW = 3;
+    public static final int INITIAL_DEST_MIN = 2;
+    public static final int INITIAL_DEST_MAX = 3;
+
 
     private List<String> playerNames;
 
-    public LondonGameFactory(List<String> playerNames, int initialDraw, int minDraw, int maxDraw) {
-        super(playerNames,initialDraw,minDraw,maxDraw);
+    public LondonGameFactory(List<String> playerNames) {
+        super(playerNames);
+    }
+
+    public void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players){
+        for (int i = 0; i< players.size();i++){
+
+            Player player = players.get(i);
+            for(int j= 0; j < INITIAL_DRAW_AMOUNT; j++){
+                TrainCarCard card = trainCarCardDeck.drawCard();
+                player.addTrainCarCard(card);
+            }
+
+            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck,new SwingChoiceHandler(),INITIAL_DEST_DRAW,INITIAL_DEST_MIN,INITIAL_DEST_MAX,2);
+            action.execute(player);
+        }
+
     }
 
     /**

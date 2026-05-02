@@ -21,16 +21,12 @@ import java.util.List;
 public abstract class GameFactory {
 
     private List<String> playerNames;
-    private int initialDraw;
-    private int minDraw;
-    private int maxDraw;
 
-    public GameFactory(List<String> playerNames, int initialDraw, int minDraw, int maxDraw) {
+
+    public GameFactory(List<String> playerNames) {
         this.playerNames = playerNames;
         System.out.println(playerNames);
-        this.initialDraw = initialDraw;
-        this.minDraw = minDraw;
-        this.maxDraw = maxDraw;
+
     }
 
     public GameFrame createApp() {
@@ -54,17 +50,7 @@ public abstract class GameFactory {
 
         // 4. create destinationTicketCard deck
         DestinationTicketCardDeck destDeck = createDestinationDeck(boardMap);
-        for (int i = 0; i< players.size();i++){
-
-            Player player = players.get(i);
-            for(int j= 0; j < initialDraw; j++){
-                TrainCarCard card = trainCarCardDeck.drawCard();
-                player.addTrainCarCard(card);
-            }
-
-            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck,new SwingChoiceHandler(),3,2,3,2);
-            action.execute(player);
-        }
+        drawInitialCards(trainCarCardDeck,destDeck,players);
 
         FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck::drawIfAvailable);
 
@@ -86,22 +72,13 @@ public abstract class GameFactory {
 
     }
 
-    public int getInitialDraw() {
-        return initialDraw;
-    }
 
     public List<String> getPlayerNames() {
         return playerNames;
     }
 
-    public int getMinDraw() {
-        return minDraw;
-    }
 
-    public int getMaxDraw() {
-        return maxDraw;
-    }
-
+    public abstract void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players);
     protected abstract BoardMap createBoardMap();
     protected abstract ArrayList<Player> createPlayers(List<String> playerNames);
     protected abstract TrainCarCardDeck createTrainCarCardDeck();

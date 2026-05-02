@@ -26,6 +26,7 @@ public class GameFrame extends JFrame {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLayout(new BorderLayout());
 
+
         boardPanel = new BoardPanel(game.getMaps(), (route) -> {
             // Player clicked a route
             SwingRouteChoiceHandler routeHandler = new SwingRouteChoiceHandler();
