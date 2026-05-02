@@ -33,7 +33,6 @@ public class BoardPanel extends JPanel{
             public void mouseClicked(MouseEvent e) {
 
                 Route clicked = getRouteAtPoint(e.getX(),e.getY());
-                System.out.println(clicked);
                 if(clicked != null && ! clicked.isClaimed()){
                     routeClickHandler.accept(clicked);
                 }
