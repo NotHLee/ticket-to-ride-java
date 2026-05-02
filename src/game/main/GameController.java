@@ -27,7 +27,8 @@ public class GameController implements BoardMapListener,
     private int turnCostUsed = 0;
     private static final int MAX_TURN_COST = 2;
     private boolean finalRound = false;
-    private int finalTurns = -1;
+    private boolean finalRoundNotified = false;
+    private int finalTurns;
 
 
 
@@ -114,9 +115,14 @@ public class GameController implements BoardMapListener,
     public void nextTurn() {
         game.getTurnManager().nextTurn();
 
+        if (finalRound && !finalRoundNotified){
+            JOptionPane.showMessageDialog(null, "Final Round",
+                    "Final Round", JOptionPane.INFORMATION_MESSAGE);
+            finalRoundNotified = true;
+        }
+
         if (finalRound){
             finalTurns--;
-
             if (finalTurns < 0){
                 endGame();
             }
@@ -124,6 +130,8 @@ public class GameController implements BoardMapListener,
     }
 
     private void endGame() {
+
+        System.out.println("End game");
 
         game.getScoreManager().setStrategy(new LongestPathScoringStrategy());
         game.getScoreManager().updateScores(game.getPlayers());
