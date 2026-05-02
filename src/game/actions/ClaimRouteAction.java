@@ -3,6 +3,7 @@ package actions;
 import actors.Player;
 import board.BoardMap;
 import board.Route;
+import board.RouteScore;
 import cards.TrainCarCard;
 import decks.DiscardPile;
 import enums.CardColour;
@@ -19,22 +20,19 @@ public class ClaimRouteAction extends Action{
     private DiscardPile discardPile;
     private BoardMap map;
     private int turnCost;
-    private EndGameBonusManager endGameBonusManager;
     private int playerCount;
 
     public ClaimRouteAction(BoardMap map,
                             Route route, Map<CardColour,Integer> cardToSpend,
-                            DiscardPile discardPile, EndGameBonusManager endGameBonusManager, int turnCost,
+                            DiscardPile discardPile, int turnCost,
                             int playerCount){
         this.route = route;
         this.cardToSpend = cardToSpend;
         this.discardPile = discardPile;
         this.map = map;
         this.turnCost = turnCost;
-        this.endGameBonusManager = endGameBonusManager;
         this.playerCount = playerCount;
     }
-
 
     @Override
     public boolean validate(Player player) {
@@ -92,14 +90,8 @@ public class ClaimRouteAction extends Action{
         player.addClaimRoute(route);
         player.usedTrainCar(route.getLength());
 
-//        // add player score
-//        endGameBonusManager.setStrategy(new RouteEndGameBonusStrategy(route));
-//        endGameBonusManager.updateScores(List.of(player));
-
-        player.addScore(route.getLength()); // TODO not correct
-
-
-
+        int routeScore = RouteScore.getRouteScore(route);
+        player.addScore(routeScore);
 
         // add it into discard pile
         discardPile.addCards(cardRemove);

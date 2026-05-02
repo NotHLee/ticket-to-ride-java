@@ -28,11 +28,6 @@ public class GameController implements BoardMapListener,
     private GameFrame gameFrame;
     private int turnCostUsed = 0;
     private static final int MAX_TURN_COST = 2;
-    private boolean finalRound = false;
-    private boolean finalRoundNotified = false;
-    private int finalTurns;
-    private boolean gameEnd = false;
-
 
 
     public GameController(Game game) {

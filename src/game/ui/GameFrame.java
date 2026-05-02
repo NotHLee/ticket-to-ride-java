@@ -37,7 +37,7 @@ public class GameFrame extends JFrame {
             System.out.println("erm suppose im clicking u");
 
 
-            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),new EndGameBonusManager(),2,game.getPlayerCount()));
+            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),2,game.getPlayerCount()));
         });
 
         cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),2)));

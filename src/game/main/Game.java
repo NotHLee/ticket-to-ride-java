@@ -24,6 +24,11 @@ public class Game {
     private final DestinationTicketCardDeck destTicketCardDeck;
     private final DiscardPile discardPile;
 
+    private boolean finalRound = false;
+    private boolean finalRoundNotified = false;
+    private int finalTurns;
+    private boolean gameEnd = false;
+
     public Game(BoardMap maps, ArrayList<Player> players,
                 TrainCarCardDeck trainCarCardDeck,
                 FaceUpDisplay faceUpDisplay,
@@ -44,6 +49,13 @@ public class Game {
 
     }
 
+    public void nextTurn(){
+        turnManager.nextTurn();
+    }
+
+    public boolean finalRound(){
+        if (!finalRound())
+    }
     public DiscardPile getDiscardPile(){
         return discardPile;
     }
@@ -83,4 +95,5 @@ public class Game {
     public int getPlayerCount(){
         return players.size();
     }
+
 }
