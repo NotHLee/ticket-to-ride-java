@@ -1,5 +1,6 @@
 package main;
 
+import actions.Action;
 import actors.Player;
 import board.BoardMap;
 import decks.DestinationTicketCardDeck;
@@ -9,9 +10,7 @@ import decks.TrainCarCardDeck;
 import scoring.EndGameBonusManager;
 import scoring.EndGameBonusStrategy;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class Game {
     private final ArrayList<Player> players;
@@ -24,8 +23,10 @@ public class Game {
     private final DestinationTicketCardDeck destTicketCardDeck;
     private final DiscardPile discardPile;
 
+    private static final int MAX_TURN_COST = 2;
+    private int turnCostUsed = 0;
+
     private boolean finalRound = false;
-    private boolean finalRoundNotified = false;
     private int finalTurns;
     private boolean gameEnd = false;
 
@@ -53,9 +54,63 @@ public class Game {
         turnManager.nextTurn();
     }
 
-    public boolean finalRound(){
-        if (!finalRound())
+    public boolean canExecuteAction(Action action){
+        return turnCostUsed + action.getTurnCost() <= MAX_TURN_COST;
     }
+
+    public boolean checkTurnEnd(Action action){
+        turnCostUsed += action.getTurnCost();
+        return turnCostUsed >= MAX_TURN_COST;
+    }
+
+    public void checkFinalRound(Player player){
+        if (!finalRound && player.getTrainCar() <= 2){
+            finalRound = true;
+            finalTurns = players.size();
+        }
+    }
+
+    public void resetTurnCost(){
+        turnCostUsed = 0;
+    }
+
+    public int getTurnCost(){return turnCostUsed;}
+
+    public boolean isFinalRound(){
+        return finalRound;
+    }
+
+    public boolean finalRoundEnd(){
+        if (!finalRound){return false;}
+
+        finalTurns-- ;
+        return finalTurns < 0;
+    }
+
+    public Map<Player, Integer> calculateFinalScores(){
+        Map<Player, Integer> results =  new HashMap<>();
+
+        for (EndGameBonusStrategy strategy : scoringStrategies) {
+            endGameBonusManager.setStrategy(strategy);
+            Map<Player, Integer> scores = endGameBonusManager.calculateScores(players);
+
+            for (Map.Entry<Player, Integer> entry : scores.entrySet()) {
+                results.merge(entry.getKey(), entry.getValue(), Integer::sum);
+            }
+        }
+        return results;
+    }
+
+    public void endGame(){
+        Map<Player, Integer> scores = calculateFinalScores();
+        endGameBonusManager.updateScores(scores);
+        gameEnd = true;
+    }
+
+    public boolean isGameEnd(){
+        return gameEnd;
+    }
+
     public DiscardPile getDiscardPile(){
         return discardPile;
     }
@@ -75,10 +130,6 @@ public class Game {
     public TurnManager getTurnManager() {
         return turnManager;
     }
-
-    public EndGameBonusManager getScoreManager() {return endGameBonusManager;}
-
-    public List<EndGameBonusStrategy> getScoringStrategies() {return scoringStrategies;}
 
     public DestinationTicketCardDeck getDestTicketCardDeck() {
         return destTicketCardDeck;

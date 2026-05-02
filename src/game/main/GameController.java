@@ -26,9 +26,9 @@ public class GameController implements BoardMapListener,
 
     private final Game game;
     private GameFrame gameFrame;
-    private int turnCostUsed = 0;
     private static final int MAX_TURN_COST = 2;
 
+    private boolean finalRoundNotified = false;
 
     public GameController(Game game) {
         this.game = game;
@@ -47,22 +47,17 @@ public class GameController implements BoardMapListener,
         }
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
-        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
+        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), game.getTurnCost());
         gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
     }
 
     // ---- single dispatcher (every action flows through here) ----
 
     public void execute(Action action) {
-        if (gameEnd) return;
 
-        if (action == null) return;
-        if (turnCostUsed+action.getTurnCost()> MAX_TURN_COST){
-            return;
-        }
+        if (game.isGameEnd() || action == null) return;
 
         Player player = game.getCurrentPlayer();
-        System.out.println("we gonna validated action neow in controller");
         if (!action.validate(player)) {
             JOptionPane.showMessageDialog(
                     null,
@@ -71,87 +66,40 @@ public class GameController implements BoardMapListener,
             return;
         }
 
+        if (!game.canExecuteAction(action)) {return;}
+
         action.execute(player);
 
-        turnCostUsed+= action.getTurnCost();
-        if(turnCostUsed>= MAX_TURN_COST){
-            endTurn();
+        if(game.checkTurnEnd(action)){
+            nextTurn();
         }
 
     }
 
-    // ---- click handlers (views close over these — each builds an Action) ----
+    public void nextTurn(){
+        game.checkFinalRound(game.getCurrentPlayer());
+        game.resetTurnCost();
 
-//    public void drawFaceUp(int cardIndex) {
-//
-//        execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(), cardIndex));
-//    }
-//
-//    public void drawFromDeck() {
-//
-//        execute(new DrawFromDeckAction(game.getTrainCarDeck()));
-//    }
-//
-//    public void drawDestinationTickets() {
-//        if(hasChosenAction) return;
-//        hasChosenAction= true;
-//        execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(), ticketChoiceHandler));
-//        endTurn();
-//    }
-
-    public void endTurn(){
-
-        Player player = game.getCurrentPlayer();
-        if (!finalRound && player.getTrainCar() <= 2){
-            finalRound = true;
-            finalTurns = game.getPlayers().size();
-        }
-
-        turnCostUsed = 0;
-        nextTurn();
-    }
-
-
-    public void nextTurn() {
-
-        if (finalRound && !finalRoundNotified){
+        if (game.isFinalRound() && !finalRoundNotified){
             EndGameDialog.showFinalRound();
             finalRoundNotified = true;
         }
 
-        if (finalRound){
-            finalTurns--;
-            if (finalTurns < 0){
-                endGame();
-                return;
-            }
+        if (game.finalRoundEnd()){
+            endGame();
+            return;
         }
 
-        game.getTurnManager().nextTurn();
+        game.nextTurn();
     }
 
     private void endGame() {
-
-        // TODO move this
-        Map<Player, Integer> results =  new HashMap<>();
-
-        for (EndGameBonusStrategy endGameBonusStrategy : game.getScoringStrategies()) {
-            game.getScoreManager().setStrategy(endGameBonusStrategy);
-            Map<Player, Integer> scores = game.getScoreManager().calculateScores(game.getPlayers());
-
-            for (Map.Entry<Player, Integer> entry : scores.entrySet()) {
-                results.merge(entry.getKey(), entry.getValue(), Integer::sum);
-            }
-        }
-
-        // update player scores
-        game.getScoreManager().updateScores(results);
+        game.endGame();
 
         // show end game ui
         EndGameDialog.showFinalScore(game.getPlayers());
         EndGameDialog.showGameOver();
         gameFrame.dispose();
-        gameEnd = true;
     }
 
     // ---- model listeners (push fresh state into views) ----
