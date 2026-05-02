@@ -12,6 +12,8 @@ import decks.TrainCarCardDeck;
 import main.Game;
 import main.GameController;
 import main.TurnManager;
+import scoring.EndGameBonusManager;
+import scoring.EndGameBonusStrategy;
 import ui.GameFrame;
 import ui.SwingChoiceHandler;
 
@@ -60,6 +62,8 @@ public abstract class GameFactory {
         trainCarCardDeck.addListener(discardPile);
         faceUpDisplay.addListener(discardPile);
 
+        EndGameBonusManager endGameBonusManager= new EndGameBonusManager();
+        List<EndGameBonusStrategy> endGameBonusStrategies = createEndGameBonusStrategies();
 
         return new Game(
                 boardMap,
@@ -67,6 +71,8 @@ public abstract class GameFactory {
                 trainCarCardDeck,
                 faceUpDisplay,
                 turnManager,
+                endGameBonusManager,
+                endGameBonusStrategies,
                 discardPile,
                 destDeck);
 
@@ -83,6 +89,7 @@ public abstract class GameFactory {
     protected abstract ArrayList<Player> createPlayers(List<String> playerNames);
     protected abstract TrainCarCardDeck createTrainCarCardDeck();
     protected abstract DestinationTicketCardDeck createDestinationDeck(BoardMap map);
+    protected abstract List<EndGameBonusStrategy> createEndGameBonusStrategies();
 
 
 }

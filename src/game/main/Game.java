@@ -1,15 +1,16 @@
 package main;
 
+import actions.Action;
 import actors.Player;
 import board.BoardMap;
 import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
+import scoring.EndGameBonusManager;
+import scoring.EndGameBonusStrategy;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class Game {
     private final ArrayList<Player> players;
@@ -17,13 +18,24 @@ public class Game {
     private final TrainCarCardDeck trainCarCardDeck;
     private final FaceUpDisplay faceUpDisplay;
     private final TurnManager turnManager;
+    private final EndGameBonusManager endGameBonusManager;
+    private final List<EndGameBonusStrategy> endGameBonusStrategies;
     private final DestinationTicketCardDeck destTicketCardDeck;
     private final DiscardPile discardPile;
+
+    private static final int MAX_TURN_COST = 2;
+    private int turnCostUsed = 0;
+
+    private boolean finalRound = false;
+    private int finalTurns;
+    private boolean gameEnd = false;
 
     public Game(BoardMap maps, ArrayList<Player> players,
                 TrainCarCardDeck trainCarCardDeck,
                 FaceUpDisplay faceUpDisplay,
                 TurnManager turnManager,
+                EndGameBonusManager endGameBonusManager,
+                List<EndGameBonusStrategy> endGameBonusStrategies,
                 DiscardPile discardPile,
                 DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
@@ -31,8 +43,72 @@ public class Game {
         this.trainCarCardDeck = trainCarCardDeck;
         this.faceUpDisplay = faceUpDisplay;
         this.turnManager = turnManager;
+        this.endGameBonusManager = endGameBonusManager;
+        this.endGameBonusStrategies = endGameBonusStrategies;
         this.discardPile = discardPile;
         this.destTicketCardDeck = destTicketCardDeck;
+
+    }
+
+    public void nextTurn(){
+        turnManager.nextTurn();
+    }
+
+    public boolean canExecuteAction(Action action){
+        return turnCostUsed + action.getTurnCost() <= MAX_TURN_COST;
+    }
+
+    public boolean checkTurnEnd(Action action){
+        turnCostUsed += action.getTurnCost();
+        return turnCostUsed >= MAX_TURN_COST;
+    }
+
+    public void checkFinalRound(Player player){
+        if (!finalRound && player.getTrainCar() <= 2){
+            finalRound = true;
+            finalTurns = players.size();
+        }
+    }
+
+    public void resetTurnCost(){
+        turnCostUsed = 0;
+    }
+
+    public int getTurnCost(){return turnCostUsed;}
+
+    public boolean isFinalRound(){
+        return finalRound;
+    }
+
+    public boolean finalRoundEnd(){
+        if (!finalRound){return false;}
+
+        finalTurns-- ;
+        return finalTurns < 0;
+    }
+
+    public Map<Player, Integer> calculateFinalScores(){
+        Map<Player, Integer> results =  new HashMap<>();
+
+        for (EndGameBonusStrategy strategy : endGameBonusStrategies) {
+            endGameBonusManager.setStrategy(strategy);
+            Map<Player, Integer> scores = endGameBonusManager.calculateScores(players);
+
+            for (Map.Entry<Player, Integer> entry : scores.entrySet()) {
+                results.merge(entry.getKey(), entry.getValue(), Integer::sum);
+            }
+        }
+        return results;
+    }
+
+    public void endGame(){
+        Map<Player, Integer> scores = calculateFinalScores();
+        endGameBonusManager.updateScores(scores);
+        gameEnd = true;
+    }
+
+    public boolean isGameEnd(){
+        return gameEnd;
     }
 
     public DiscardPile getDiscardPile(){
@@ -70,4 +146,5 @@ public class Game {
     public int getPlayerCount(){
         return players.size();
     }
+
 }

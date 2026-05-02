@@ -10,9 +10,13 @@ import interfaces.listeners.FaceUpDisplayListener;
 import interfaces.listeners.PlayerListener;
 import interfaces.listeners.TrainCarDeckListener;
 import interfaces.listeners.TurnManagerListener;
+import scoring.EndGameBonusStrategy;
+import ui.EndGameDialog;
 import ui.GameFrame;
 
 import javax.swing.*;
+import java.util.HashMap;
+import java.util.Map;
 
 public class GameController implements BoardMapListener,
                                        FaceUpDisplayListener,
@@ -22,10 +26,8 @@ public class GameController implements BoardMapListener,
 
     private final Game game;
     private GameFrame gameFrame;
-    private int turnCostUsed = 0;
-    private static final int MAX_TURN_COST = 2;
 
-
+    private boolean finalRoundNotified = false;
 
     public GameController(Game game) {
         this.game = game;
@@ -44,20 +46,17 @@ public class GameController implements BoardMapListener,
         }
 
         gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
-        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), turnCostUsed);
+        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer(), game.getTurnCost());
         gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
     }
 
     // ---- single dispatcher (every action flows through here) ----
 
     public void execute(Action action) {
-        if (action == null) return;
-        if (turnCostUsed+action.getTurnCost()> MAX_TURN_COST){
-            return;
-        }
+
+        if (game.isGameEnd() || action == null) return;
 
         Player player = game.getCurrentPlayer();
-        System.out.println("we gonna validated action neow in controller");
         if (!action.validate(player)) {
             JOptionPane.showMessageDialog(
                     null,
@@ -66,43 +65,40 @@ public class GameController implements BoardMapListener,
             return;
         }
 
+        if (!game.canExecuteAction(action)) {return;}
+
         action.execute(player);
 
-        turnCostUsed+= action.getTurnCost();
-        if(turnCostUsed>= MAX_TURN_COST){
-            endTurn();
+        if(game.checkTurnEnd(action)){
+            nextTurn();
         }
 
     }
 
-    // ---- click handlers (views close over these — each builds an Action) ----
+    public void nextTurn(){
+        game.checkFinalRound(game.getCurrentPlayer());
+        game.resetTurnCost();
 
-//    public void drawFaceUp(int cardIndex) {
-//
-//        execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(), cardIndex));
-//    }
-//
-//    public void drawFromDeck() {
-//
-//        execute(new DrawFromDeckAction(game.getTrainCarDeck()));
-//    }
-//
-//    public void drawDestinationTickets() {
-//        if(hasChosenAction) return;
-//        hasChosenAction= true;
-//        execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(), ticketChoiceHandler));
-//        endTurn();
-//    }
+        if (game.isFinalRound() && !finalRoundNotified){
+            EndGameDialog.showFinalRound();
+            finalRoundNotified = true;
+        }
 
-    public void endTurn(){
-        turnCostUsed = 0;
-        nextTurn();
+        if (game.finalRoundEnd()){
+            endGame();
+            return;
+        }
 
+        game.nextTurn();
     }
 
+    private void endGame() {
+        game.endGame();
 
-    public void nextTurn() {
-        game.getTurnManager().nextTurn();
+        // show end game ui
+        EndGameDialog.showFinalScore(game.getPlayers());
+        EndGameDialog.showGameOver();
+        gameFrame.dispose();
     }
 
     // ---- model listeners (push fresh state into views) ----

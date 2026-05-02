@@ -19,7 +19,7 @@ public class Player {
     private int trainCar;
     private Map<CardColour, List<TrainCarCard>> trainCarCards;
     private ArrayList<DestinationTicketCard> destinationTicketCards;
-    private ArrayList<Route> claimedRoute;
+    private ArrayList<Route> claimedRoutes;
     private int score = 0;
 
     private ArrayList<PlayerListener> listeners = new ArrayList<>();
@@ -29,7 +29,7 @@ public class Player {
         this.trainColour = trainColor;
         this.destinationTicketCards = new ArrayList<>();
         this.trainCarCards = new HashMap<>();
-        this.claimedRoute = new ArrayList<>();
+        this.claimedRoutes = new ArrayList<>();
         this.trainCar = trainCar;
     }
 
@@ -96,7 +96,7 @@ public class Player {
     }
 
     public void addClaimRoute(Route route){
-        claimedRoute.add(route);
+        claimedRoutes.add(route);
     }
 
 
@@ -128,7 +128,7 @@ public class Player {
     }
 
     public ArrayList<Route> getClaimedRoutes(){
-        return claimedRoute;
+        return claimedRoutes;
     }
 
     public int getScore() { return score; }

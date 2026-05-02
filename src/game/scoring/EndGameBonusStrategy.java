@@ -10,6 +10,6 @@ import java.util.Map;
  *
  * @author Hao Yang
  */
-public interface ScoringStrategy {
+public interface EndGameBonusStrategy {
     Map<Player, Integer> calculateScores(List<Player> players);
 }

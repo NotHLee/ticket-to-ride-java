@@ -9,6 +9,9 @@ import decks.DestinationTicketCardDeck;
 import decks.TrainCarCardDeck;
 import enums.CardColour;
 import enums.TrainColour;
+import scoring.DestTicketBonusStrategy;
+import scoring.EndGameBonusStrategy;
+import scoring.LongestPathBonusStrategy;
 import ui.SwingChoiceHandler;
 
 import java.util.*;
@@ -323,4 +326,10 @@ public class LondonGameFactory extends GameFactory {
         return players;
     }
 
+    protected List<EndGameBonusStrategy> createEndGameBonusStrategies(){
+        List<EndGameBonusStrategy> endGameBonusStrategies = new ArrayList<>();
+        endGameBonusStrategies.add(new LongestPathBonusStrategy());
+        endGameBonusStrategies.add(new DestTicketBonusStrategy());
+        return endGameBonusStrategies;
+    }
 }
