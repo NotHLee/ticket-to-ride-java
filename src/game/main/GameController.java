@@ -10,6 +10,8 @@ import interfaces.listeners.FaceUpDisplayListener;
 import interfaces.listeners.PlayerListener;
 import interfaces.listeners.TrainCarDeckListener;
 import interfaces.listeners.TurnManagerListener;
+import scoring.LongestPathScoringStrategy;
+import scoring.TicketScoringStrategy;
 import ui.GameFrame;
 
 import javax.swing.*;
@@ -24,6 +26,8 @@ public class GameController implements BoardMapListener,
     private GameFrame gameFrame;
     private int turnCostUsed = 0;
     private static final int MAX_TURN_COST = 2;
+    private boolean finalRound = false;
+    private int finalTurns = -1;
 
 
 
@@ -95,14 +99,38 @@ public class GameController implements BoardMapListener,
 //    }
 
     public void endTurn(){
+
+        Player player = game.getCurrentPlayer();
+        if (!finalRound && player.getTrainCar() <= 2){
+            finalRound = true;
+            finalTurns = game.getPlayers().size();
+        }
+
         turnCostUsed = 0;
         nextTurn();
-
     }
 
 
     public void nextTurn() {
         game.getTurnManager().nextTurn();
+
+        if (finalRound){
+            finalTurns--;
+
+            if (finalTurns < 0){
+                endGame();
+            }
+        }
+    }
+
+    private void endGame() {
+
+        game.getScoreManager().setStrategy(new LongestPathScoringStrategy());
+        game.getScoreManager().updateScores(game.getPlayers());
+
+        game.getScoreManager().setStrategy(new TicketScoringStrategy());
+        game.getScoreManager().updateScores(game.getPlayers());
+
     }
 
     // ---- model listeners (push fresh state into views) ----

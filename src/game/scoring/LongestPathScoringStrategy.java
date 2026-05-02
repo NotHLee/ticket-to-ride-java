@@ -14,11 +14,8 @@ import java.util.*;
  */
 public class LongestPathScoringStrategy implements ScoringStrategy {
 
-    private final BoardMap map;
 
-    public LongestPathScoringStrategy(BoardMap map) {
-        this.map = map;
-    }
+    public LongestPathScoringStrategy() {}
 
     public final static int LONGEST_PATH_BONUS = 10;
 

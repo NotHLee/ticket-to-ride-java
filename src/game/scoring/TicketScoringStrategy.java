@@ -15,7 +15,7 @@ import java.util.Map;
  */
 public class TicketScoringStrategy implements ScoringStrategy {
 
-    public TicketScoringStrategy(DestinationTicketCard ticket) {}
+    public TicketScoringStrategy() {}
 
     @Override
     public Map<Player, Integer> calculateScores(List<Player> players) {

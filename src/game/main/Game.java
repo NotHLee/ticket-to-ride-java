@@ -6,6 +6,7 @@ import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
+import scoring.ScoreManager;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -17,6 +18,7 @@ public class Game {
     private final TrainCarCardDeck trainCarCardDeck;
     private final FaceUpDisplay faceUpDisplay;
     private final TurnManager turnManager;
+    private final ScoreManager scoreManager;
     private final DestinationTicketCardDeck destTicketCardDeck;
     private final DiscardPile discardPile;
 
@@ -24,6 +26,7 @@ public class Game {
                 TrainCarCardDeck trainCarCardDeck,
                 FaceUpDisplay faceUpDisplay,
                 TurnManager turnManager,
+                ScoreManager scoreManager,
                 DiscardPile discardPile,
                 DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
@@ -31,6 +34,7 @@ public class Game {
         this.trainCarCardDeck = trainCarCardDeck;
         this.faceUpDisplay = faceUpDisplay;
         this.turnManager = turnManager;
+        this.scoreManager = scoreManager;
         this.discardPile = discardPile;
         this.destTicketCardDeck = destTicketCardDeck;
     }
@@ -54,6 +58,8 @@ public class Game {
     public TurnManager getTurnManager() {
         return turnManager;
     }
+
+    public ScoreManager getScoreManager() {return scoreManager;}
 
     public DestinationTicketCardDeck getDestTicketCardDeck() {
         return destTicketCardDeck;

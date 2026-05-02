@@ -12,6 +12,7 @@ import enums.TrainColour;
 import interfaces.BoardMapFactory;
 import interfaces.DestinationDeckFactory;
 import interfaces.TrainCarDeckFactory;
+import scoring.ScoreManager;
 import ui.GameFrame;
 import ui.SwingChoiceHandler;
 
@@ -69,6 +70,8 @@ public class GameInitializer {
         // create turn manager and register players
         TurnManager turnManager = new TurnManager(players);
 
+        ScoreManager scoreManager = new ScoreManager();
+
         DiscardPile discardPile = new DiscardPile();
 
         return new Game(
@@ -77,6 +80,7 @@ public class GameInitializer {
                 trainCarCardDeck,
                 faceUpDisplay,
                 turnManager,
+                scoreManager,
                 discardPile,
                 destDeck
         );

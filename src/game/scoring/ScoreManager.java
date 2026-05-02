@@ -24,8 +24,8 @@ public class ScoreManager {
         // calculate score based on scoring strategy
         Map<Player, Integer> scores = strategy.calculateScores(players);
 
-        // update scores of player(s) and ui states
-        // TODO: ui update logic here
-        scores.forEach(Player::addScore);
+        for (Map.Entry<Player, Integer> entry : scores.entrySet()) {
+            entry.getKey().addScore(entry.getValue());
+        }
     }
 }
