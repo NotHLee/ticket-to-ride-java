@@ -75,25 +75,6 @@ public class GameController implements BoardMapListener,
 
     }
 
-    // ---- click handlers (views close over these — each builds an Action) ----
-
-//    public void drawFaceUp(int cardIndex) {
-//
-//        execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(), cardIndex));
-//    }
-//
-//    public void drawFromDeck() {
-//
-//        execute(new DrawFromDeckAction(game.getTrainCarDeck()));
-//    }
-//
-//    public void drawDestinationTickets() {
-//        if(hasChosenAction) return;
-//        hasChosenAction= true;
-//        execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(), ticketChoiceHandler));
-//        endTurn();
-//    }
-
     public void endTurn(){
         turnCostUsed = 0;
         nextTurn();
@@ -123,10 +104,8 @@ public class GameController implements BoardMapListener,
 
     @Override
     public void onPlayerChange(Player player) {
-        if (player == game.getCurrentPlayer()) {
-            gameFrame.getCardDisplayPanel().setPlayer(player);
-            gameFrame.getPlayerPanel().setPlayer(player);
-        }
+        gameFrame.getCardDisplayPanel().setPlayer(player);
+        gameFrame.getPlayerPanel().setPlayer(player);
     }
 
     @Override
