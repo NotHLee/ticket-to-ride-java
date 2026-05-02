@@ -8,6 +8,9 @@ import decks.DestinationTicketCardDeck;
 import decks.TrainCarCardDeck;
 import enums.CardColour;
 import enums.TrainColour;
+import scoring.DestTicketBonusStrategy;
+import scoring.EndGameBonusStrategy;
+import scoring.LongestPathBonusStrategy;
 
 import java.util.*;
 
@@ -21,7 +24,7 @@ public class LondonGameFactory extends GameFactory {
     private List<String> playerNames;
 
     public LondonGameFactory(List<String> playerNames, int initialDraw, int minDraw, int maxDraw) {
-        super(playerNames,initialDraw,minDraw,maxDraw);
+        super(playerNames, initialDraw, minDraw, maxDraw);
     }
 
     /**
@@ -302,4 +305,10 @@ public class LondonGameFactory extends GameFactory {
         return players;
     }
 
+    protected List<EndGameBonusStrategy> createEndGameBonusStrategies(){
+        List<EndGameBonusStrategy> endGameBonusStrategies = new ArrayList<>();
+        endGameBonusStrategies.add(new LongestPathBonusStrategy());
+        endGameBonusStrategies.add(new DestTicketBonusStrategy());
+        return endGameBonusStrategies;
+    }
 }

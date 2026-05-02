@@ -19,7 +19,7 @@ public class Game {
     private final FaceUpDisplay faceUpDisplay;
     private final TurnManager turnManager;
     private final EndGameBonusManager endGameBonusManager;
-    private final List<EndGameBonusStrategy> scoringStrategies;
+    private final List<EndGameBonusStrategy> endGameBonusStrategies;
     private final DestinationTicketCardDeck destTicketCardDeck;
     private final DiscardPile discardPile;
 
@@ -35,7 +35,7 @@ public class Game {
                 FaceUpDisplay faceUpDisplay,
                 TurnManager turnManager,
                 EndGameBonusManager endGameBonusManager,
-                List<EndGameBonusStrategy> scoringStrategies,
+                List<EndGameBonusStrategy> endGameBonusStrategies,
                 DiscardPile discardPile,
                 DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
@@ -44,7 +44,7 @@ public class Game {
         this.faceUpDisplay = faceUpDisplay;
         this.turnManager = turnManager;
         this.endGameBonusManager = endGameBonusManager;
-        this.scoringStrategies = scoringStrategies;
+        this.endGameBonusStrategies = endGameBonusStrategies;
         this.discardPile = discardPile;
         this.destTicketCardDeck = destTicketCardDeck;
 
@@ -90,7 +90,7 @@ public class Game {
     public Map<Player, Integer> calculateFinalScores(){
         Map<Player, Integer> results =  new HashMap<>();
 
-        for (EndGameBonusStrategy strategy : scoringStrategies) {
+        for (EndGameBonusStrategy strategy : endGameBonusStrategies) {
             endGameBonusManager.setStrategy(strategy);
             Map<Player, Integer> scores = endGameBonusManager.calculateScores(players);
 

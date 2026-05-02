@@ -26,7 +26,6 @@ public class GameController implements BoardMapListener,
 
     private final Game game;
     private GameFrame gameFrame;
-    private static final int MAX_TURN_COST = 2;
 
     private boolean finalRoundNotified = false;
 
