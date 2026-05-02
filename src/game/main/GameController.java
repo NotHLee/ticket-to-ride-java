@@ -69,7 +69,6 @@ public class GameController implements BoardMapListener,
         action.execute(player);
 
         turnCostUsed+= action.getTurnCost();
-        System.out.println(turnCostUsed);
         if(turnCostUsed>= MAX_TURN_COST){
             endTurn();
         }

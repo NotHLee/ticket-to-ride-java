@@ -5,35 +5,40 @@ import interfaces.listeners.FaceUpDisplayListener;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class FaceUpDisplay {
 
     public static final int NUM_DISPLAY_CARDS = 5;
     private final TrainCarCard[] visibleCards;
-    private final TrainCarCardDeck trainCarCardDeck;
-    private final List<FaceUpDisplayListener> listeners = new ArrayList<>();
+    private final Supplier<TrainCarCard> refillSource;
+    private final List<FaceUpDisplayListener> changeListeners = new ArrayList<>();
 
-    public FaceUpDisplay(TrainCarCardDeck trainCarCardDeck){
-        this.trainCarCardDeck = trainCarCardDeck;
-        this.visibleCards = new TrainCarCard[5];
+    public FaceUpDisplay(Supplier<TrainCarCard> refillSource){
+        this.refillSource = refillSource;
+        this.visibleCards = new TrainCarCard[NUM_DISPLAY_CARDS];
         for (int i = 0; i < NUM_DISPLAY_CARDS; i++) {
-            visibleCards[i] = trainCarCardDeck.drawCard();
+            visibleCards[i] = refillSource.get();
         }
     }
 
-    // business logic:
-    // 1. every card drawn needs to be replaced by TrainCarDeck
-    // 2. if there is >3 locomotive, we need to discard then replace entire face up display
-    public TrainCarCard drawCard(int cardIndex) {;
-        TrainCarCard selectedCard = visibleCards[cardIndex];
-
-        if (!trainCarCardDeck.isEmpty()) {
-            visibleCards[cardIndex] = trainCarCardDeck.drawCard();
-        } else {
-            visibleCards[cardIndex] = null;
-        }
-        notifyListeners();
+    public TrainCarCard drawCard(int slot) {
+        TrainCarCard selectedCard = visibleCards[slot];
+        visibleCards[slot] = refillSource.get();
+        notifyListener();
         return selectedCard;
+    }
+
+    /**
+     * Drains every slot, refills each from the source, then notifies observers once.
+     */
+    public TrainCarCard[] drainAndRefill() {
+        TrainCarCard[] drawn = visibleCards.clone();
+        for (int i = 0; i < NUM_DISPLAY_CARDS; i++) {
+            visibleCards[i] = refillSource.get();
+        }
+        notifyListener();
+        return drawn;
     }
 
     public TrainCarCard[] getVisibleCards() {
@@ -41,11 +46,11 @@ public class FaceUpDisplay {
     }
 
     public void addListener(FaceUpDisplayListener listener) {
-        this.listeners.add(listener);
+        this.changeListeners.add(listener);
     }
 
-    private void notifyListeners() {
-        this.listeners.forEach(l -> l.onFaceUpChange(this));
+    private void notifyListener() {
+        this.changeListeners.forEach(l -> l.onFaceUpChange(this));
     }
 
 }
