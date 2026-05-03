@@ -5,6 +5,7 @@ import board.City;
 
 import board.Route;
 import enums.CardColour;
+import listeners.BoardMapListener;
 
 import javax.swing.*;
 import java.awt.*;
@@ -18,7 +19,7 @@ import java.util.function.Consumer;
  * a class that represent the ui of the board map
  * @author Lim Lay Ean
  */
-public class BoardPanel extends JPanel{
+public class BoardPanel extends JPanel implements BoardMapListener {
 
     private final ArrayList<City> cities;
     private final ArrayList<Route> routes;
@@ -341,5 +342,8 @@ public class BoardPanel extends JPanel{
     }
 
 
-
+    @Override
+    public void onMapChange(BoardMap map) {
+        repaint();
+    }
 }

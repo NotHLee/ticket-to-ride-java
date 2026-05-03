@@ -58,7 +58,7 @@ public class DrawDestinationCardAction extends Action {
      * @return int: the turn cost
      */
     @Override
-    public int execute(Player player) {
+    public void execute(Player player) {
         ArrayList<DestinationTicketCard> drawn = new ArrayList<>();
 
 
@@ -68,7 +68,7 @@ public class DrawDestinationCardAction extends Action {
                 player.addDestinationCard(deck.draw());
 
             }
-            return 0;
+            return;
         }
 
 
@@ -86,8 +86,6 @@ public class DrawDestinationCardAction extends Action {
         for (DestinationTicketCard card : drawn) {
             deck.returnToBottom(card);
         }
-
-        return 0;
     }
 
     @Override

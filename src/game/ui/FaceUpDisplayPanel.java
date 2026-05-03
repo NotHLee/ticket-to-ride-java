@@ -2,12 +2,13 @@ package ui;
 
 import cards.TrainCarCard;
 import decks.FaceUpDisplay;
+import listeners.FaceUpDisplayListener;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.function.IntConsumer;
 
-public class FaceUpDisplayPanel extends JPanel {
+public class FaceUpDisplayPanel extends JPanel implements FaceUpDisplayListener {
 
     private static final int CARD_WIDTH = 130;
     private static final int CARD_HEIGHT = 190;
@@ -19,10 +20,6 @@ public class FaceUpDisplayPanel extends JPanel {
         this.faceUpDisplay = faceUpDisplay;
         this.onCardClicked = onCardClicked;
         this.setLayout(new GridLayout(1, FaceUpDisplay.NUM_DISPLAY_CARDS, 8, 0));
-        rebuild();
-    }
-
-    public void refresh() {
         rebuild();
     }
 
@@ -42,5 +39,10 @@ public class FaceUpDisplayPanel extends JPanel {
         }
         revalidate();
         repaint();
+    }
+
+    @Override
+    public void onFaceUpChange(FaceUpDisplay faceUpDisplay) {
+        rebuild();
     }
 }

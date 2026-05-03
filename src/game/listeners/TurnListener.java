@@ -2,6 +2,6 @@ package listeners;
 
 import actors.Player;
 
-public interface TurnManagerListener {
+public interface TurnListener {
     void onTurnChange(Player currentPlayer);
 }

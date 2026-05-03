@@ -15,7 +15,7 @@ import java.util.Map;
 public class GameFrame extends JFrame {
     private final BoardPanel boardPanel;
     private final PlayerPanel playerPanel;
-    private final CardDisplayPanel cardDisplayPanel;
+    private final PlayerHandDisplayPanel playerHandDisplayPanel;
     private final HeaderPanel headerPanel;
     private final DeckDisplayPanel deckDisplayPanel;
 
@@ -37,24 +37,24 @@ public class GameFrame extends JFrame {
             System.out.println("erm suppose im clicking u");
 
 
-            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),2,game.getPlayerCount()));
+            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getTrainCarCardCoordinator().getDiscardPile(), 2,game.getPlayers().size()));
         });
 
-        cardDisplayPanel = new CardDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),3,1,3,2)));
+        playerHandDisplayPanel = new PlayerHandDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),3,1,3,2)));
 
         playerPanel = new PlayerPanel(game.getPlayers());
 
         headerPanel = new HeaderPanel();
         deckDisplayPanel = new DeckDisplayPanel(
-                game.getFaceUpDisplay(),
-                game.getTrainCarDeck(),
-                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(),cardIndex)),
-                () -> controller.execute(new DrawFromDeckAction(game.getTrainCarDeck(), 1))
+                game.getTrainCarCardCoordinator().getFaceUpDisplay(),
+                game.getTrainCarCardCoordinator().getTrainCarCarDeck(),
+                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getTrainCarCardCoordinator(), cardIndex)),
+                () -> controller.execute(new DrawFromDeckAction(game.getTrainCarCardCoordinator()))
             );
 
         this.add(boardPanel, BorderLayout.CENTER);
         this.add(playerPanel, BorderLayout.WEST);
-        this.add(cardDisplayPanel, BorderLayout.EAST);
+        this.add(playerHandDisplayPanel, BorderLayout.EAST);
         this.add(headerPanel, BorderLayout.NORTH);
         this.add(deckDisplayPanel, BorderLayout.SOUTH);
 
@@ -70,8 +70,8 @@ public class GameFrame extends JFrame {
         return playerPanel;
     }
 
-    public CardDisplayPanel getCardDisplayPanel() {
-        return cardDisplayPanel;
+    public PlayerHandDisplayPanel getPlayerHandDisplayPanel() {
+        return playerHandDisplayPanel;
     }
 
     public HeaderPanel getHeaderPanel() {

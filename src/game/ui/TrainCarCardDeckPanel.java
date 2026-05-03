@@ -1,10 +1,11 @@
 package ui;
 
 import decks.TrainCarCardDeck;
+import listeners.TrainCarDeckListener;
 
 import javax.swing.*;
 
-public class TrainCarCardDeckPanel extends JPanel {
+public class TrainCarCardDeckPanel extends JPanel implements TrainCarDeckListener {
 
     private final TrainCarCardDeck deck;
     private final Runnable onDeckClicked;
@@ -15,10 +16,6 @@ public class TrainCarCardDeckPanel extends JPanel {
         rebuild();
     }
 
-    public void refresh() {
-        rebuild();
-    }
-
     private void rebuild() {
         removeAll();
         if (!deck.isEmpty()) {
@@ -26,5 +23,10 @@ public class TrainCarCardDeckPanel extends JPanel {
         }
         revalidate();
         repaint();
+    }
+
+    @Override
+    public void onDeckChange(TrainCarCardDeck deck) {
+        rebuild();
     }
 }

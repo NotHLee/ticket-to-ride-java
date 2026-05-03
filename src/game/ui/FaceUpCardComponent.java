@@ -10,11 +10,9 @@ import java.awt.event.MouseListener;
 
 public class FaceUpCardComponent extends JLabel implements MouseListener {
 
-    private final TrainCarCard card;
     private final Runnable onClick;
 
     public FaceUpCardComponent(TrainCarCard card, int width, int height, Runnable onClick) {
-        this.card = card;
         this.onClick = onClick;
         this.setPreferredSize(new Dimension(width, height));
         this.setIcon(CardImages.iconFor(card, width, height));
