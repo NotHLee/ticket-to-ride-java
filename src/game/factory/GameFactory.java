@@ -3,10 +3,7 @@ package factory;
 
 import actors.Player;
 import board.BoardMap;
-import decks.DestinationTicketCardDeck;
-import decks.DiscardPile;
-import decks.FaceUpDisplay;
-import decks.TrainCarCardDeck;
+import decks.*;
 import main.Game;
 import main.GameController;
 import main.TurnManager;
@@ -52,38 +49,38 @@ public abstract class GameFactory {
      * @return Game object
      */
     public Game createGame(){
-        // 1. Create board map
+        // Create board map
         BoardMap boardMap = createBoardMap();
 
-        // 2. Create player object and assign train color
+        // Create player object and assign train color
         ArrayList<Player> players = createPlayers(playerNames);
 
-        // 3. create the train card deck and shuffle
+        // create the train card deck and shuffle cards
         TrainCarCardDeck trainCarCardDeck = createTrainCarCardDeck();
 
-        // 4. create destinationTicketCard deck
+        // create destinationTicketCard deck
         DestinationTicketCardDeck destDeck = createDestinationDeck(boardMap);
+
+        // give players initial destination cards
         drawInitialCards(trainCarCardDeck,destDeck,players);
 
+        // create train car card coordinator
         FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck);
-
-        // create turn manager and register players
-        TurnManager turnManager = new TurnManager(players);
         DiscardPile discardPile = new DiscardPile();
+        TrainCarCardCoordinator trainCarCardCoordinator = new TrainCarCardCoordinator(trainCarCardDeck, discardPile, faceUpDisplay);
 
-
+        // create turn manager
+        TurnManager turnManager = new TurnManager(players);
         EndGameBonusManager endGameBonusManager= new EndGameBonusManager();
         List<EndGameBonusStrategy> endGameBonusStrategies = createEndGameBonusStrategies();
 
         return new Game(
                 boardMap,
                 players,
-                trainCarCardDeck,
-                faceUpDisplay,
+                trainCarCardCoordinator,
                 turnManager,
                 endGameBonusManager,
                 endGameBonusStrategies,
-                discardPile,
                 destDeck);
 
     }

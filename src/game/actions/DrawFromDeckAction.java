@@ -2,33 +2,33 @@ package actions;
 
 import actors.Player;
 import cards.TrainCarCard;
+import decks.TrainCarCardCoordinator;
 import decks.TrainCarCardDeck;
 
 public class DrawFromDeckAction extends Action {
 
-    private final TrainCarCardDeck trainCarCardDeck;
-    private final int turnCost;
+    private final TrainCarCardCoordinator trainCarCardCoordinator;
+    public static final int DRAW_COST = 1;
 
-    public DrawFromDeckAction(TrainCarCardDeck trainCarCardDeck, int turnCost) {
+    public DrawFromDeckAction(TrainCarCardCoordinator trainCarCardCoordinator) {
 
-        this.trainCarCardDeck = trainCarCardDeck;
-        this.turnCost = turnCost;
+        this.trainCarCardCoordinator = trainCarCardCoordinator;
     }
 
     @Override
     public boolean validate(Player player) {
-        return !trainCarCardDeck.isEmpty();
+        return !trainCarCardCoordinator.getTrainCarCarDeck().isEmpty();
     }
 
     @Override
-    public int execute(Player player) {
-        TrainCarCard card = trainCarCardDeck.drawCard();
+    public void execute(Player player) {
+        TrainCarCard card = trainCarCardCoordinator.getTrainCarCarDeck().drawCard();
         player.addTrainCarCard(card);
-        return 0;
+        trainCarCardCoordinator.settleCards();
     }
 
     @Override
     public int getTurnCost() {
-        return turnCost;
+        return DRAW_COST;
     }
 }

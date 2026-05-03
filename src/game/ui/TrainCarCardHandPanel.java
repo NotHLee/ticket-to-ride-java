@@ -13,14 +13,14 @@ import java.util.List;
  * A class representing the train car cards the player has
  * @author Lim Lay Ean
  */
-public class CardHandPanel extends JPanel {
+public class TrainCarCardHandPanel extends JPanel {
 
     private Player player;
 
     /**
      * a constructor for CardHandPanel
      */
-    public CardHandPanel(){
+    public TrainCarCardHandPanel(){
         this.setPreferredSize(new Dimension(280, 140));
         this.setBackground(UITheme.PANEL_BG);
         this.setBorder(UITheme.titledBorder("Train Car Cards"));
@@ -78,7 +78,4 @@ public class CardHandPanel extends JPanel {
         revalidate();
         repaint();
     }
-
-
-
 }

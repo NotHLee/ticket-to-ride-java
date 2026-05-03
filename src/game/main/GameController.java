@@ -2,21 +2,13 @@ package main;
 
 import actions.Action;
 import actors.Player;
-import board.BoardMap;
-import decks.FaceUpDisplay;
-import decks.TrainCarCardDeck;
-import listeners.*;
 import ui.EndGameDialog;
 import ui.GameFrame;
 
 import javax.swing.*;
 import java.util.List;
 
-public class GameController implements BoardMapListener,
-        FaceUpDisplayListener,
-        PlayerListener,
-        TrainCarDeckListener,
-        TurnManagerListener {
+public class GameController{
 
     private final Game game;
     private GameFrame gameFrame;
@@ -25,26 +17,40 @@ public class GameController implements BoardMapListener,
 
     public GameController(Game game) {
         this.game = game;
-
     }
 
+    /**
+     * Setup all listener relationships and initial view state
+     *
+     * @param gameFrame frame that contains all game panels
+     */
     public void attachFrame(GameFrame gameFrame) {
         this.gameFrame = gameFrame;
 
-        game.getTurnManager().addListener(this);
-        game.getFaceUpDisplay().addListener(this);
-        game.getTrainCarDeck().addListener(this);
-        game.getMaps().addListener(this);
-        for (Player p : game.getPlayers()) {
-            p.addListener(this);
-        }
+        // attach models to views
+        // players
+        game.getPlayers().forEach(p -> p.addListener(gameFrame.getPlayerPanel()));
+        game.getPlayers().forEach(p -> p.addListener(gameFrame.getPlayerHandDisplayPanel()));
 
-        gameFrame.getCardDisplayPanel().setPlayer(game.getCurrentPlayer());
-        gameFrame.getHeaderPanel().refresh(game.getCurrentPlayer());
-        gameFrame.getPlayerPanel().setPlayer(game.getCurrentPlayer());
+        // turn manager
+        game.addTurnListener(gameFrame.getHeaderPanel());
+        game.addTurnListener(gameFrame.getPlayerPanel());
+        game.addTurnListener(gameFrame.getPlayerHandDisplayPanel());
+
+        // face up display
+        game.getTrainCarCardCoordinator().getFaceUpDisplay().addListener(gameFrame.getDeckDisplayPanel().getFaceUpDisplayPanel());
+
+        // train car deck
+        game.getTrainCarCardCoordinator().getTrainCarCarDeck().addListener(gameFrame.getDeckDisplayPanel().getTrainCarCardDeckPanel());
+
+        // board map
+        game.getMaps().addListener(gameFrame.getBoardPanel());
+
+        // set initial player in panels
+        gameFrame.getPlayerPanel().setCurrentPlayer(game.getCurrentPlayer());
+        gameFrame.getPlayerHandDisplayPanel().setPlayer(game.getCurrentPlayer());
+        gameFrame.getHeaderPanel().setCurrentPlayer(game.getCurrentPlayer());
     }
-
-    // ---- single dispatcher (every action flows through here) ----
 
     public void execute(Action action) {
 
@@ -76,8 +82,6 @@ public class GameController implements BoardMapListener,
 
         action.execute(player);
 
-        game.settle();
-
         if (game.checkTurnEnd(action) || game.isPlayerStuck()) {
             player.updateTicketCompleted();
             nextTurn();
@@ -94,12 +98,22 @@ public class GameController implements BoardMapListener,
             finalRoundNotified = true;
         }
 
-        if (game.finalRoundEnd()){
+        // 1. Explicitly deduct a turn if we are in the final round
+        game.advanceFinalTurn();
+
+        // 2. Check if the final round is completely over
+        if (game.isFinalRoundOver()){
             endGame();
             return;
         }
 
         game.nextTurn();
+        JOptionPane.showMessageDialog(
+                null,
+                game.getCurrentPlayer().getName()+"'s turn!",
+                "Next Turn",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }
 
     private void endGame() {
@@ -110,43 +124,5 @@ public class GameController implements BoardMapListener,
         EndGameDialog.showWinner(winners);
         EndGameDialog.showGameOver();
         gameFrame.dispose();
-    }
-
-    // ---- model listeners (push fresh state into views) ----
-
-    @Override
-    public void onTurnChange(Player currentPlayer) {
-
-        gameFrame.getCardDisplayPanel().setPlayer(currentPlayer);
-        JOptionPane.showMessageDialog(
-                null,
-                currentPlayer.getName()+"'s turn!",
-                "Next Turn",
-                JOptionPane.INFORMATION_MESSAGE
-
-        );
-        gameFrame.getPlayerPanel().setPlayer(currentPlayer);
-        gameFrame.getHeaderPanel().refresh(currentPlayer);
-    }
-
-    @Override
-    public void onPlayerChange(Player player) {
-        gameFrame.getCardDisplayPanel().setPlayer(player);
-        gameFrame.getPlayerPanel().setPlayer(player);
-    }
-
-    @Override
-    public void onFaceUpChange(FaceUpDisplay faceUpDisplay) {
-        gameFrame.getDeckDisplayPanel().getFaceUpDisplayPanel().refresh();
-    }
-
-    @Override
-    public void onDeckChange(TrainCarCardDeck deck) {
-        gameFrame.getDeckDisplayPanel().getTrainCarCardDeckPanel().refresh();
-    }
-
-    @Override
-    public void onMapChange(BoardMap map) {
-        gameFrame.getBoardPanel().repaint();
     }
 }
