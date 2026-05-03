@@ -66,7 +66,7 @@ public abstract class GameFactory {
         // create train car card coordinator
         FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck);
         DiscardPile discardPile = new DiscardPile();
-        TrainCarCardCoordinator trainCarCardCoordinator = new TrainCarCardCoordinator(trainCarCardDeck, discardPile, faceUpDisplay);
+        TrainCarCardPool trainCarCardPool = new TrainCarCardPool(trainCarCardDeck, discardPile, faceUpDisplay);
 
         // create turn manager
         TurnManager turnManager = new TurnManager(players);
@@ -76,7 +76,7 @@ public abstract class GameFactory {
         return new Game(
                 boardMap,
                 players,
-                trainCarCardCoordinator,
+                trainCarCardPool,
                 turnManager,
                 endGameBonusStrategies,
                 destDeck);
