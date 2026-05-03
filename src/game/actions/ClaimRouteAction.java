@@ -23,7 +23,6 @@ public class ClaimRouteAction extends Action{
     private final Map<CardColour,Integer> cardToSpend;
     private final DiscardPile discardPile;
     private final BoardMap map;
-    private final int turnCost;
     private final int playerCount;
 
     /**
@@ -32,18 +31,18 @@ public class ClaimRouteAction extends Action{
      * @param route the route that is claim
      * @param cardToSpend cards to claim the route
      * @param discardPile discard pile where the cards will be places after the cards is used to claim the route
-     * @param turnCost
+     * @param turnCost cost of turn
      * @param playerCount number of players in this game
      */
     public ClaimRouteAction(BoardMap map,
                             Route route, Map<CardColour,Integer> cardToSpend,
                             DiscardPile discardPile, int turnCost,
                             int playerCount){
+        super(turnCost);
         this.claimRoute = route;
         this.cardToSpend = cardToSpend;
         this.discardPile = discardPile;
         this.map = map;
-        this.turnCost = turnCost;
         this.playerCount = playerCount;
     }
 
@@ -62,7 +61,6 @@ public class ClaimRouteAction extends Action{
     /**
      * the method to execute the action
      * @param player player doing the action
-     * @return int: the turn cost
      */
     @Override
     public void execute(Player player) {
@@ -86,10 +84,5 @@ public class ClaimRouteAction extends Action{
 
         // add it into discard pile
         discardPile.addCards(cardRemove);
-    }
-
-    @Override
-    public int getTurnCost() {
-        return turnCost;
     }
 }
