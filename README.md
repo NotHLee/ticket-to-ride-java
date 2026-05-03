@@ -16,7 +16,7 @@ A Java/Swing implementation of the Ticket to Ride board game (London variant) bu
 ```
 project/
   src/
-    game/                         # Main application source
+    game/                         # Main application source code
       TicketToRide.java           # Application entry point
       actions/                    # Game action classes (claim route, draw card, etc.)
       actors/                     # Player and player-listener classes
@@ -28,6 +28,7 @@ project/
       factory/                    # Game factory classes (London, Demo)
       game/                       # Core game loop, controller, and turn manager
       ui/                         # All Swing UI panels, frames, and image assets
+      Project.jar                 # Executable JAR file (compiled application)
     prototypes/                   # Individual prototype work from Sprint 1
       Lee Hao Yang 34393862/
       Lim Lay Ean 33590478/
@@ -45,23 +46,17 @@ project/
 
 ---
 
-## How to Run
+## Running the Application
 
-**Requirements:** JDK 17+ (project targets openjdk-26), IntelliJ IDEA recommended.
-
-**In IntelliJ IDEA:**
-1. Open the root `project/` folder as an existing project.
-2. Ensure the SDK is set to JDK 17 or later (`File -> Project Structure -> SDK`).
-3. Run `src/game/TicketToRide.java` (right-click -> Run).
-
-**From the command line:**
+**Quickest way - Run the Executable JAR:**
 ```bash
-# Compile
-javac -d out/production/Project -sourcepath src src/game/TicketToRide.java
+# From project root directory:
+java -jar src/game/Project.jar
 
-# Run
-java -cp out/production/Project game.TicketToRide
+# Or from src/game/ directory:
+java -jar Project.jar
 ```
+**Requirements:** JDK 17+
 
 ---
 
@@ -78,6 +73,12 @@ All design artefacts live under `docs/`:
 
 ---
 
-## Branching Strategy
+## Development Process
 
-Feature work is developed on individual developer branches (`dev-LayEan`, `dev-Wing-Yan`, `dev/haoyang`) and merged into `main` via merge commits after review. The `main` branch always represents the latest integrated, working version of the game.
+**Source Code:** All source code required to build and run the application is available in `src/game/`.
+
+**Version History:** The Git commit history shows how the project has progressed over multiple days with multiple commits per developer. Each commit includes meaningful messages describing the work being performed (e.g., package refactoring, feature additions, design updates).
+
+**Branching Strategy:** Feature work is developed on individual developer branches (`dev-LayEan`, `dev-Wing-Yan`, `dev/haoyang`) and integrated into `main` via merge commits after review. The `main` branch always represents the latest integrated, working version of the game.
+
+**No Binary Files:** The repository contains only the required executable JAR (`Project.jar`) as specified in submission instructions. Compiled class files in `out/` are generated during build and not committed.
