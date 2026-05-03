@@ -28,6 +28,16 @@ public class GameController implements BoardMapListener,
 
     }
 
+    private void endGame() {
+        List<Player> winners = game.endGame();
+
+        // show end game ui
+        EndGameDialog.showFinalScore(game.getPlayers());
+        EndGameDialog.showWinner(winners);
+        EndGameDialog.showGameOver();
+        gameFrame.dispose();
+    }
+
     public void attachFrame(GameFrame gameFrame) {
         this.gameFrame = gameFrame;
 
@@ -100,16 +110,6 @@ public class GameController implements BoardMapListener,
         }
 
         game.nextTurn();
-    }
-
-    private void endGame() {
-        List<Player> winners = game.endGame();
-
-        // show end game ui
-        EndGameDialog.showFinalScore(game.getPlayers());
-        EndGameDialog.showWinner(winners);
-        EndGameDialog.showGameOver();
-        gameFrame.dispose();
     }
 
     // ---- model listeners (push fresh state into views) ----

@@ -8,6 +8,10 @@ package board;
 public class RouteScore {
 
     /**
+     * Constructor of RouteScore
+     */
+    private RouteScore(){};
+    /**
      * Static method which returns the route's score based on its length
      * @param route The route that we require the score of
      * @return int The route's score
