@@ -1,7 +1,5 @@
 
 import factory.*;
-import factory.GameFactory;
-import ui.GameFrame;
 import ui.StartFrame;
 
 import javax.swing.*;
