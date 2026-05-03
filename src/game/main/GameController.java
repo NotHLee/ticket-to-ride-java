@@ -75,9 +75,11 @@ public class GameController implements BoardMapListener,
         }
 
         action.execute(player);
+
         game.settle();
 
         if (game.checkTurnEnd(action) || game.isPlayerStuck()) {
+            player.updateTicketCompleted();
             nextTurn();
         }
 

@@ -50,21 +50,44 @@ public class DestinationHandPanel extends JPanel {
         g.setFont(new Font("Arial",Font.PLAIN,11));
 
         for (DestinationTicketCard ticket : player.getDestinationTicketCards()){
-            // Ticket background
-            g.setColor(new Color(255,248,220));
-            g.fillRoundRect(cardX,y,250,40,8,8);
+            // Background
+            if (ticket.isCompleted()) {
+                g.setColor(new Color(200, 255, 200)); // green
+            } else {
+                g.setColor(new Color(255, 248, 220)); // normal
+            }
+            g.fillRoundRect(cardX, y, 250, 40, 8, 8);
 
-            g.setColor(Color.BLACK);
-            g.drawRoundRect(cardX,y,250,40,8,8);
+            // Border
+            if (ticket.isCompleted()) {
+                g.setColor(new Color(0, 150, 0));
+            } else {
+                g.setColor(Color.BLACK);
+            }
+            g.drawRoundRect(cardX, y, 250, 40, 8, 8);
 
-            g.setColor(Color.BLACK);
-            g.setFont(new Font("Arial",Font.BOLD,10));
-            g.drawString(ticket.getCityOne().getName()+" -> "+ticket.getCityTwo().getName(),cardX+10,y+15);
-           // g.drawString("-> "+ticket.getCityTwo().getName(),20,y+28);
+            // Text
+            if (ticket.isCompleted()) {
+                g.setColor(Color.GRAY);
+            } else {
+                g.setColor(Color.BLACK);
+            }
 
-            g.setColor(new Color(200,50,50));
-            g.setFont(new Font("Arial",Font.BOLD,10));
-            g.drawString(ticket.getPoints()+" pts",cardX+cardWidth-45,y+25);
+            g.setFont(new Font("Arial", Font.BOLD, 10));
+            g.drawString(ticket.getCityOne().getName() + " -> " +
+                            ticket.getCityTwo().getName(),
+                    cardX + 10, y + 15);
+
+            // Points
+            g.setColor(new Color(200, 50, 50));
+            g.drawString(ticket.getPoints() + " pts",
+                    cardX + cardWidth - 45, y + 25);
+
+            // Checkmark
+            if (ticket.isCompleted()) {
+                g.setColor(new Color(0, 120, 0));
+
+            }
             y+=50;
 
         }
