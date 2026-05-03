@@ -1,10 +1,8 @@
 package actors;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
+import board.City;
 import board.Route;
 import cards.DestinationTicketCard;
 import cards.TrainCarCard;
@@ -48,6 +46,7 @@ public class Player {
      * @param listener
      */
     public void addListener(PlayerListener listener){
+
         listeners.add(listener);
     }
 
@@ -120,6 +119,49 @@ public class Player {
     public void addClaimRoute(Route route){
         claimedRoutes.add(route);
     }
+
+    public boolean canReach(City start, City end){
+        Set<City> visited = new HashSet<>();
+
+        return findTargetCity(start,end,visited);
+    }
+
+    public void updateTicketCompleted(){
+        for (DestinationTicketCard ticket: destinationTicketCards){
+            boolean completed = canReach(ticket.getCityOne(),ticket.getCityTwo());
+            System.out.println(completed+ " "+ticket.getCityOne()+" "+ticket.getCityTwo() );
+            ticket.setCompleted(completed);
+        }
+        notifyListeners();
+
+    }
+
+    private boolean findTargetCity(City current, City target, Set<City> visited){
+
+        if (current.equals(target)) return true;
+        visited.add(current);
+        // loop through all players claimed route
+        for (Route r: claimedRoutes){
+            City next = null;
+            // check to see if the route contains the current city we on
+            if (r.getCity1().equals(current)){
+                next = r.getCity2();
+
+            }else if (r.getCity2().equals(current)){
+                next = r.getCity1();
+            }
+            // if next city is not null and has not been visited then we will do a recursive call until we found the
+            // target city
+            if (next != null && !visited.contains(next)){
+                if(findTargetCity(next,target,visited)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+
 
 
     // getters
