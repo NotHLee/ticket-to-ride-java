@@ -34,7 +34,6 @@ public class GameFrame extends JFrame {
 
             // Player cancelled
             if (cards == null) return;
-            System.out.println("erm suppose im clicking u");
 
 
             controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getTrainCarCardCoordinator().getDiscardPile(), 2,game.getPlayers().size()));
