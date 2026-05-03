@@ -19,9 +19,9 @@ public class TurnManager {
     private Player currentPlayer;
     private final Queue<Player> turnQueue;
     private final List<TurnListener> listeners = new ArrayList<>();
-
-    private static final int MAX_COST_SINGLE_TURN = 2;
     private int turnCostUsed = 0;
+    private static final int MAX_COST_SINGLE_TURN = 2;
+
 
     public TurnManager(List<Player> players) {
         turnQueue = new ArrayDeque<>(players);
@@ -44,16 +44,8 @@ public class TurnManager {
         return turnCostUsed >= MAX_COST_SINGLE_TURN;
     }
 
-    public int getTurnCostUsed() {
-        return turnCostUsed;
-    }
-
     public void resetTurnCost() {
         turnCostUsed = 0;
-    }
-
-    public Player getCurrentPlayer() {
-        return currentPlayer;
     }
 
     public void addListener(TurnListener listener) {
@@ -62,5 +54,15 @@ public class TurnManager {
 
     private void notifyListeners() {
         listeners.forEach(l -> l.onTurnChange(currentPlayer));
+    }
+
+    // getters
+
+    public Player getCurrentPlayer() {
+        return currentPlayer;
+    }
+
+    public int getTurnCostUsed() {
+        return turnCostUsed;
     }
 }

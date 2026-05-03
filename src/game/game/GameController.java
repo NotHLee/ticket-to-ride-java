@@ -19,16 +19,6 @@ public class GameController{
         this.game = game;
     }
 
-    private void endGame() {
-        List<Player> winners = game.endGame();
-
-        // show end game ui
-        EndGameDialog.showFinalScore(game.getPlayers());
-        EndGameDialog.showWinner(winners);
-        EndGameDialog.showGameOver();
-        gameFrame.dispose();
-    }
-
     /**
      * Setup all listener relationships and initial view state
      *
@@ -125,4 +115,15 @@ public class GameController{
                 JOptionPane.INFORMATION_MESSAGE
         );
     }
+
+    private void endGame() {
+        List<Player> winners = game.endGame();
+
+        // show end game ui
+        EndGameDialog.showFinalScore(game.getPlayers());
+        EndGameDialog.showWinner(winners);
+        EndGameDialog.showGameOver();
+        gameFrame.dispose();
+    }
+
 }
