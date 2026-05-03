@@ -13,10 +13,9 @@ import java.util.*;
  */
 public class LongestPathBonusStrategy implements EndGameBonusStrategy {
 
+    private final static int LONGEST_PATH_BONUS = 10;
 
     public LongestPathBonusStrategy() {}
-
-    public final static int LONGEST_PATH_BONUS = 10;
 
     @Override
     public Map<Player, Integer> calculateScores(List<Player> players) {

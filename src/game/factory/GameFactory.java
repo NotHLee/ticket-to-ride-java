@@ -7,7 +7,6 @@ import decks.*;
 import main.Game;
 import main.GameController;
 import main.TurnManager;
-import scoring.EndGameBonusManager;
 import scoring.EndGameBonusStrategy;
 import ui.GameFrame;
 
@@ -71,7 +70,7 @@ public abstract class GameFactory {
 
         // create turn manager
         TurnManager turnManager = new TurnManager(players);
-        EndGameBonusManager endGameBonusManager= new EndGameBonusManager();
+
         List<EndGameBonusStrategy> endGameBonusStrategies = createEndGameBonusStrategies();
 
         return new Game(
@@ -79,7 +78,6 @@ public abstract class GameFactory {
                 players,
                 trainCarCardCoordinator,
                 turnManager,
-                endGameBonusManager,
                 endGameBonusStrategies,
                 destDeck);
 
@@ -89,8 +87,9 @@ public abstract class GameFactory {
     protected abstract BoardMap createBoardMap();
     protected abstract ArrayList<Player> createPlayers(List<String> playerNames);
     protected abstract TrainCarCardDeck createTrainCarCardDeck();
-    protected abstract DestinationTicketCardDeck createDestinationDeck(BoardMap map);
     protected abstract List<EndGameBonusStrategy> createEndGameBonusStrategies();
+    protected abstract DestinationTicketCardDeck createDestinationDeck(BoardMap map);
+
 
 
 }

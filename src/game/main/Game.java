@@ -3,10 +3,8 @@ package main;
 import actions.Action;
 import actors.Player;
 import board.BoardMap;
-import cards.TrainCarCard;
 import decks.*;
 import listeners.TurnListener;
-import scoring.EndGameBonusManager;
 import scoring.EndGameBonusStrategy;
 
 import java.util.*;
@@ -23,7 +21,6 @@ public class Game {
     private final DestinationTicketCardDeck destTicketCardDeck;
     private final TrainCarCardCoordinator trainCarCardCoordinator;
     private final TurnManager turnManager;
-    private final EndGameBonusManager endGameBonusManager;
     private final List<EndGameBonusStrategy> endGameBonusStrategies;
 
     // end game flags & variables
@@ -37,21 +34,18 @@ public class Game {
      * @param players The players of the game
      * @param trainCarCardCoordinator coordinator for all train car cardholder
      * @param turnManager The turn manager
-     * @param endGameBonusManager The end game bonus manager
      * @param endGameBonusStrategies The end game bonus' of the game
      * @param destTicketCardDeck The destination ticket card deck of the game
      */
     public Game(BoardMap maps, ArrayList<Player> players,
                 TrainCarCardCoordinator trainCarCardCoordinator,
                 TurnManager turnManager,
-                EndGameBonusManager endGameBonusManager,
                 List<EndGameBonusStrategy> endGameBonusStrategies,
                 DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
         this.players = players;
         this.trainCarCardCoordinator = trainCarCardCoordinator;
         this.turnManager = turnManager;
-        this.endGameBonusManager = endGameBonusManager;
         this.endGameBonusStrategies = endGameBonusStrategies;
         this.destTicketCardDeck = destTicketCardDeck;
 
@@ -95,13 +89,6 @@ public class Game {
     }
 
     /**
-     * Settle the train car cards to the correct holder based on game rules
-     */
-    public void settleCards() {
-        trainCarCardCoordinator.settleCards();
-    }
-
-    /**
      * A method that checks whether it is the final round of the game
      * @param player The current player
      */
@@ -130,18 +117,22 @@ public class Game {
         }
     }
 
-    private Map<Player, Integer> calculateFinalBonus(){
+    private void calculateFinalScore(){
         Map<Player, Integer> results =  new HashMap<>();
 
         for (EndGameBonusStrategy strategy : endGameBonusStrategies) {
-            endGameBonusManager.setStrategy(strategy);
-            Map<Player, Integer> scores = endGameBonusManager.calculateScores(players);
+            Map<Player, Integer> scores = strategy.calculateScores(players);
 
+            // merge hash maps to one
             for (Map.Entry<Player, Integer> entry : scores.entrySet()) {
                 results.merge(entry.getKey(), entry.getValue(), Integer::sum);
             }
         }
-        return results;
+
+        // update score of players according to bonus hash map
+        for (Map.Entry<Player, Integer> entry : results.entrySet()) {
+            entry.getKey().addScore(entry.getValue());
+        }
     }
 
     private List<Player> getWinners(){
@@ -195,8 +186,7 @@ public class Game {
     }
 
     public List<Player> endGame(){
-        Map<Player, Integer> bonus = calculateFinalBonus();
-        endGameBonusManager.updateScores(bonus);
+        calculateFinalScore();
         gameEnd = true;
         return getWinners();
     }
