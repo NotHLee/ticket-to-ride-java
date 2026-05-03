@@ -13,7 +13,7 @@ import enums.TrainColour;
 import listeners.PlayerListener;
 
 /**
- * A class that present the player
+ * A class that represent the player
  * @author Lim Lay Ean
  */
 public class Player {
