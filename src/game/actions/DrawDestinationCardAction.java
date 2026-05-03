@@ -4,10 +4,12 @@ import actors.Player;
 import cards.DestinationTicketCard;
 import decks.DestinationTicketCardDeck;
 import ui.SwingChoiceHandler;
-import ui.SwingRouteChoiceHandler;
-
 import java.util.ArrayList;
 
+/**
+ * An action where the player can draw destination card from the destination card deck
+ * @ author Lim Lay Ean
+ */
 public class DrawDestinationCardAction extends Action {
 
     private final DestinationTicketCardDeck deck;
@@ -16,8 +18,16 @@ public class DrawDestinationCardAction extends Action {
     private final int cardsDraw;
     private final int minDraw;
     private final int maxDraw;
-    // cards to draw, min draw, maximum draw
 
+    /**
+     * Constructor for draw destination card action
+     * @param deck the destination card deck
+     * @param choiceHandler the ui to handle player input
+     * @param cardsDraw cards to draw when doing this action
+     * @param minDraw minimum amount of cards the player must draw
+     * @param maxDraw the maximum amount of card the player can draw
+     * @param turnCost the cost of this action
+     */
     public DrawDestinationCardAction(DestinationTicketCardDeck deck,
                                      SwingChoiceHandler choiceHandler,
                                      int cardsDraw,
@@ -32,12 +42,21 @@ public class DrawDestinationCardAction extends Action {
         this.maxDraw = maxDraw;
     }
 
+    /**
+     * to validate if the action can be executed
+     * @param player player executing the action
+     * @return boolean
+     */
     @Override
     public boolean validate(Player player) {
         return !deck.isEmpty();
     }
 
-
+    /**
+     * the method to execute the action
+     * @param player player doing the action
+     * @return int: the turn cost
+     */
     @Override
     public int execute(Player player) {
         ArrayList<DestinationTicketCard> drawn = new ArrayList<>();
@@ -57,7 +76,7 @@ public class DrawDestinationCardAction extends Action {
             drawn.add(deck.draw());
         }
 
-        ArrayList<DestinationTicketCard> kept = choiceHandler.chooseTickets(drawn, minDraw,maxDraw);
+        ArrayList<DestinationTicketCard> kept = choiceHandler.chooseTickets(drawn, minDraw,maxDraw,player);
 
         for (DestinationTicketCard card : kept) {
             player.addDestinationCard(card);

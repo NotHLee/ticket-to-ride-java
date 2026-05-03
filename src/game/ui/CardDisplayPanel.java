@@ -5,11 +5,19 @@ import actors.Player;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * A class that represents tha card display panel on the right side of the screen
+ * @author Lim Lay Ean
+ */
 public class CardDisplayPanel extends JPanel {
 
     private final DestinationHandPanel destinationHandPanel;
     private final CardHandPanel cardHandPanel;
 
+    /**
+     * A constructor for CardDisplayPanel
+     * @param onDestinationClicked on click method
+     */
     public CardDisplayPanel(Runnable onDestinationClicked) {
         this.setPreferredSize(new Dimension(300, 700));
         this.setBackground(UITheme.PANEL_BG);

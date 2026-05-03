@@ -5,6 +5,9 @@ import enums.CardColour;
 
 import java.util.Map;
 
+/**
+ * An abstract class to represent a route
+ */
 public abstract class Route {
 
     private final City city1;
@@ -13,18 +16,31 @@ public abstract class Route {
     private Player claimedBy;
     private Connection connection;
     private final CardColour colour;
-    private final boolean wild;
 
+    /**
+     * a route constructor
+     * @param city1 city one
+     * @param city2 city two
+     * @param length length between two city
+     * @param colour colour of the route
 
-    public Route(City city1, City city2, int length, CardColour colour, Boolean wild ) {
+     */
+    public Route(City city1, City city2, int length, CardColour colour) {
         this.city1 = city1;
         this.city2 = city2;
         this.length = length;
         this.colour = colour;
-        this.wild = wild;
+
 
     }
 
+    /**
+     * a method to check if the player has the right amount of cards to claim the route
+     * @param player player claiming the route
+     * @param cardToSpend card use to claim the route
+     * @param playerCount number of player in the game
+     * @return boolean
+     */
     public boolean canClaim(Player player,Map<CardColour,Integer> cardToSpend, int playerCount){
         if (!getConnection().canBeClaimBy(player,playerCount)) return false;
 
@@ -42,7 +58,16 @@ public abstract class Route {
     public void setConnection(Connection connection) {
         this.connection = connection;
     }
+    public boolean isClaimed(){
+        return claimedBy != null;
+    }
 
+    public void claim(Player player){
+        // should they do the checking here for the route?
+        claimedBy = player;
+    }
+
+    // getter methods
     public City getCity1() {
         return city1;
     }
@@ -60,23 +85,10 @@ public abstract class Route {
     }
 
 
-
-    public boolean isWild(){
-        return wild;
-    }
-
-    public void claim(Player player){
-        // should they do the checking here for the route?
-        claimedBy = player;
-    }
-
     public Player getClaimedBy() {
         return claimedBy;
     }
 
-    public boolean isClaimed(){
-        return claimedBy != null;
-    }
 
     public Connection getConnection(){
         return connection;

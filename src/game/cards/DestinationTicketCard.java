@@ -2,6 +2,10 @@ package cards;
 
 import board.City;
 
+/**
+ * A class that represent Destination Ticket card
+ * @author Lim Lay Ean
+ */
 public class DestinationTicketCard {
 
     private int points;
@@ -9,19 +13,28 @@ public class DestinationTicketCard {
     private City cityOne;
     private City cityTwo;
 
+    /**
+     * a constructor for destination ticket card
+     * @param cityTwo
+     * @param cityOne
+     * @param points points the destination car holds
+     */
     public DestinationTicketCard(City cityTwo, City cityOne, int points) {
         this.cityTwo = cityTwo;
         this.cityOne = cityOne;
         this.points = points;
     }
 
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    // getter methods
     public int getPoints() {
         return this.points;
     }
 
-    public boolean isCompleted() {
-        return completed;
-    }
+
 
     public City getCityOne() {
         return cityOne;
@@ -31,9 +44,7 @@ public class DestinationTicketCard {
         return cityTwo;
     }
 
-    public void setCompleted() {
-        this.completed = !completed;
-    }
+
 
     @Override
     public String toString() {

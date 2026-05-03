@@ -64,6 +64,22 @@ public class Game {
         return turnCostUsed >= MAX_TURN_COST;
     }
 
+    /**
+     * Detect a draw soft-lock: player has spent some turn cost but no
+     * cost-1 draw action is available. At turnCostUsed == 0 the player
+     * still has cost-2 options (claim route, destination draw, face-up
+     * locomotive), so there's no soft-lock to force-end. At
+     * turnCostUsed >= 1 the only legal action types are cost-1 draws
+     * (face-up non-locomotive, blind deck) — if both are impossible the
+     * player is stuck and the turn must end.
+     */
+    public boolean isPlayerStuck(){
+        if (turnCostUsed == 0) return false;
+        boolean canDrawFaceUpNonLoco = faceUpDisplay.countNonLocomotives() > 0;
+        boolean canDrawFromDeck = !trainCarCardDeck.isEmpty() || !discardPile.isEmpty();
+        return !canDrawFaceUpNonLoco && !canDrawFromDeck;
+    }
+
     public void checkFinalRound(Player player){
         if (!finalRound && player.getTrainCar() <= 2){
             finalRound = true;
@@ -147,38 +163,45 @@ public class Game {
     }
 
     /**
-     * Run the card-flow cascade until it reaches a fixed point:
+     * Run the card-flow cascade after a player action:
      *   A. empty deck + non-empty discard → recycle discard into deck
      *   B. face-up has null slot + deck non-empty → fill from deck
      *   C. ≥3 locomotives face-up + enough cards available → discard face-up, refill
      *
-     * Each rule mutates state via silent setters; no observer cascade re-enters.
-     * Call this once after every top-level player action.
+     * Rule C fires at most once per settle. Cards in the pool (deck + discard +
+     * face-up) are invariant during settle, so if Rule C re-checked itself in a
+     * loop it could trigger forever (e.g. a deck where every 5-card window has
+     * ≥3 locomotives). Bounding it to one firing per action makes termination
+     * trivial and matches the natural game pacing — the next action gets to see
+     * the post-rule state.
      */
     public void settle() {
+        refillCascade();
+
+        if (shouldTriggerLocomotiveRule()) {
+            discardPile.addCards(faceUpDisplay.discard());
+            refillCascade();
+        }
+    }
+
+    /** Run Rules A + B to a fixed point. Always terminates: each iteration
+     *  strictly reduces (deck-non-empty-with-null-slots OR empty-deck-with-discard). */
+    private void refillCascade() {
         boolean changed = true;
         while (changed) {
             changed = false;
 
-            // Rule A: recycle discard into empty deck
             if (trainCarCardDeck.isEmpty() && !discardPile.isEmpty()) {
                 discardPile.replenish(trainCarCardDeck);
                 changed = true;
             }
 
-            // Rule B: refill face-up nulls from deck
             TrainCarCard[] visible = faceUpDisplay.getVisibleCards();
             for (int i = 0; i < visible.length; i++) {
                 if (visible[i] == null && !trainCarCardDeck.isEmpty()) {
                     faceUpDisplay.setSlot(i, trainCarCardDeck.drawCard());
                     changed = true;
                 }
-            }
-
-            // Rule C: locomotive rule — clear visible if too many locomotives
-            if (shouldTriggerLocomotiveRule()) {
-                discardPile.addCards(faceUpDisplay.discard());
-                changed = true;
             }
         }
     }
@@ -187,6 +210,7 @@ public class Game {
         if (faceUpDisplay.countLocomotives() < FaceUpDisplay.LOCOMOTIVE_THRESHOLD) {
             return false;
         }
+
         long poolSize = trainCarCardDeck.getSize()
                 + discardPile.getSize()
                 + faceUpDisplay.getSize();
