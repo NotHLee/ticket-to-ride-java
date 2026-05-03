@@ -37,7 +37,7 @@ public class GameFrame extends JFrame {
             System.out.println("erm suppose im clicking u");
 
 
-            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getDiscardPile(),2,game.getPlayerCount()));
+            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getTrainCarCardCoordinator().getDiscardPile(), 2,game.getPlayers().size()));
         });
 
         playerHandDisplayPanel = new PlayerHandDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),3,1,3,2)));
@@ -46,10 +46,10 @@ public class GameFrame extends JFrame {
 
         headerPanel = new HeaderPanel();
         deckDisplayPanel = new DeckDisplayPanel(
-                game.getFaceUpDisplay(),
-                game.getTrainCarDeck(),
-                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getFaceUpDisplay(),cardIndex)),
-                () -> controller.execute(new DrawFromDeckAction(game.getTrainCarDeck(), 1))
+                game.getTrainCarCardCoordinator().getFaceUpDisplay(),
+                game.getTrainCarCardCoordinator().getTrainCarCarDeck(),
+                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getTrainCarCardCoordinator().getFaceUpDisplay(), cardIndex)),
+                () -> controller.execute(new DrawFromDeckAction(game.getTrainCarCardCoordinator().getTrainCarCarDeck(), 1))
             );
 
         this.add(boardPanel, BorderLayout.CENTER);

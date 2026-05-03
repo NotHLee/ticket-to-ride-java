@@ -37,10 +37,10 @@ public class GameController{
         game.addTurnListener(gameFrame.getPlayerHandDisplayPanel());
 
         // face up display
-        game.getFaceUpDisplay().addListener(gameFrame.getDeckDisplayPanel().getFaceUpDisplayPanel());
+        game.getTrainCarCardCoordinator().getFaceUpDisplay().addListener(gameFrame.getDeckDisplayPanel().getFaceUpDisplayPanel());
 
         // train car deck
-        game.getTrainCarDeck().addListener(gameFrame.getDeckDisplayPanel().getTrainCarCardDeckPanel());
+        game.getTrainCarCardCoordinator().getTrainCarCarDeck().addListener(gameFrame.getDeckDisplayPanel().getTrainCarCardDeckPanel());
 
         // board map
         game.getMaps().addListener(gameFrame.getBoardPanel());
@@ -80,7 +80,7 @@ public class GameController{
         }
 
         action.execute(player);
-        game.settle();
+        game.settleCards();
 
         if (game.checkTurnEnd(action) || game.isPlayerStuck()) {
             nextTurn();
