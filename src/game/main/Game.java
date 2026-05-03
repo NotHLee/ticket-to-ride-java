@@ -51,7 +51,6 @@ public class Game {
 
     }
 
-
     /**
      * A method that makes the game move on to the next turn
      */
@@ -117,6 +116,12 @@ public class Game {
         }
     }
 
+    public List<Player> endGame(){
+        calculateFinalScore();
+        gameEnd = true;
+        return findWinners();
+    }
+
     private void calculateFinalScore(){
         Map<Player, Integer> results =  new HashMap<>();
 
@@ -135,7 +140,7 @@ public class Game {
         }
     }
 
-    private List<Player> getWinners(){
+    private List<Player> findWinners(){
 
         // highest score
         int highestScore = Integer.MIN_VALUE;
@@ -185,11 +190,7 @@ public class Game {
         return candidates;
     }
 
-    public List<Player> endGame(){
-        calculateFinalScore();
-        gameEnd = true;
-        return getWinners();
-    }
+    // getters
 
     public boolean isFinalRound() {
         return finalRound;
