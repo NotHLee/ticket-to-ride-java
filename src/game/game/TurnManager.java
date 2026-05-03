@@ -1,8 +1,7 @@
-package main;
+package game;
 
 import actions.Action;
 import actors.Player;
-import listeners.TurnListener;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

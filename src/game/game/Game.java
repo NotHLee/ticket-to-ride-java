@@ -1,10 +1,9 @@
-package main;
+package game;
 
 import actions.Action;
 import actors.Player;
 import board.BoardMap;
 import decks.*;
-import listeners.TurnListener;
 import scoring.EndGameBonusStrategy;
 
 import java.util.*;

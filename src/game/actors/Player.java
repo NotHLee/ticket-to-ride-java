@@ -8,7 +8,6 @@ import cards.DestinationTicketCard;
 import cards.TrainCarCard;
 import enums.CardColour;
 import enums.TrainColour;
-import listeners.PlayerListener;
 
 /**
  * A class that represent the player

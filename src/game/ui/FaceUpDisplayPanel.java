@@ -2,7 +2,7 @@ package ui;
 
 import cards.TrainCarCard;
 import decks.FaceUpDisplay;
-import listeners.FaceUpDisplayListener;
+import decks.FaceUpDisplayListener;
 
 import javax.swing.*;
 import java.awt.*;
