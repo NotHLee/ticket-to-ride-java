@@ -56,18 +56,6 @@ java -jar src/game/Project.jar
 # Or from src/game/ directory:
 java -jar Project.jar
 ```
-
-**Building from source (IntelliJ IDEA):**
-1. Open the root `project/` folder as an existing project.
-2. Ensure the SDK is set to JDK 17 or later (`File -> Project Structure -> SDK`).
-3. Run `src/game/TicketToRide.java` (right-click -> Run).
-
-**Compiling from command line:**
-```bash
-javac -d out/production/Project -sourcepath src src/game/TicketToRide.java
-java -cp out/production/Project game.TicketToRide
-```
-
 **Requirements:** JDK 17+
 
 ---
