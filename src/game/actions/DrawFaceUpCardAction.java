@@ -33,6 +33,7 @@ public class DrawFaceUpCardAction extends Action {
     public void execute(Player player) {
         TrainCarCard card = trainCarCardCoordinator.getFaceUpDisplay().drawCard(cardIndex);
         player.addTrainCarCard(card);
+        trainCarCardCoordinator.settleCards();
     }
 
     @Override

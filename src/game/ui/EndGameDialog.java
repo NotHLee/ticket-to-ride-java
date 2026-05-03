@@ -32,6 +32,21 @@ public class EndGameDialog {
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
+    public static void showWinner(List<Player> players) {
+        StringBuilder message = new StringBuilder("Winner(s): \n\n");
+
+        for (Player player : players) {
+            message.append(player.getName())
+                    .append("\n");
+        }
+
+        JOptionPane.showMessageDialog(
+                null,
+                message.toString(),
+                "Winners",
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
     public static void showGameOver() {
         JOptionPane jOptionPane = new JOptionPane("Game Over!",
                 JOptionPane.INFORMATION_MESSAGE,

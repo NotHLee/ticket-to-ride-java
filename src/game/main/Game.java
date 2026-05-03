@@ -11,6 +11,10 @@ import scoring.EndGameBonusStrategy;
 
 import java.util.*;
 
+/**
+ * A class that represents the Game
+ * @author Lee Hao Yang, Look Wing Yan
+ */
 public class Game {
 
     // game components
@@ -27,6 +31,16 @@ public class Game {
     private int finalTurns;
     private boolean gameEnd = false;
 
+    /**
+     * Constructor for Game
+     * @param maps The map of the game
+     * @param players The players of the game
+     * @param trainCarCardCoordinator coordinator for all train car cardholder
+     * @param turnManager The turn manager
+     * @param endGameBonusManager The end game bonus manager
+     * @param endGameBonusStrategies The end game bonus' of the game
+     * @param destTicketCardDeck The destination ticket card deck of the game
+     */
     public Game(BoardMap maps, ArrayList<Player> players,
                 TrainCarCardCoordinator trainCarCardCoordinator,
                 TurnManager turnManager,
@@ -42,15 +56,29 @@ public class Game {
         this.destTicketCardDeck = destTicketCardDeck;
 
     }
-    
+
+
+    /**
+     * A method that makes the game move on to the next turn
+     */
     public void nextTurn(){
         turnManager.nextTurn();
     }
 
+    /**
+     * A method that checks whether the action can be executed
+     * @param action The action to be checked
+     * @return boolean Result of whether the action can be executed
+     */
     public boolean canExecuteAction(Action action){
         return turnManager.canExecuteAction(action);
     }
 
+    /**
+     * A method that checks whether the game turn has ended after an action was executed
+     * @param action The action executed
+     * @return boolean Result of whether the game turn has ended
+     */
     public boolean checkTurnEnd(Action action){
         return turnManager.consumeTurnCostAndCheckEnd(action);
     }
@@ -73,6 +101,10 @@ public class Game {
         trainCarCardCoordinator.settleCards();
     }
 
+    /**
+     * A method that checks whether it is the final round of the game
+     * @param player The current player
+     */
     public void checkFinalRound(Player player){
         if (!finalRound && player.getTrainCar() <= 2){
             finalRound = true;
@@ -93,12 +125,12 @@ public class Game {
     }
 
     public void advanceFinalTurn() {
-        if (finalRound) {
+        if (isFinalRound()) {
             finalTurns--;
         }
     }
 
-    public Map<Player, Integer> calculateFinalScores(){
+    private Map<Player, Integer> calculateFinalBonus(){
         Map<Player, Integer> results =  new HashMap<>();
 
         for (EndGameBonusStrategy strategy : endGameBonusStrategies) {
@@ -112,10 +144,61 @@ public class Game {
         return results;
     }
 
-    public void endGame(){
-        Map<Player, Integer> scores = calculateFinalScores();
-        endGameBonusManager.updateScores(scores);
+    private List<Player> getWinners(){
+
+        // highest score
+        int highestScore = Integer.MIN_VALUE;
+        List<Player> candidates = new ArrayList<>();
+
+        for (Player player : players){
+            if (player.getScore() > highestScore){
+                highestScore = player.getScore();
+                candidates.clear();
+                candidates.add(player);
+            } else if (player.getScore() == highestScore){
+                candidates.add(player);
+            }
+        }
+
+        // tie breaker 1 - completed most destination tickets
+        if (candidates.size() > 1){
+            int mostTickets = Integer.MIN_VALUE;
+            List<Player> filtered =  new ArrayList<>();
+            for (Player player : candidates){
+                if (player.getCompletedTicketCount() > mostTickets){
+                    mostTickets = player.getCompletedTicketCount();
+                    filtered.clear();
+                    filtered.add(player);
+                } else if (player.getCompletedTicketCount() == mostTickets){
+                    filtered.add(player);
+                }
+            }
+
+            candidates = filtered;
+        }
+
+        // tie breaker 2 - longest path bonus
+        if (candidates.size() > 1){
+            List<Player> filtered = new ArrayList<>();
+
+            for (Player player : candidates){
+                if (player.getHasLongestPathBonus()){
+                    filtered.add(player);
+                }
+            }
+
+            if (!filtered.isEmpty()){
+                candidates = filtered;
+            }
+        }
+        return candidates;
+    }
+
+    public List<Player> endGame(){
+        Map<Player, Integer> bonus = calculateFinalBonus();
+        endGameBonusManager.updateScores(bonus);
         gameEnd = true;
+        return getWinners();
     }
 
     public boolean isFinalRound() {

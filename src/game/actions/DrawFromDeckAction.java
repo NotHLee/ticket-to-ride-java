@@ -24,6 +24,7 @@ public class DrawFromDeckAction extends Action {
     public void execute(Player player) {
         TrainCarCard card = trainCarCardCoordinator.getTrainCarCarDeck().drawCard();
         player.addTrainCarCard(card);
+        trainCarCardCoordinator.settleCards();
     }
 
     @Override

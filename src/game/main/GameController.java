@@ -6,6 +6,7 @@ import ui.EndGameDialog;
 import ui.GameFrame;
 
 import javax.swing.*;
+import java.util.List;
 
 public class GameController{
 
@@ -80,9 +81,9 @@ public class GameController{
         }
 
         action.execute(player);
-        game.settleCards();
 
         if (game.checkTurnEnd(action) || game.isPlayerStuck()) {
+            player.updateTicketCompleted();
             nextTurn();
         }
 
@@ -116,10 +117,11 @@ public class GameController{
     }
 
     private void endGame() {
-        game.endGame();
+        List<Player> winners = game.endGame();
 
         // show end game ui
         EndGameDialog.showFinalScore(game.getPlayers());
+        EndGameDialog.showWinner(winners);
         EndGameDialog.showGameOver();
         gameFrame.dispose();
     }
