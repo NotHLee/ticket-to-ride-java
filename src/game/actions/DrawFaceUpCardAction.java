@@ -2,18 +2,18 @@ package actions;
 
 import actors.Player;
 import cards.TrainCarCard;
-import decks.FaceUpDisplay;
 import decks.TrainCarCardCoordinator;
 
 public class DrawFaceUpCardAction extends Action {
 
     private final TrainCarCardCoordinator trainCarCardCoordinator;
     private final int cardIndex;
-    public static final int NON_LOCOMOTIVE_DRAW_COST = 1;
-    public static final int LOCOMOTIVE_DRAW_COST = 2;
+    private final int locomotiveDrawCost;
     private final boolean targetIsLocomotive;
 
-    public DrawFaceUpCardAction(TrainCarCardCoordinator trainCarCardCoordinator, int cardIndex) {
+    public DrawFaceUpCardAction(TrainCarCardCoordinator trainCarCardCoordinator, int cardIndex, int turnCost, int locomotiveDrawCost) {
+        super(turnCost);
+        this.locomotiveDrawCost = locomotiveDrawCost;
         this.trainCarCardCoordinator = trainCarCardCoordinator;
         this.cardIndex = cardIndex;
         TrainCarCard[] visible = trainCarCardCoordinator.getFaceUpDisplay().getVisibleCards();
@@ -38,6 +38,6 @@ public class DrawFaceUpCardAction extends Action {
 
     @Override
     public int getTurnCost() {
-        return targetIsLocomotive ? LOCOMOTIVE_DRAW_COST : NON_LOCOMOTIVE_DRAW_COST;
+        return targetIsLocomotive ? locomotiveDrawCost : super.getTurnCost();
     }
 }
