@@ -1,4 +1,4 @@
-package scoring;
+package bonus;
 
 import actors.Player;
 import cards.DestinationTicketCard;
@@ -18,7 +18,7 @@ public class DestTicketBonusStrategy implements EndGameBonusStrategy {
     public DestTicketBonusStrategy() {}
 
     @Override
-    public Map<Player, Integer> calculateScores(List<Player> players) {
+    public Map<Player, Integer> calculateBonus(List<Player> players) {
 
         Map<Player, Integer> scores = new HashMap<>();
 

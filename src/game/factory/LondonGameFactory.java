@@ -9,9 +9,9 @@ import decks.DestinationTicketCardDeck;
 import decks.TrainCarCardDeck;
 import enums.CardColour;
 import enums.TrainColour;
-import scoring.DestTicketBonusStrategy;
-import scoring.EndGameBonusStrategy;
-import scoring.LongestPathBonusStrategy;
+import bonus.DestTicketBonusStrategy;
+import bonus.EndGameBonusStrategy;
+import bonus.LongestPathBonusStrategy;
 import ui.TicketChoiceHandler;
 
 import java.util.*;
