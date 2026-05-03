@@ -37,7 +37,7 @@ public abstract class GameFactory {
 
     /**
      * create the game frame of the game
-     * @return
+     * @return main game frame
      */
     public GameFrame createApp() {
         Game game = createGame();
@@ -49,7 +49,7 @@ public abstract class GameFactory {
 
     /**
      * method to create all the game components
-     * @return
+     * @return Game object
      */
     public Game createGame(){
         // 1. Create board map
@@ -88,7 +88,7 @@ public abstract class GameFactory {
 
     }
 
-    public abstract void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players);
+    protected abstract void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players);
     protected abstract BoardMap createBoardMap();
     protected abstract ArrayList<Player> createPlayers(List<String> playerNames);
     protected abstract TrainCarCardDeck createTrainCarCardDeck();

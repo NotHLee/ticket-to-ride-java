@@ -44,7 +44,7 @@ public class LondonGameFactory extends GameFactory {
      * @param destDeck destination ticket card deck
      * @param players list of players
      */
-    public void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players){
+    protected void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck, List<Player> players){
         for (Player player : players) {
             for (int j = 0; j < INITIAL_DRAW_AMOUNT; j++) {
                 TrainCarCard card = trainCarCardDeck.drawCard();
