@@ -2,27 +2,26 @@ package actions;
 
 import actors.Player;
 import cards.TrainCarCard;
-import decks.TrainCarCardCoordinator;
-import decks.TrainCarCardDeck;
+import decks.TrainCarCardPool;
 
 public class DrawFromDeckAction extends Action {
 
-    private final TrainCarCardCoordinator trainCarCardCoordinator;
+    private final TrainCarCardPool trainCarCardPool;
 
-    public DrawFromDeckAction(TrainCarCardCoordinator trainCarCardCoordinator, int turnCost) {
+    public DrawFromDeckAction(TrainCarCardPool trainCarCardPool, int turnCost) {
         super(turnCost);
-        this.trainCarCardCoordinator = trainCarCardCoordinator;
+        this.trainCarCardPool = trainCarCardPool;
     }
 
     @Override
     public boolean validate(Player player) {
-        return !trainCarCardCoordinator.getTrainCarCarDeck().isEmpty();
+        return !trainCarCardPool.getTrainCarCarDeck().isEmpty();
     }
 
     @Override
     public void execute(Player player) {
-        TrainCarCard card = trainCarCardCoordinator.getTrainCarCarDeck().drawCard();
+        TrainCarCard card = trainCarCardPool.getTrainCarCarDeck().drawCard();
         player.addTrainCarCard(card);
-        trainCarCardCoordinator.settleCards();
+        trainCarCardPool.settleCards();
     }
 }

@@ -5,8 +5,8 @@ import actions.DrawDestinationCardAction;
 import actions.DrawFaceUpCardAction;
 import actions.DrawFromDeckAction;
 import enums.CardColour;
-import main.Game;
-import main.GameController;
+import game.Game;
+import game.GameController;
 
 import javax.swing.*;
 import java.awt.*;

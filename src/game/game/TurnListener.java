@@ -1,4 +1,4 @@
-package listeners;
+package game;
 
 import actors.Player;
 

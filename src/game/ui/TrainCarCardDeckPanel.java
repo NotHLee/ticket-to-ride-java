@@ -1,7 +1,7 @@
 package ui;
 
 import decks.TrainCarCardDeck;
-import listeners.TrainCarDeckListener;
+import decks.TrainCarDeckListener;
 
 import javax.swing.*;
 

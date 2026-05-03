@@ -1,6 +1,4 @@
-package listeners;
-
-import decks.TrainCarCardDeck;
+package decks;
 
 public interface TrainCarDeckListener {
     void onDeckChange(TrainCarCardDeck deck);
