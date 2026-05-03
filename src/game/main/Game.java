@@ -135,7 +135,7 @@ public class Game {
         return finalTurns < 0;
     }
 
-    public Map<Player, Integer> calculateFinalScores(){
+    private Map<Player, Integer> calculateFinalBonus(){
         Map<Player, Integer> results =  new HashMap<>();
 
         for (EndGameBonusStrategy strategy : endGameBonusStrategies) {
@@ -149,10 +149,47 @@ public class Game {
         return results;
     }
 
-    public void endGame(){
-        Map<Player, Integer> scores = calculateFinalScores();
-        endGameBonusManager.updateScores(scores);
+    private List<Player> getWinners(){
+
+        // highest score
+        int highestScore = Integer.MIN_VALUE;
+        List<Player> candidates = new ArrayList<>();
+
+        for (Player player : players){
+            if (player.getScore() > highestScore){
+                highestScore = player.getScore();
+                candidates.clear();
+                candidates.add(player);
+            } else if (player.getScore() == highestScore){
+                candidates.add(player);
+            }
+        }
+
+        // tie breaker - completed most destination tickets
+
+
+        // tie breaker - longest path bonus
+        if (candidates.size() > 1){
+            List<Player> filtered = new ArrayList<>();
+
+            for (Player player : candidates){
+                if (player.getHasLongestPathBonus()){
+                    filtered.add(player);
+                }
+            }
+
+            if (!filtered.isEmpty()){
+                candidates = filtered;
+            }
+        }
+        return candidates;
+    }
+
+    public List<Player> endGame(){
+        Map<Player, Integer> bonus = calculateFinalBonus();
+        endGameBonusManager.updateScores(bonus);
         gameEnd = true;
+        return getWinners();
     }
 
     public boolean isGameEnd(){

@@ -25,6 +25,7 @@ public class Player {
     private final ArrayList<DestinationTicketCard> destinationTicketCards;
     private final ArrayList<Route> claimedRoutes;
     private int score = 0;
+    private boolean hasLongestPathBonus = false;
 
     private final ArrayList<PlayerListener> listeners = new ArrayList<>();
 
@@ -121,6 +122,9 @@ public class Player {
         claimedRoutes.add(route);
     }
 
+    public void setHasLongestPathBonus(){
+        this.hasLongestPathBonus = true;
+    }
 
     // getters
     public String getName(){
@@ -154,5 +158,7 @@ public class Player {
     }
 
     public int getScore() { return score; }
+
+    public boolean getHasLongestPathBonus() { return hasLongestPathBonus; }
 
 }

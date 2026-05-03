@@ -10,6 +10,7 @@ import ui.EndGameDialog;
 import ui.GameFrame;
 
 import javax.swing.*;
+import java.util.List;
 
 public class GameController implements BoardMapListener,
         FaceUpDisplayListener,
@@ -100,10 +101,11 @@ public class GameController implements BoardMapListener,
     }
 
     private void endGame() {
-        game.endGame();
+        List<Player> winners = game.endGame();
 
         // show end game ui
         EndGameDialog.showFinalScore(game.getPlayers());
+        EndGameDialog.showWinner(winners);
         EndGameDialog.showGameOver();
         gameFrame.dispose();
     }

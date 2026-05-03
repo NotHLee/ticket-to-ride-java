@@ -41,8 +41,10 @@ public class LongestPathBonusStrategy implements EndGameBonusStrategy {
 
         Map<Player, Integer> result = new HashMap<>();
 
+        // give winners (players with longest path) the longest path bonus
         for  (Player player : winners) {
             result.put(player, LONGEST_PATH_BONUS);
+            player.setHasLongestPathBonus();
         }
 
         return result;
