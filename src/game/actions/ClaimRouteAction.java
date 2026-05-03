@@ -65,7 +65,7 @@ public class ClaimRouteAction extends Action{
      * @return int: the turn cost
      */
     @Override
-    public int execute(Player player) {
+    public void execute(Player player) {
 
         // need to add listener in board map to update the ui
         List<TrainCarCard> cardRemove = new ArrayList<>();
@@ -86,11 +86,6 @@ public class ClaimRouteAction extends Action{
 
         // add it into discard pile
         discardPile.addCards(cardRemove);
-
-
-
-        // then update player claim route and update route is claim
-        return 0;
     }
 
     @Override
