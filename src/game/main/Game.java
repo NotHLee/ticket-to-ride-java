@@ -8,12 +8,15 @@ import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
+import listeners.TurnListener;
 import scoring.EndGameBonusManager;
 import scoring.EndGameBonusStrategy;
 
 import java.util.*;
 
 public class Game {
+
+    // game components
     private final ArrayList<Player> players;
     private final BoardMap maps;
     private final TrainCarCardDeck trainCarCardDeck;
@@ -24,9 +27,7 @@ public class Game {
     private final DestinationTicketCardDeck destTicketCardDeck;
     private final DiscardPile discardPile;
 
-    private static final int MAX_TURN_COST = 2;
-    private int turnCostUsed = 0;
-
+    // end game flags & variables
     private boolean finalRound = false;
     private int finalTurns;
     private boolean gameEnd = false;
@@ -56,12 +57,11 @@ public class Game {
     }
 
     public boolean canExecuteAction(Action action){
-        return turnCostUsed + action.getTurnCost() <= MAX_TURN_COST;
+        return turnManager.canExecuteAction(action);
     }
 
     public boolean checkTurnEnd(Action action){
-        turnCostUsed += action.getTurnCost();
-        return turnCostUsed >= MAX_TURN_COST;
+        return turnManager.consumeTurnCostAndCheckEnd(action);
     }
 
     /**
@@ -74,7 +74,7 @@ public class Game {
      * player is stuck and the turn must end.
      */
     public boolean isPlayerStuck(){
-        if (turnCostUsed == 0) return false;
+        if (turnManager.getTurnCostUsed() == 0) return false;
         boolean canDrawFaceUpNonLoco = faceUpDisplay.countNonLocomotives() > 0;
         boolean canDrawFromDeck = !trainCarCardDeck.isEmpty() || !discardPile.isEmpty();
         return !canDrawFaceUpNonLoco && !canDrawFromDeck;
@@ -88,18 +88,17 @@ public class Game {
     }
 
     public void resetTurnCost(){
-        turnCostUsed = 0;
+        turnManager.resetTurnCost();
     }
 
-    public boolean isFinalRound(){
-        return finalRound;
+    public boolean isFinalRoundOver(){
+        return finalRound && finalTurns < 0;
     }
 
-    public boolean finalRoundEnd(){
-        if (!finalRound){return false;}
-
-        finalTurns-- ;
-        return finalTurns < 0;
+    public void advanceFinalTurn() {
+        if (finalRound) {
+            finalTurns--;
+        }
     }
 
     public Map<Player, Integer> calculateFinalScores(){
@@ -122,6 +121,10 @@ public class Game {
         gameEnd = true;
     }
 
+    public boolean isFinalRound() {
+        return finalRound;
+    }
+
     public boolean isGameEnd(){
         return gameEnd;
     }
@@ -140,10 +143,6 @@ public class Game {
 
     public FaceUpDisplay getFaceUpDisplay() {
         return faceUpDisplay;
-    }
-
-    public TurnManager getTurnManager() {
-        return turnManager;
     }
 
     public DestinationTicketCardDeck getDestTicketCardDeck() {
@@ -220,5 +219,9 @@ public class Game {
 
         return poolSize >= FaceUpDisplay.NUM_DISPLAY_CARDS
                 && poolNonLocomotives >= 3;
+    }
+
+    public void addTurnListener(TurnListener listener) {
+        turnManager.addListener(listener);
     }
 }

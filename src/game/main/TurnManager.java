@@ -1,7 +1,8 @@
 package main;
 
+import actions.Action;
 import actors.Player;
-import listeners.TurnManagerListener;
+import listeners.TurnListener;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -18,7 +19,11 @@ public class TurnManager {
 
     private Player currentPlayer;
     private final Queue<Player> turnQueue;
-    private final List<TurnManagerListener> listeners =  new ArrayList<>();
+    private final List<TurnListener> listeners = new ArrayList<>();
+
+    // Moved from Game.java
+    private static final int MAX_TURN_COST = 2;
+    private int turnCostUsed = 0;
 
     public TurnManager(List<Player> players) {
         turnQueue = new ArrayDeque<>(players);
@@ -26,23 +31,38 @@ public class TurnManager {
     }
 
     public void nextTurn() {
-        // rotate the queue to next player
         turnQueue.add(turnQueue.remove());
-
-        // set next player as current player and notify UI
         this.currentPlayer = turnQueue.peek();
+        this.turnCostUsed = 0; // Automatically reset cost on turn change!
         notifyListeners();
+    }
+
+    public boolean canExecuteAction(Action action) {
+        return turnCostUsed + action.getTurnCost() <= MAX_TURN_COST;
+    }
+
+    public boolean consumeTurnCostAndCheckEnd(Action action) {
+        turnCostUsed += action.getTurnCost();
+        return turnCostUsed >= MAX_TURN_COST;
+    }
+
+    public int getTurnCostUsed() {
+        return turnCostUsed;
+    }
+
+    public void resetTurnCost() {
+        turnCostUsed = 0;
     }
 
     public Player getCurrentPlayer() {
         return currentPlayer;
     }
 
-    public void addListener(TurnManagerListener listener) {
+    public void addListener(TurnListener listener) {
         listeners.add(listener);
     }
 
-    public void notifyListeners() {
+    private void notifyListeners() {
         listeners.forEach(l -> l.onTurnChange(currentPlayer));
     }
 }

@@ -10,7 +10,7 @@ import java.awt.*;
  * A class that represent the panel for the destination card for the player
  * @author Lim Lay Ean
  */
-public class DestinationHandPanel extends JPanel {
+public class DestinationTicketHandPanel extends JPanel {
 
     private Player player;
 
@@ -18,7 +18,7 @@ public class DestinationHandPanel extends JPanel {
      * constructor for destination hand panel
      * @param onDestinationClicked on clicked method
      */
-    public DestinationHandPanel(Runnable onDestinationClicked){
+    public DestinationTicketHandPanel(Runnable onDestinationClicked){
         this.setPreferredSize(new Dimension(280, 480));
         this.setBackground(UITheme.PANEL_BG);
         this.setBorder(UITheme.titledBorder("Destination Tickets"));

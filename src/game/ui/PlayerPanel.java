@@ -1,15 +1,17 @@
 package ui;
 
 import actors.Player;
+import listeners.PlayerListener;
+import listeners.TurnListener;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 
 
-public class PlayerPanel extends JPanel {
+public class PlayerPanel extends JPanel implements PlayerListener, TurnListener {
 
-    private List<Player> players;
+    private final List<Player> players;
     private Player currentPlayer;
 
     public PlayerPanel(List<Player> players) {
@@ -21,8 +23,8 @@ public class PlayerPanel extends JPanel {
 
     }
 
-    public void setPlayer(Player player) {
-        this.currentPlayer = player;
+    public void setCurrentPlayer(Player currentPlayer) {
+        this.currentPlayer = currentPlayer;
         repaint();
     }
 
@@ -73,5 +75,16 @@ public class PlayerPanel extends JPanel {
             // move down for next player's box
             y += (boxHeight + 10);
         }
+    }
+
+
+    @Override
+    public void onPlayerChange(Player player) {
+        repaint();
+    }
+
+    @Override
+    public void onTurnChange(Player currentPlayer) {
+        setCurrentPlayer(currentPlayer);
     }
 }
