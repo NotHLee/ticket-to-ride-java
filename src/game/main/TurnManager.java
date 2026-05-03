@@ -21,7 +21,7 @@ public class TurnManager {
     private final Queue<Player> turnQueue;
     private final List<TurnListener> listeners = new ArrayList<>();
     private int turnCostUsed = 0;
-    private static final int MAX_TURN_COST = 2;
+    private static final int MAX_COST_SINGLE_TURN = 2;
 
 
     public TurnManager(List<Player> players) {
@@ -32,17 +32,17 @@ public class TurnManager {
     public void nextTurn() {
         turnQueue.add(turnQueue.remove());
         this.currentPlayer = turnQueue.peek();
-        this.turnCostUsed = 0; // Automatically reset cost on turn change!
+        this.turnCostUsed = 0;
         notifyListeners();
     }
 
     public boolean canExecuteAction(Action action) {
-        return turnCostUsed + action.getTurnCost() <= MAX_TURN_COST;
+        return turnCostUsed + action.getTurnCost() <= MAX_COST_SINGLE_TURN;
     }
 
     public boolean consumeTurnCostAndCheckEnd(Action action) {
         turnCostUsed += action.getTurnCost();
-        return turnCostUsed >= MAX_TURN_COST;
+        return turnCostUsed >= MAX_COST_SINGLE_TURN;
     }
 
     public void resetTurnCost() {

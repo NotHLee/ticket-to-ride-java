@@ -14,7 +14,6 @@ public class DrawDestinationCardAction extends Action {
 
     private final DestinationTicketCardDeck deck;
     private final SwingChoiceHandler choiceHandler;
-    private final int turnCost;
     private final int cardsDraw;
     private final int minDraw;
     private final int maxDraw;
@@ -34,9 +33,9 @@ public class DrawDestinationCardAction extends Action {
                                      int minDraw,
                                      int maxDraw,
                                      int turnCost) {
+        super(turnCost);
         this.deck = deck;
         this.choiceHandler = choiceHandler;
-        this.turnCost = turnCost;
         this.cardsDraw = cardsDraw;
         this.minDraw = minDraw;
         this.maxDraw = maxDraw;
@@ -86,10 +85,5 @@ public class DrawDestinationCardAction extends Action {
         for (DestinationTicketCard card : drawn) {
             deck.returnToBottom(card);
         }
-    }
-
-    @Override
-    public int getTurnCost() {
-        return turnCost;
     }
 }
