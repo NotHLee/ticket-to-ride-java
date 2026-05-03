@@ -1,5 +1,6 @@
 package cards;
 
+import actors.Player;
 import board.City;
 
 /**
@@ -26,8 +27,14 @@ public class DestinationTicketCard {
     }
 
     public boolean isCompleted() {
+
         return completed;
     }
+
+    public void setCompleted(boolean isCompleted){
+        completed = isCompleted;
+    }
+
 
     // getter methods
     public int getPoints() {
