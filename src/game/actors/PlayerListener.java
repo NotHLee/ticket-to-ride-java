@@ -1,6 +1,4 @@
-package listeners;
-
-import actors.Player;
+package actors;
 
 public interface PlayerListener {
     void onPlayerChange(Player player);

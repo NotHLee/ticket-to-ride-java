@@ -1,7 +1,6 @@
 package board;
 
 import actors.Player;
-import listeners.BoardMapListener;
 
 import java.util.ArrayList;
 

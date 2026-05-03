@@ -4,9 +4,9 @@ package factory;
 import actors.Player;
 import board.BoardMap;
 import decks.*;
-import main.Game;
-import main.GameController;
-import main.TurnManager;
+import game.Game;
+import game.GameController;
+import game.TurnManager;
 import scoring.EndGameBonusStrategy;
 import ui.GameFrame;
 

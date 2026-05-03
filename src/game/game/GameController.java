@@ -1,4 +1,4 @@
-package main;
+package game;
 
 import actions.Action;
 import actors.Player;

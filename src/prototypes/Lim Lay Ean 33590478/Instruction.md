@@ -10,7 +10,7 @@
 1. Open the project in IntelliJ IDEA
 2. Go to **File → Project Structure → Artifacts**
 3. Click **+ → JAR → From modules with dependencies**
-4. Select the main class (e.g., `Game`)
+4. Select the game class (e.g., `Game`)
 5. Click **Apply** and **OK**
 6. Go to **Build → Build Artifacts → Build**
 
