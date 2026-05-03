@@ -10,12 +10,12 @@ import cards.TrainCarCard;
  *
  * @author Hao Yang
  */
-public class TrainCarCardCoordinator {
+public class TrainCarCardPool {
     private final TrainCarCardDeck trainCarCardDeck;
     private final DiscardPile discardPile;
     private final FaceUpDisplay faceUpDisplay;
 
-    public TrainCarCardCoordinator(TrainCarCardDeck trainCarCardDeck, DiscardPile discardPile, FaceUpDisplay faceUpDisplay) {
+    public TrainCarCardPool(TrainCarCardDeck trainCarCardDeck, DiscardPile discardPile, FaceUpDisplay faceUpDisplay) {
         this.trainCarCardDeck = trainCarCardDeck;
         this.discardPile = discardPile;
         this.faceUpDisplay = faceUpDisplay;

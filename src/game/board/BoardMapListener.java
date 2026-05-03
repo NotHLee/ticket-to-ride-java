@@ -1,6 +1,4 @@
-package listeners;
-
-import board.BoardMap;
+package board;
 
 public interface BoardMapListener {
     void onMapChange(BoardMap map);

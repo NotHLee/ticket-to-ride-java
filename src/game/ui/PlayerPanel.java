@@ -1,8 +1,8 @@
 package ui;
 
 import actors.Player;
-import listeners.PlayerListener;
-import listeners.TurnListener;
+import actors.PlayerListener;
+import game.TurnListener;
 
 import javax.swing.*;
 import java.awt.*;

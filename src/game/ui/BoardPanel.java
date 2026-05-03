@@ -5,7 +5,7 @@ import board.City;
 
 import board.Route;
 import enums.CardColour;
-import listeners.BoardMapListener;
+import board.BoardMapListener;
 
 import javax.swing.*;
 import java.awt.*;

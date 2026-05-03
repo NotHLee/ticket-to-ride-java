@@ -1,10 +1,9 @@
-package main;
+package game;
 
 import actions.Action;
 import actors.Player;
 import board.BoardMap;
 import decks.*;
-import listeners.TurnListener;
 import scoring.EndGameBonusStrategy;
 
 import java.util.*;
@@ -19,7 +18,7 @@ public class Game {
     private final ArrayList<Player> players;
     private final BoardMap maps;
     private final DestinationTicketCardDeck destTicketCardDeck;
-    private final TrainCarCardCoordinator trainCarCardCoordinator;
+    private final TrainCarCardPool trainCarCardPool;
     private final TurnManager turnManager;
     private final List<EndGameBonusStrategy> endGameBonusStrategies;
 
@@ -32,19 +31,19 @@ public class Game {
      * Constructor for Game
      * @param maps The map of the game
      * @param players The players of the game
-     * @param trainCarCardCoordinator coordinator for all train car cardholder
+     * @param trainCarCardPool coordinator for all train car cardholder
      * @param turnManager The turn manager
      * @param endGameBonusStrategies The end game bonus' of the game
      * @param destTicketCardDeck The destination ticket card deck of the game
      */
     public Game(BoardMap maps, ArrayList<Player> players,
-                TrainCarCardCoordinator trainCarCardCoordinator,
+                TrainCarCardPool trainCarCardPool,
                 TurnManager turnManager,
                 List<EndGameBonusStrategy> endGameBonusStrategies,
                 DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
         this.players = players;
-        this.trainCarCardCoordinator = trainCarCardCoordinator;
+        this.trainCarCardPool = trainCarCardPool;
         this.turnManager = turnManager;
         this.endGameBonusStrategies = endGameBonusStrategies;
         this.destTicketCardDeck = destTicketCardDeck;
@@ -84,7 +83,7 @@ public class Game {
      */
     public boolean isPlayerStuck(){
         if (turnManager.getTurnCostUsed() == 0) return false;
-        return !trainCarCardCoordinator.canPerformAnyCostOneDraw();
+        return !trainCarCardPool.canPerformAnyCostOneDraw();
     }
 
     /**
@@ -200,8 +199,8 @@ public class Game {
         return gameEnd;
     }
 
-    public TrainCarCardCoordinator getTrainCarCardCoordinator() {
-        return trainCarCardCoordinator;
+    public TrainCarCardPool getTrainCarCardCoordinator() {
+        return trainCarCardPool;
     }
 
     public BoardMap getMaps() {
