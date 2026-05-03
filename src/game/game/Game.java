@@ -4,7 +4,7 @@ import actions.Action;
 import actors.Player;
 import board.BoardMap;
 import decks.*;
-import scoring.EndGameBonusStrategy;
+import bonus.EndGameBonusStrategy;
 
 import java.util.*;
 
@@ -120,7 +120,7 @@ public class Game {
         Map<Player, Integer> results =  new HashMap<>();
 
         for (EndGameBonusStrategy strategy : endGameBonusStrategies) {
-            Map<Player, Integer> scores = strategy.calculateScores(players);
+            Map<Player, Integer> scores = strategy.calculateBonus(players);
 
             // merge hash maps to one
             for (Map.Entry<Player, Integer> entry : scores.entrySet()) {

@@ -1,4 +1,4 @@
-package scoring;
+package bonus;
 
 import actors.Player;
 import board.City;
@@ -18,7 +18,7 @@ public class LongestPathBonusStrategy implements EndGameBonusStrategy {
     public LongestPathBonusStrategy() {}
 
     @Override
-    public Map<Player, Integer> calculateScores(List<Player> players) {
+    public Map<Player, Integer> calculateBonus(List<Player> players) {
 
         // calculate each player's longest path length
         int maxLength = 0;

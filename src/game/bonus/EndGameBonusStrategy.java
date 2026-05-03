@@ -1,4 +1,4 @@
-package scoring;
+package bonus;
 
 import actors.Player;
 
@@ -11,5 +11,5 @@ import java.util.Map;
  * @author Hao Yang
  */
 public interface EndGameBonusStrategy {
-    Map<Player, Integer> calculateScores(List<Player> players);
+    Map<Player, Integer> calculateBonus(List<Player> players);
 }

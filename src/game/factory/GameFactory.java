@@ -7,7 +7,7 @@ import decks.*;
 import game.Game;
 import game.GameController;
 import game.TurnManager;
-import scoring.EndGameBonusStrategy;
+import bonus.EndGameBonusStrategy;
 import ui.GameFrame;
 
 import java.util.ArrayList;
