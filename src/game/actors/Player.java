@@ -24,6 +24,7 @@ public class Player {
     private final ArrayList<Route> claimedRoutes;
     private int score = 0;
     private boolean hasLongestPathBonus = false;
+    private int completedTicketCount = 0;
 
     private final ArrayList<PlayerListener> listeners = new ArrayList<>();
 
@@ -133,6 +134,9 @@ public class Player {
         for (DestinationTicketCard ticket: destinationTicketCards){
             boolean completed = canReach(ticket.getCityOne(),ticket.getCityTwo());
             ticket.setCompleted(completed);
+            if (completed) {
+                this.completedTicketCount++;
+            }
         }
         notifyListeners();
 
@@ -199,6 +203,7 @@ public class Player {
 
     public int getScore() { return score; }
 
-    public boolean getHasLongestPathBonus() { return hasLongestPathBonus; }
+    public boolean getHasLongestPathBonus() { return hasLongestPathBonus;}
 
+    public int getCompletedTicketCount() {return this.completedTicketCount;}
 }

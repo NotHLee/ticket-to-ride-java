@@ -165,10 +165,24 @@ public class Game {
             }
         }
 
-        // tie breaker - completed most destination tickets
+        // tie breaker 1 - completed most destination tickets
+        if (candidates.size() > 1){
+            int mostTickets = Integer.MIN_VALUE;
+            List<Player> filtered =  new ArrayList<>();
+            for (Player player : candidates){
+                if (player.getCompletedTicketCount() > mostTickets){
+                    mostTickets = player.getCompletedTicketCount();
+                    filtered.clear();
+                    filtered.add(player);
+                } else if (player.getCompletedTicketCount() == mostTickets){
+                    filtered.add(player);
+                }
+            }
 
+            candidates = filtered;
+        }
 
-        // tie breaker - longest path bonus
+        // tie breaker 2 - longest path bonus
         if (candidates.size() > 1){
             List<Player> filtered = new ArrayList<>();
 
