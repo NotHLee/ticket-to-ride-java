@@ -10,11 +10,11 @@ import java.util.ArrayList;
  * A class representing ui to handle choice for destination ticket card
  * @author Lim Lay Ean
  */
-public class SwingChoiceHandler {
+public class TicketChoiceHandler {
     /**
      * a constructor for swing choice handler
      */
-    public SwingChoiceHandler() {
+    public TicketChoiceHandler() {
     }
 
     /**

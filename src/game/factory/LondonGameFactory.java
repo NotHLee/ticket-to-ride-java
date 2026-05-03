@@ -12,7 +12,7 @@ import enums.TrainColour;
 import scoring.DestTicketBonusStrategy;
 import scoring.EndGameBonusStrategy;
 import scoring.LongestPathBonusStrategy;
-import ui.SwingChoiceHandler;
+import ui.TicketChoiceHandler;
 
 import java.util.*;
 
@@ -44,14 +44,14 @@ public class LondonGameFactory extends GameFactory {
      * @param destDeck destination ticket card deck
      * @param players list of players
      */
-    public void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck,List<Player> players){
+    protected void drawInitialCards(TrainCarCardDeck trainCarCardDeck, DestinationTicketCardDeck destDeck, List<Player> players){
         for (Player player : players) {
             for (int j = 0; j < INITIAL_DRAW_AMOUNT; j++) {
                 TrainCarCard card = trainCarCardDeck.drawCard();
                 player.addTrainCarCard(card);
             }
 
-            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck, new SwingChoiceHandler(), INITIAL_DEST_DRAW, INITIAL_DEST_MIN, INITIAL_DEST_MAX, 2);
+            DrawDestinationCardAction action = new DrawDestinationCardAction(destDeck, new TicketChoiceHandler(), INITIAL_DEST_DRAW, INITIAL_DEST_MIN, INITIAL_DEST_MAX, 2);
             action.execute(player);
         }
 

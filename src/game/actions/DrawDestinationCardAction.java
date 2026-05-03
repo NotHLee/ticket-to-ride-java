@@ -3,7 +3,7 @@ package actions;
 import actors.Player;
 import cards.DestinationTicketCard;
 import decks.DestinationTicketCardDeck;
-import ui.SwingChoiceHandler;
+import ui.TicketChoiceHandler;
 import java.util.ArrayList;
 
 /**
@@ -13,7 +13,7 @@ import java.util.ArrayList;
 public class DrawDestinationCardAction extends Action {
 
     private final DestinationTicketCardDeck deck;
-    private final SwingChoiceHandler choiceHandler;
+    private final TicketChoiceHandler choiceHandler;
     private final int cardsDraw;
     private final int minDraw;
     private final int maxDraw;
@@ -28,7 +28,7 @@ public class DrawDestinationCardAction extends Action {
      * @param turnCost the cost of this action
      */
     public DrawDestinationCardAction(DestinationTicketCardDeck deck,
-                                     SwingChoiceHandler choiceHandler,
+                                     TicketChoiceHandler choiceHandler,
                                      int cardsDraw,
                                      int minDraw,
                                      int maxDraw,
