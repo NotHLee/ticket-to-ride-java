@@ -40,7 +40,7 @@ public class GameFrame extends JFrame {
             controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getTrainCarCardCoordinator().getDiscardPile(), 2,game.getPlayers().size()));
         });
 
-        playerHandDisplayPanel = new PlayerHandDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new SwingChoiceHandler(),3,1,3,2)));
+        playerHandDisplayPanel = new PlayerHandDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new TicketChoiceHandler(),3,1,3,2)));
 
         playerPanel = new PlayerPanel(game.getPlayers());
 

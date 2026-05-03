@@ -37,7 +37,7 @@ public class TrainCarCardHandPanel extends JPanel {
      * method to show the cards in the ui
      * @param colour colour of the card
      * @param amount number of cards
-     * @return
+     * @return JPanel
      */
     public JPanel createColorBox(CardColour colour, int amount){
         JPanel box = new JPanel(new BorderLayout());
