@@ -48,8 +48,8 @@ public class GameFrame extends JFrame {
         deckDisplayPanel = new DeckDisplayPanel(
                 game.getTrainCarCardCoordinator().getFaceUpDisplay(),
                 game.getTrainCarCardCoordinator().getTrainCarCarDeck(),
-                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getTrainCarCardCoordinator(), cardIndex)),
-                () -> controller.execute(new DrawFromDeckAction(game.getTrainCarCardCoordinator()))
+                (cardIndex) -> controller.execute(new DrawFaceUpCardAction(game.getTrainCarCardCoordinator(), cardIndex, 1,2)),
+                () -> controller.execute(new DrawFromDeckAction(game.getTrainCarCardCoordinator(), 1))
             );
 
         this.add(boardPanel, BorderLayout.CENTER);

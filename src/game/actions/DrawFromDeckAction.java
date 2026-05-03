@@ -8,10 +8,9 @@ import decks.TrainCarCardDeck;
 public class DrawFromDeckAction extends Action {
 
     private final TrainCarCardCoordinator trainCarCardCoordinator;
-    public static final int DRAW_COST = 1;
 
-    public DrawFromDeckAction(TrainCarCardCoordinator trainCarCardCoordinator) {
-
+    public DrawFromDeckAction(TrainCarCardCoordinator trainCarCardCoordinator, int turnCost) {
+        super(turnCost);
         this.trainCarCardCoordinator = trainCarCardCoordinator;
     }
 
@@ -25,10 +24,5 @@ public class DrawFromDeckAction extends Action {
         TrainCarCard card = trainCarCardCoordinator.getTrainCarCarDeck().drawCard();
         player.addTrainCarCard(card);
         trainCarCardCoordinator.settleCards();
-    }
-
-    @Override
-    public int getTurnCost() {
-        return DRAW_COST;
     }
 }
