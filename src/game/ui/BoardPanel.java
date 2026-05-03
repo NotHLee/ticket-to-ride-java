@@ -12,7 +12,6 @@ import java.awt.*;
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 import java.util.function.Consumer;
 
 /**
@@ -21,17 +20,14 @@ import java.util.function.Consumer;
  */
 public class BoardPanel extends JPanel implements BoardMapListener {
 
-    private final ArrayList<City> cities;
-    private final ArrayList<Route> routes;
-
+    private final BoardMap map;
     /**
      * a constructor for BoardPanel
      * @param map board map
      * @param routeClickHandler on click method
      */
     public BoardPanel(BoardMap map, Consumer<Route> routeClickHandler){
-        this.cities = map.getCities();
-        this.routes = map.getRoutes();
+        this.map = map;
         setPreferredSize(new Dimension(800,400));
         setBackground(UITheme.BACKGROUND);
 
@@ -59,7 +55,7 @@ public class BoardPanel extends JPanel implements BoardMapListener {
         Route closest = null;
         double closestDistance = Double.MAX_VALUE;
 
-        for (Route route : routes) {
+        for (Route route : map.getRoutes()) {
             int x1 = route.getCity1().getX();
             int y1 = route.getCity1().getY();
             int x2 = route.getCity2().getX();
@@ -152,7 +148,7 @@ public class BoardPanel extends JPanel implements BoardMapListener {
     private void drawCities(Graphics2D g) {
         int radius = 18;
 
-        for (City city : cities) {
+        for (City city : map.getCities()) {
             int x = city.getX();
             int y = city.getY();
 
@@ -184,7 +180,7 @@ public class BoardPanel extends JPanel implements BoardMapListener {
      * @param g
      */
     private void drawRoutes(Graphics2D g){
-        for (Route route: routes){
+        for (Route route: map.getRoutes()){
             City city1 = route.getCity1();
             City city2 = route.getCity2();
             int x1 = city1.getX();
@@ -309,7 +305,7 @@ public class BoardPanel extends JPanel implements BoardMapListener {
     private int getDoubleRouteOffset(Route route){
         int count = 0;
         int index = 0;
-        for (Route r : routes) {
+        for (Route r : map.getRoutes()) {
             if (connectsSameCities(r, route)) {
                 if (r == route) {
                     index = count;
