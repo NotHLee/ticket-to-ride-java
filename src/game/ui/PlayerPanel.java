@@ -73,7 +73,7 @@ public class PlayerPanel extends JPanel implements PlayerListener, TurnListener 
             // train car count
             g2.drawString("Train Cars: " + p.getTrainCar(), textX, startY);
             // train car card count
-            g2.drawString("Train Cards: " + p.getTrainCardCardsCount(), textX, startY + lineSpacing);
+            g2.drawString("Train Cards: " + p.getTrainCarCardsCount(), textX, startY + lineSpacing);
             // destination ticket card count
             g2.drawString("Destination Cards: " + p.getDestinationTicketCards().size(),  textX, startY + lineSpacing * 2);
             // score
