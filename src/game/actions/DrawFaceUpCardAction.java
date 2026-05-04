@@ -4,6 +4,14 @@ import actors.Player;
 import cards.TrainCarCard;
 import decks.TrainCarCardPool;
 
+/**
+ * Action where the player picks one of the visible face-up train car cards.
+ * Drawing a face-up locomotive costs more turns than drawing a regular card,
+ * so the turn cost is determined at construction time based on the targeted
+ * card.
+ *
+ * @author Hao Yang
+ */
 public class DrawFaceUpCardAction extends Action {
 
     private final TrainCarCardPool trainCarCardPool;
@@ -11,7 +19,14 @@ public class DrawFaceUpCardAction extends Action {
     private final int locomotiveDrawCost;
     private final boolean targetIsLocomotive;
 
-    public DrawFaceUpCardAction(TrainCarCardPool trainCarCardPool, int cardIndex, int turnCost, int locomotiveDrawCost) {
+    /**
+     * @param trainCarCardPool pool containing the face-up display and deck
+     * @param cardIndex index of the chosen card in the face-up display
+     * @param turnCost turn cost when the chosen card is a regular train car
+     * @param locomotiveDrawCost turn cost when the chosen card is a locomotive
+     */
+    public DrawFaceUpCardAction(TrainCarCardPool trainCarCardPool, int cardIndex, int turnCost,
+            int locomotiveDrawCost) {
         super(turnCost);
         this.locomotiveDrawCost = locomotiveDrawCost;
         this.trainCarCardPool = trainCarCardPool;
@@ -21,6 +36,10 @@ public class DrawFaceUpCardAction extends Action {
         this.targetIsLocomotive = card != null && card.isLocomotive();
     }
 
+    /**
+     * @param player player executing the action
+     * @return {@code true} if the chosen index points to a non-null face-up card
+     */
     @Override
     public boolean validate(Player player) {
         TrainCarCard[] visible = trainCarCardPool.getFaceUpDisplay().getVisibleCards();
@@ -29,6 +48,12 @@ public class DrawFaceUpCardAction extends Action {
                 && visible[cardIndex] != null;
     }
 
+    /**
+     * Removes the chosen card from the face-up display, adds it to the player's
+     * hand, then asks the pool to refill and re-balance the display.
+     *
+     * @param player player drawing the card
+     */
     @Override
     public void execute(Player player) {
         TrainCarCard card = trainCarCardPool.getFaceUpDisplay().drawCard(cardIndex);
@@ -36,6 +61,10 @@ public class DrawFaceUpCardAction extends Action {
         trainCarCardPool.settleCards();
     }
 
+    /**
+     * @return the locomotive draw cost when the chosen card is a locomotive,
+     *     otherwise the regular turn cost
+     */
     @Override
     public int getTurnCost() {
         return targetIsLocomotive ? locomotiveDrawCost : super.getTurnCost();
