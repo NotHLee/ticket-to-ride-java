@@ -3,10 +3,12 @@ package decks;
 import cards.TrainCarCard;
 
 /**
- * Owns the all train car cardholders: the blind deck, the discard pile, and the
- * face-up display. Enforces the rules that link them:
- * 1, the refill cascade (Rules A + B)
- * 2. the locomotive-flush rule (Rule C)
+ * Owns all the train car card holders: the blind deck, the discard pile, and
+ * the face-up display. Enforces the rules that link them:
+ * <ol>
+ *   <li>the refill cascade (Rules A + B)</li>
+ *   <li>the locomotive-flush rule (Rule C)</li>
+ * </ol>
  *
  * @author Hao Yang
  */
@@ -15,7 +17,13 @@ public class TrainCarCardPool {
     private final DiscardPile discardPile;
     private final FaceUpDisplay faceUpDisplay;
 
-    public TrainCarCardPool(TrainCarCardDeck trainCarCardDeck, DiscardPile discardPile, FaceUpDisplay faceUpDisplay) {
+    /**
+     * @param trainCarCardDeck the blind draw deck
+     * @param discardPile the discard pile spent cards return to
+     * @param faceUpDisplay the public 5-card face-up display
+     */
+    public TrainCarCardPool(TrainCarCardDeck trainCarCardDeck, DiscardPile discardPile,
+            FaceUpDisplay faceUpDisplay) {
         this.trainCarCardDeck = trainCarCardDeck;
         this.discardPile = discardPile;
         this.faceUpDisplay = faceUpDisplay;
@@ -102,14 +110,23 @@ public class TrainCarCardPool {
         return canDrawFaceUpNonLoco || canDrawFromDeck;
     }
 
+    /**
+     * @return the blind draw deck
+     */
     public TrainCarCardDeck getTrainCarCarDeck() {
         return trainCarCardDeck;
     }
 
+    /**
+     * @return the discard pile
+     */
     public DiscardPile getDiscardPile() {
         return discardPile;
     }
 
+    /**
+     * @return the face-up display
+     */
     public FaceUpDisplay getFaceUpDisplay() {
         return faceUpDisplay;
     }

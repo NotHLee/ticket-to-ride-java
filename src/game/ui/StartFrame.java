@@ -2,21 +2,29 @@ package ui;
 
 import factory.GameFactory;
 import factory.LondonGameFactory;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.GridBagLayout;
 import java.util.ArrayList;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
 
 /**
- * A class that represent the start game frame
+ * Represents the initial startup window where the user begins the game.
+ *
+ * <p>Transitions into the main {@link GameFrame} upon pressing the start button.
+ *
  * @author Lim Lay Ean
  */
 public class StartFrame extends JFrame {
+
     /**
-     * a constructor for start frame
-     * @param playerName a list of player name
+     * Constructs the start view containing a "Start Game" trigger.
+     *
+     * @param playerName A sequence of names correlating to the target players.
      */
-    public StartFrame(ArrayList<String> playerName){
+    public StartFrame(ArrayList<String> playerName) {
 
         setTitle("Ticket To Ride");
         setSize(1100, 800);
@@ -28,23 +36,17 @@ public class StartFrame extends JFrame {
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.add(startButton);
 
-
         add(centerPanel, BorderLayout.CENTER);
-        startButton.addActionListener(e->{
+        startButton.addActionListener(e -> {
             GameFactory factory = new LondonGameFactory(playerName);
             GameFrame frame = factory.createApp();
 
             frame.setVisible(true);
             this.setVisible(false);
             this.dispose();
-
-
         });
-
-
 
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
     }
 }

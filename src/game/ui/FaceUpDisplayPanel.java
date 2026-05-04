@@ -3,11 +3,16 @@ package ui;
 import cards.TrainCarCard;
 import decks.FaceUpDisplay;
 import decks.FaceUpDisplayListener;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.GridLayout;
 import java.util.function.IntConsumer;
+import javax.swing.JPanel;
 
+/**
+ * A panel that displays the layout of the available face-up train car cards
+ * for the player to draw from.
+ *
+ * @author Hao Yang
+ */
 public class FaceUpDisplayPanel extends JPanel implements FaceUpDisplayListener {
 
     private static final int CARD_WIDTH = 130;
@@ -16,6 +21,12 @@ public class FaceUpDisplayPanel extends JPanel implements FaceUpDisplayListener 
     private final FaceUpDisplay faceUpDisplay;
     private final IntConsumer onCardClicked;
 
+    /**
+     * Constructs a panel that visualizes the face-up display cards.
+     *
+     * @param faceUpDisplay the face-up card display model this panel tracks
+     * @param onCardClicked a callback invoked with the index of the clicked card
+     */
     public FaceUpDisplayPanel(FaceUpDisplay faceUpDisplay, IntConsumer onCardClicked) {
         this.faceUpDisplay = faceUpDisplay;
         this.onCardClicked = onCardClicked;

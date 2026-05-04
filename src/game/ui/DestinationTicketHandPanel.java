@@ -2,12 +2,16 @@ package ui;
 
 import actors.Player;
 import cards.DestinationTicketCard;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import javax.swing.JButton;
+import javax.swing.JPanel;
 
 /**
- * A class that represent the panel for the destination card for the player
+ * Represents the panel displaying the destination tickets held by the player.
+ *
  * @author Lim Lay Ean
  */
 public class DestinationTicketHandPanel extends JPanel {

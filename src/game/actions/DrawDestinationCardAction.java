@@ -7,8 +7,13 @@ import ui.TicketChoiceHandler;
 import java.util.ArrayList;
 
 /**
- * An action where the player can draw destination card from the destination card deck
- * @ author Lim Lay Ean
+ * Action where the player draws destination ticket cards from the destination
+ * deck. The player draws {@code cardsDraw} cards and then chooses which to
+ * keep, subject to a minimum and maximum, with any unkept cards returned to
+ * the bottom of the deck. As a special case, if the deck has only the minimum
+ * number of cards left, the player must take all of them with no choice.
+ *
+ * @author Lim Lay Ean
  */
 public class DrawDestinationCardAction extends Action {
 
@@ -19,13 +24,13 @@ public class DrawDestinationCardAction extends Action {
     private final int maxDraw;
 
     /**
-     * Constructor for draw destination card action
      * @param deck the destination card deck
-     * @param choiceHandler the ui to handle player input
-     * @param cardsDraw cards to draw when doing this action
-     * @param minDraw minimum amount of cards the player must draw
-     * @param maxDraw the maximum amount of card the player can draw
-     * @param turnCost the cost of this action
+     * @param choiceHandler UI handler used to ask the player which drawn
+     *     tickets to keep
+     * @param cardsDraw number of cards drawn for the player to choose from
+     * @param minDraw minimum number of cards the player must keep
+     * @param maxDraw maximum number of cards the player may keep
+     * @param turnCost number of turns this action consumes
      */
     public DrawDestinationCardAction(DestinationTicketCardDeck deck,
                                      TicketChoiceHandler choiceHandler,
@@ -42,9 +47,8 @@ public class DrawDestinationCardAction extends Action {
     }
 
     /**
-     * to validate if the action can be executed
      * @param player player executing the action
-     * @return boolean
+     * @return {@code true} if the destination deck still has cards
      */
     @Override
     public boolean validate(Player player) {
@@ -52,9 +56,13 @@ public class DrawDestinationCardAction extends Action {
     }
 
     /**
-     * the method to execute the action
-     * @param player player doing the action
-     * @return int: the turn cost
+     * Draws destination tickets and gives them to the player. If the deck has
+     * only the minimum number of cards left, the player is forced to take all
+     * of them. Otherwise {@code cardsDraw} cards are drawn, the player picks
+     * between {@code minDraw} and {@code maxDraw} to keep via the choice
+     * handler, and any remaining cards are returned to the bottom of the deck.
+     *
+     * @param player player drawing the destination cards
      */
     @Override
     public void execute(Player player) {
@@ -65,17 +73,16 @@ public class DrawDestinationCardAction extends Action {
         if (deck.getAmountCards() <= minDraw){
             for (int i = 0; i<deck.getAmountCards();i++){
                 player.addDestinationCard(deck.draw());
-
             }
             return;
         }
-
 
         for (int i = 0; i < cardsDraw; i++) {
             drawn.add(deck.draw());
         }
 
-        ArrayList<DestinationTicketCard> kept = choiceHandler.chooseTickets(drawn, minDraw,maxDraw,player);
+        ArrayList<DestinationTicketCard> kept =
+                choiceHandler.chooseTickets(drawn, minDraw, maxDraw, player);
 
         for (DestinationTicketCard card : kept) {
             player.addDestinationCard(card);

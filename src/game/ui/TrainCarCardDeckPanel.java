@@ -2,14 +2,24 @@ package ui;
 
 import decks.TrainCarCardDeck;
 import decks.TrainCarDeckListener;
+import javax.swing.JPanel;
 
-import javax.swing.*;
-
+/**
+ * A panel that displays the train car card deck.
+ *
+ * @author Hao Yang
+ */
 public class TrainCarCardDeckPanel extends JPanel implements TrainCarDeckListener {
 
     private final TrainCarCardDeck deck;
     private final Runnable onDeckClicked;
 
+    /**
+     * Constructs a new TrainCarCardDeckPanel.
+     *
+     * @param deck the train car card deck to display
+     * @param onDeckClicked the action to perform when the deck is clicked
+     */
     public TrainCarCardDeckPanel(TrainCarCardDeck deck, Runnable onDeckClicked) {
         this.deck = deck;
         this.onDeckClicked = onDeckClicked;
@@ -25,6 +35,11 @@ public class TrainCarCardDeckPanel extends JPanel implements TrainCarDeckListene
         repaint();
     }
 
+    /**
+     * Called when the deck changes, prompting UI rebuild.
+     *
+     * @param deck the deck that changed
+     */
     @Override
     public void onDeckChange(TrainCarCardDeck deck) {
         rebuild();

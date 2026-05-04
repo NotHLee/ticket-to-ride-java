@@ -3,12 +3,18 @@ package ui;
 import actors.Player;
 import actors.PlayerListener;
 import game.TurnListener;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Component;
+import java.awt.Dimension;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 /**
- * A class that represents tha card display panel on the right side of the screen
+ * A panel that represents the card display on the right side of the screen,
+ * visualizing the player's held cards and destination tickets.
+ *
  * @author Lim Lay Ean
  */
 public class PlayerHandDisplayPanel extends JPanel implements PlayerListener, TurnListener {
@@ -17,8 +23,9 @@ public class PlayerHandDisplayPanel extends JPanel implements PlayerListener, Tu
     private final TrainCarCardHandPanel trainCarCardHandPanel;
 
     /**
-     * A constructor for CardDisplayPanel
-     * @param onDestinationClicked on click method
+     * Constructs a panel that displays the active player's hand of cards.
+     *
+     * @param onDestinationClicked a runnable to execute when a destination card is clicked
      */
     public PlayerHandDisplayPanel(Runnable onDestinationClicked) {
         this.setPreferredSize(new Dimension(300, 700));
@@ -44,6 +51,11 @@ public class PlayerHandDisplayPanel extends JPanel implements PlayerListener, Tu
         this.add(destinationTicketHandPanel);
     }
 
+    /**
+     * Updates the hand display panels with the provided active player's state.
+     *
+     * @param player the player whose hand is to be displayed
+     */
     public void setPlayer(Player player) {
         trainCarCardHandPanel.setPlayer(player);
         destinationTicketHandPanel.setPlayer(player);

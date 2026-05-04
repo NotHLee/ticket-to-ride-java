@@ -1,6 +1,11 @@
 package actors;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import board.City;
 import board.Route;
@@ -10,7 +15,15 @@ import enums.CardColour;
 import enums.TrainColour;
 
 /**
- * A class that represent the player
+ * Represents a player in the game. A player owns a hand of train car cards
+ * (bucketed by colour for quick lookup), a list of destination tickets, and a
+ * set of routes they have claimed on the board. The player also tracks their
+ * remaining train car pieces, current score, and bonus state (longest path,
+ * completed tickets).
+ *
+ * <p>State changes that are visible to the UI fire {@link PlayerListener}
+ * notifications via {@link #notifyListeners()}.
+ *
  * @author Lim Lay Ean
  */
 public class Player {
@@ -28,12 +41,11 @@ public class Player {
     private final ArrayList<PlayerListener> listeners = new ArrayList<>();
 
     /**
-     * constructor for player class
      * @param name name of the player
-     * @param trainColor the colour of the players train
-     * @param trainCar the number of train car the player have
+     * @param trainColor the colour of the player's train pieces
+     * @param trainCar starting number of train car pieces
      */
-    public Player(String name, TrainColour trainColor, int trainCar){
+    public Player(String name, TrainColour trainColor, int trainCar) {
         this.name = name;
         this.trainColour = trainColor;
         this.destinationTicketCards = new ArrayList<>();
@@ -43,30 +55,37 @@ public class Player {
     }
 
     /**
-     * a method to add players listener
-     * @param listener
+     * Registers a listener to be notified when this player's state changes.
+     *
+     * @param listener listener to register
      */
-    public void addListener(PlayerListener listener){
+    public void addListener(PlayerListener listener) {
         listeners.add(listener);
     }
 
     /**
-     * a method to notify all the listener to update the ui
+     * Notifies all registered listeners that this player's state has changed.
      */
-    private void notifyListeners(){
+    private void notifyListeners() {
         listeners.forEach(l -> l.onPlayerChange(this));
     }
 
-    public void addScore(int score){
+    /**
+     * Adds points to the player's score.
+     *
+     * @param score points to add
+     */
+    public void addScore(int score) {
         this.score += score;
         notifyListeners();
     }
 
     /**
-     * a method to add train car cards
-     * @param card card that need to be added into players inventory
+     * Adds a train car card to the player's hand, bucketed by its colour.
+     *
+     * @param card card to add to the player's inventory
      */
-    public void addTrainCarCard(TrainCarCard card){
+    public void addTrainCarCard(TrainCarCard card) {
         List<TrainCarCard> trainList = trainCarCards.getOrDefault(card.getColour(), new ArrayList<>());
         trainList.add(card);
         trainCarCards.put(card.getColour(), trainList);
@@ -74,31 +93,33 @@ public class Player {
     }
 
     /**
-     * a method to decrement players train car  amount as it has been used
-     * @param amount the amount of train cars that has been used
+     * Decrements the player's remaining train car pieces by the given amount.
+     *
+     * @param amount number of train car pieces consumed
      */
-    public void usedTrainCar(int amount){
-        if (amount <= 0) {
-            return;
-        }
-        this.trainCar = Math.max(0, this.trainCar - amount);
+    public void usedTrainCar(int amount) {
+        this.trainCar -= amount;
         notifyListeners();
     }
 
     /**
-     * a method to remove train car cards by colour
-     * @param color colour that want to be removed
-     * @param amount the amount of cards that want to be removed
-     * @return a list of remove cards
+     * Removes up to {@code amount} train car cards of the given colour from the
+     * player's hand. The colour bucket is deleted from the map once empty.
+     *
+     * @param color colour of cards to remove
+     * @param amount number of cards to remove
+     * @return the cards that were removed (caller is responsible for disposing
+     *     of them, typically into the discard pile)
      */
-    public List<TrainCarCard> removeTrainCarCardByColour(CardColour color, int amount){
+    public List<TrainCarCard> removeTrainCarCardByColour(CardColour color, int amount) {
         List<TrainCarCard> trainList = trainCarCards.getOrDefault(color, new ArrayList<>());
         List<TrainCarCard> removeList = new ArrayList<>();
-        int removeCount = Math.min(amount, trainList.size());
-        for (int i = 0; i < removeCount; i++){
-            removeList.add(trainList.removeFirst());
+        if (!trainList.isEmpty()) {
+            for (int i = 0; i < amount; i++) {
+                removeList.add(trainList.removeFirst());
+            }
         }
-        if (trainList.isEmpty()){
+        if (trainList.isEmpty()) {
             trainCarCards.remove(color);
         }
         notifyListeners();
@@ -106,38 +127,54 @@ public class Player {
     }
 
     /**
-     * add destination card to players inventory
-     * @param card destination ticket card
+     * Adds a destination ticket card to the player's inventory.
+     *
+     * @param card destination ticket card to add
      */
-    public void addDestinationCard(DestinationTicketCard card){
-
+    public void addDestinationCard(DestinationTicketCard card) {
         destinationTicketCards.add(card);
         notifyListeners();
     }
 
     /**
-     * add claim routes
-     * @param route route that has been claimed by the player
+     * Records a route as claimed by this player. Used by the routing graph
+     * when checking destination ticket completion.
+     *
+     * @param route route just claimed by the player
      */
-    public void addClaimRoute(Route route){
+    public void addClaimRoute(Route route) {
         claimedRoutes.add(route);
-        notifyListeners();
     }
 
-    public void setHasLongestPathBonus(){
+    /**
+     * Marks this player as the holder of the longest-path bonus.
+     */
+    public void setHasLongestPathBonus() {
         this.hasLongestPathBonus = true;
-      
     }
 
-    public boolean canReach(City start, City end){
+    /**
+     * Returns whether the player has a connected path between the two cities
+     * using only routes they have claimed.
+     *
+     * @param start starting city
+     * @param end destination city
+     * @return {@code true} if the player's claimed routes form a path from
+     *     {@code start} to {@code end}
+     */
+    public boolean canReach(City start, City end) {
         Set<City> visited = new HashSet<>();
-
-        return findTargetCity(start,end,visited);
+        return findTargetCity(start, end, visited);
     }
 
-    public void updateTicketCompleted(){
-        this.completedTicketCount = 0;
-        for (DestinationTicketCard ticket: destinationTicketCards){
+    /**
+     * Re-evaluates every destination ticket the player holds, marking each as
+     * completed or not based on the player's currently claimed routes, and
+     * updates {@code completedTicketCount} accordingly.
+     */
+    public void updateTicketCompleted() {
+
+        for (DestinationTicketCard ticket : destinationTicketCards) {
             boolean completed = canReach(ticket.getCityOne(), ticket.getCityTwo());
             ticket.setCompleted(completed);
             if (completed) {
@@ -147,24 +184,31 @@ public class Player {
         notifyListeners();
     }
 
-    private boolean findTargetCity(City current, City target, Set<City> visited){
-
-        if (current.equals(target)) return true;
+    /**
+     * Recursive DFS over the player's claimed routes to determine whether
+     * {@code target} is reachable from {@code current}. Each claimed route is
+     * treated as an undirected edge between its two cities.
+     *
+     * @param current city the search is currently at
+     * @param target city we are trying to reach
+     * @param visited cities already explored on this search (mutated)
+     * @return {@code true} if a path exists from {@code current} to
+     *     {@code target} using only this player's claimed routes
+     */
+    private boolean findTargetCity(City current, City target, Set<City> visited) {
+        if (current.equals(target)) {
+            return true;
+        }
         visited.add(current);
-        // loop through all players claimed route
-        for (Route r: claimedRoutes){
+        for (Route r : claimedRoutes) {
             City next = null;
-            // check to see if the route contains the current city we on
-            if (r.getCity1().equals(current)){
+            if (r.getCity1().equals(current)) {
                 next = r.getCity2();
-
-            }else if (r.getCity2().equals(current)){
+            } else if (r.getCity2().equals(current)) {
                 next = r.getCity1();
             }
-            // if next city is not null and has not been visited then we will do a recursive call until we found the
-            // target city
-            if (next != null && !visited.contains(next)){
-                if(findTargetCity(next,target,visited)){
+            if (next != null && !visited.contains(next)) {
+                if (findTargetCity(next, target, visited)) {
                     return true;
                 }
             }
@@ -172,43 +216,49 @@ public class Player {
         return false;
     }
 
-
-
-
     // getters
-    public String getName(){
+
+    public String getName() {
         return name;
     }
 
-    public TrainColour getTrainColour(){
+    public TrainColour getTrainColour() {
         return trainColour;
     }
 
-    public int getTrainCar(){ return trainCar; }
+    public int getTrainCar() {
+        return trainCar;
+    }
 
-    public ArrayList<DestinationTicketCard> getDestinationTicketCards(){
+    public ArrayList<DestinationTicketCard> getDestinationTicketCards() {
         return destinationTicketCards;
     }
 
-    public Map<CardColour,List<TrainCarCard>> getTrainCarCards(){
+    public Map<CardColour, List<TrainCarCard>> getTrainCarCards() {
         return trainCarCards;
     }
 
-    public int getTrainCardCardsCount(){
+    public int getTrainCarCardsCount() {
         int totalCards = 0;
-        for (List<TrainCarCard> cards : trainCarCards.values()){
+        for (List<TrainCarCard> cards : trainCarCards.values()) {
             totalCards += cards.size();
         }
         return totalCards;
     }
 
-    public ArrayList<Route> getClaimedRoutes(){
+    public ArrayList<Route> getClaimedRoutes() {
         return claimedRoutes;
     }
 
-    public int getScore() { return score; }
+    public int getScore() {
+        return score;
+    }
 
-    public boolean getHasLongestPathBonus() { return hasLongestPathBonus;}
+    public boolean getHasLongestPathBonus() {
+        return hasLongestPathBonus;
+    }
 
-    public int getCompletedTicketCount() {return this.completedTicketCount;}
+    public int getCompletedTicketCount() {
+        return this.completedTicketCount;
+    }
 }
