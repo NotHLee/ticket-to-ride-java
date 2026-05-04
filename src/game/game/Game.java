@@ -3,14 +3,22 @@ package game;
 import actions.Action;
 import actors.Player;
 import board.BoardMap;
-import decks.*;
 import bonus.EndGameBonusStrategy;
-
-import java.util.*;
+import decks.DestinationTicketCardDeck;
+import decks.TrainCarCardPool;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
- * A class that represents the Game
- * @author Lee Hao Yang, Look Wing Yan
+ * Represents the main state of the Ticket to Ride game.
+ *
+ * <p>This class manages the core game components, turn changes, action validation, and checking
+ * end-game conditions to calculate final scores and determine the winner(s).
+ *
+ * @author Lim Lay Ean, Look Wing Yan
  */
 public class Game {
 
@@ -28,13 +36,14 @@ public class Game {
     private boolean gameEnd = false;
 
     /**
-     * Constructor for Game
-     * @param maps The map of the game
-     * @param players The players of the game
-     * @param trainCarCardPool coordinator for all train car cardholder
-     * @param turnManager The turn manager
-     * @param endGameBonusStrategies The end game bonus' of the game
-     * @param destTicketCardDeck The destination ticket card deck of the game
+     * Constructs the main Game instance.
+     *
+     * @param maps The board map containing routes and cities.
+     * @param players The list of players playing the game.
+     * @param trainCarCardPool The manager for all train car card sources (deck, face up, discard).
+     * @param turnManager The manager responsible for rotating turns.
+     * @param endGameBonusStrategies The strategies used to calculate extra points at game end.
+     * @param destTicketCardDeck The deck for drawing destination tickets.
      */
     public Game(BoardMap maps, ArrayList<Player> players,
                 TrainCarCardPool trainCarCardPool,
@@ -47,82 +56,114 @@ public class Game {
         this.turnManager = turnManager;
         this.endGameBonusStrategies = endGameBonusStrategies;
         this.destTicketCardDeck = destTicketCardDeck;
-
     }
 
     /**
-     * A method that makes the game move on to the next turn
+     * Advances the game to the next player's turn.
      */
-    public void nextTurn(){
+    public void nextTurn() {
         turnManager.nextTurn();
     }
 
     /**
-     * A method that checks whether the action can be executed
-     * @param action The action to be checked
-     * @return boolean Result of whether the action can be executed
+     * Checks whether a specific action can be executed in the current turn.
+     *
+     * @param action The action to check.
+     * @return true if the action meets the turn cost requirements, false otherwise.
      */
-    public boolean canExecuteAction(Action action){
+    public boolean canExecuteAction(Action action) {
         return turnManager.canExecuteAction(action);
     }
 
     /**
-     * A method that checks whether the game turn has ended after an action was executed
-     * @param action The action executed
-     * @return boolean Result of whether the game turn has ended
+     * Consumes the necessary turn cost for the executed action and checks if the turn ends.
+     *
+     * @param action The action that was executed.
+     * @return true if the player's turn is now over, false otherwise.
      */
-    public boolean checkTurnEnd(Action action){
+    public boolean checkTurnEnd(Action action) {
         return turnManager.consumeTurnCostAndCheckEnd(action);
     }
 
     /**
-     * Detect a draw soft-lock: player has spent some turn cost but no cost-1 draw action is available.
-     * At turnCostUsed == 0 the player still has cost-2 options (claim route, destination draw, face-up locomotive), so there's no soft-lock to force-end.
-     * At turnCostUsed >= 1 the only legal action types are cost-1 draws (face-up non-locomotive, blind deck).
-     * If both are impossible, the player is stuck and the turn must end.
+     * Detects a draw soft-lock during a player's turn.
+     *
+     * <p>A soft-lock occurs if a player has spent some turn cost (e.g., drawing one card) but no 
+     * valid cost-1 draw actions remain available in the train car card pool.
+     *
+     * @return true if the player is stuck and their turn must end forcibly, false otherwise.
      */
-    public boolean isPlayerStuck(){
-        if (turnManager.getTurnCostUsed() == 0) return false;
+    public boolean isPlayerStuck() {
+        if (turnManager.getTurnCostUsed() == 0) {
+            return false;
+        }
         return !trainCarCardPool.canPerformAnyCostOneDraw();
     }
 
     /**
-     * A method that checks whether it is the final round of the game
-     * @param player The current player
+     * Checks whether the current game state triggers the final round condition.
+     *
+     * <p>The final round is triggered when a player's remaining train cars fall to 2 or fewer.
+     *
+     * @param player The current player who recently finished an action.
      */
-    public void checkFinalRound(Player player){
-        if (!finalRound && player.getTrainCar() <= 2){
+    public void checkFinalRound(Player player) {
+        if (!finalRound && player.getTrainCar() <= 2) {
             finalRound = true;
             finalTurns = players.size();
         }
     }
 
+    /**
+     * Registers a listener to monitor turn changes.
+     *
+     * @param listener The listener to add.
+     */
     public void addTurnListener(TurnListener listener) {
         turnManager.addListener(listener);
     }
 
-    public void resetTurnCost(){
+    /**
+     * Resets the accumulated turn cost used in the current turn back to zero.
+     */
+    public void resetTurnCost() {
         turnManager.resetTurnCost();
     }
 
-    public boolean isFinalRoundOver(){
+    /**
+     * Determines whether the final round itself has entirely concluded.
+     *
+     * @return true if all final turns have been exhausted, false otherwise.
+     */
+    public boolean isFinalRoundOver() {
         return finalRound && finalTurns < 0;
     }
 
+    /**
+     * Decrements the remaining final turn count if the game is in the final round.
+     */
     public void advanceFinalTurn() {
         if (isFinalRound()) {
             finalTurns--;
         }
     }
 
-    public List<Player> endGame(){
+    /**
+     * Formally ends the game, applying all bonus strategies and finding the winner(s).
+     *
+     * @return A list of players who have tied for the win, or a single winner.
+     */
+    public List<Player> endGame() {
         calculateFinalScore();
         gameEnd = true;
         return findWinners();
     }
 
-    private void calculateFinalScore(){
-        Map<Player, Integer> results =  new HashMap<>();
+    /**
+     * Computes the final scores by executing all end-game bonus strategies.
+     */
+    private void calculateFinalScore() {
+        Map<Player, Integer> results = new HashMap<>();
 
         for (EndGameBonusStrategy strategy : endGameBonusStrategies) {
             Map<Player, Integer> scores = strategy.calculateBonus(players);
@@ -139,32 +180,37 @@ public class Game {
         }
     }
 
-    private List<Player> findWinners(){
+    /**
+     * Finds the winner(s) of the game according to score and tie-breaker rules.
+     *
+     * @return A list of the winning player(s).
+     */
+    private List<Player> findWinners() {
 
         // highest score
         int highestScore = Integer.MIN_VALUE;
         List<Player> candidates = new ArrayList<>();
 
-        for (Player player : players){
-            if (player.getScore() > highestScore){
+        for (Player player : players) {
+            if (player.getScore() > highestScore) {
                 highestScore = player.getScore();
                 candidates.clear();
                 candidates.add(player);
-            } else if (player.getScore() == highestScore){
+            } else if (player.getScore() == highestScore) {
                 candidates.add(player);
             }
         }
 
         // tie breaker 1 - completed most destination tickets
-        if (candidates.size() > 1){
+        if (candidates.size() > 1) {
             int mostTickets = Integer.MIN_VALUE;
-            List<Player> filtered =  new ArrayList<>();
-            for (Player player : candidates){
-                if (player.getCompletedTicketCount() > mostTickets){
+            List<Player> filtered = new ArrayList<>();
+            for (Player player : candidates) {
+                if (player.getCompletedTicketCount() > mostTickets) {
                     mostTickets = player.getCompletedTicketCount();
                     filtered.clear();
                     filtered.add(player);
-                } else if (player.getCompletedTicketCount() == mostTickets){
+                } else if (player.getCompletedTicketCount() == mostTickets) {
                     filtered.add(player);
                 }
             }
@@ -173,29 +219,30 @@ public class Game {
         }
 
         // tie breaker 2 - longest path bonus
-        if (candidates.size() > 1){
+        if (candidates.size() > 1) {
             List<Player> filtered = new ArrayList<>();
 
-            for (Player player : candidates){
-                if (player.getHasLongestPathBonus()){
+            for (Player player : candidates) {
+                if (player.getHasLongestPathBonus()) {
                     filtered.add(player);
                 }
             }
 
-            if (!filtered.isEmpty()){
+            if (!filtered.isEmpty()) {
                 candidates = filtered;
             }
         }
         return candidates;
     }
 
-    // getters
-
+    /**
+     * Getters
+     */
     public boolean isFinalRound() {
         return finalRound;
     }
 
-    public boolean isGameEnd(){
+    public boolean isGameEnd() {
         return gameEnd;
     }
 
