@@ -3,6 +3,7 @@ package decks;
 import cards.DestinationTicketCard;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * Deck of destination ticket cards. Cards are drawn from the top (index 0) and
@@ -19,10 +20,15 @@ public class DestinationTicketCardDeck {
      * @param tickets the initial (typically pre-shuffled) list of destination
      *     ticket cards
      */
-    public DestinationTicketCardDeck(ArrayList<DestinationTicketCard> tickets) {
+    public DestinationTicketCardDeck(ArrayList<DestinationTicketCard> tickets){
+
         this.tickets = tickets;
+        shuffle();
     }
 
+    private void shuffle(){
+        Collections.shuffle(tickets);
+    }
     /**
      * Draws the top destination ticket card from the deck.
      *

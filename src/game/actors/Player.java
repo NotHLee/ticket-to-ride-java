@@ -173,6 +173,7 @@ public class Player {
      * updates {@code completedTicketCount} accordingly.
      */
     public void updateTicketCompleted() {
+
         for (DestinationTicketCard ticket : destinationTicketCards) {
             boolean completed = canReach(ticket.getCityOne(), ticket.getCityTwo());
             ticket.setCompleted(completed);

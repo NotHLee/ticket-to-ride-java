@@ -6,7 +6,7 @@ import enums.CardColour;
 import java.util.Map;
 
 /**
- * An abstract class to represent a route
+ * Abstract base class representing a route between two cities.
  */
 public abstract class Route {
 
@@ -45,13 +45,12 @@ public abstract class Route {
         if (!getConnection().canBeClaimBy(player,playerCount)) return false;
 
 
-        // check if the player have enough cards go through car to spend
+        // Check if the player has the correct number of cards to spend.
         int totalCards = 0;
         for (int count: cardToSpend.values()){
             totalCards += count;
         }
         return totalCards == getLength();
-
     }
 
 

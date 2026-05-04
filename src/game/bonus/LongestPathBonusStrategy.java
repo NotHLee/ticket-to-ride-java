@@ -8,40 +8,43 @@ import java.util.*;
 
 /**
  * Awards bonus points to the player with the longest continuous path of claimed routes.
+ * If multiple players tie for longest path, they all receive the bonus.
  *
  * @author Hao Yang
  */
 public class LongestPathBonusStrategy implements EndGameBonusStrategy {
 
-    private final static int LONGEST_PATH_BONUS = 10;
+    private static final int LONGEST_PATH_BONUS = 10;
 
-    public LongestPathBonusStrategy() {}
+    public LongestPathBonusStrategy() {
+    }
 
+    /**
+     * Calculates longest-path bonus points for the players.
+     *
+     * @param players the players to score
+     * @return map of players to their longest path bonus points
+     */
     @Override
     public Map<Player, Integer> calculateBonus(List<Player> players) {
-
-        // calculate each player's longest path length
         int maxLength = 0;
-
-        List<Player> winners = new ArrayList<>(); // winner list
+        List<Player> winners = new ArrayList<>();
 
         for (Player player : players) {
-            int length = findLongestPath(player.getClaimedRoutes()); // find longest path length of each player
+            int length = findLongestPath(player.getClaimedRoutes());
 
             if (length > maxLength) {
                 maxLength = length;
                 winners.clear();
                 winners.add(player);
-
-            } else if (length == maxLength) { // players have same longest path length
+            } else if (length == maxLength) {
                 winners.add(player);
             }
         }
 
         Map<Player, Integer> result = new HashMap<>();
 
-        // give winners (players with longest path) the longest path bonus
-        for  (Player player : winners) {
+        for (Player player : winners) {
             result.put(player, LONGEST_PATH_BONUS);
             player.setHasLongestPathBonus();
         }
@@ -49,10 +52,14 @@ public class LongestPathBonusStrategy implements EndGameBonusStrategy {
         return result;
     }
 
-
+    /**
+     * Finds the longest continuous path length from the given routes.
+     *
+     * @param routes the claimed routes for a player
+     * @return the maximum path length
+     */
     private int findLongestPath(List<Route> routes) {
         int maxLength = 0;
-
         Set<City> cities = new HashSet<>();
 
         for (Route route : routes) {
@@ -67,8 +74,15 @@ public class LongestPathBonusStrategy implements EndGameBonusStrategy {
         return maxLength;
     }
 
-    private int dfs (City currentCity, List<Route> routes, Set<Route> visitedRoutes) {
-
+    /**
+     * Depth-first search that computes the longest path from the current city.
+     *
+     * @param currentCity   current endpoint city
+     * @param routes        available routes
+     * @param visitedRoutes routes already traversed
+     * @return longest path length from current city
+     */
+    private int dfs(City currentCity, List<Route> routes, Set<Route> visitedRoutes) {
         int maxLength = 0;
 
          for (Route route : routes) {
@@ -94,7 +108,6 @@ public class LongestPathBonusStrategy implements EndGameBonusStrategy {
 
          }
 
-         return maxLength;
+        return maxLength;
     }
-
 }

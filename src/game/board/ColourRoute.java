@@ -6,11 +6,11 @@ import enums.CardColour;
 import java.util.Map;
 
 /**
+ * Represents a coloured route that must be claimed with cards matching the route colour.
  *
- * A class that represent a coloured route
- * @author  Lim Lay Ean
+ * @author Lim Lay Ean
  */
-public class ColourRoute extends Route{
+public class ColourRoute extends Route {
 
     /**
      * a colour route constructor
@@ -32,17 +32,16 @@ public class ColourRoute extends Route{
      * @return boolean
      */
     @Override
-    public boolean canClaim(Player player, Map<CardColour,Integer> cardToSpend, int playerCount) {
+    public boolean canClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
+        // Check if common validation passes.
+        if (!super.canClaim(player, cardToSpend, playerCount)) {
+            return false;
+        }
 
-        if (!super.canClaim(player,cardToSpend, playerCount))return false;
-
-        int owned = cardToSpend.getOrDefault(getColour(),0);
-        int wild = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE,0);
-
+        int owned = cardToSpend.getOrDefault(getColour(), 0);
+        int wild = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE, 0);
         int cardClaim = owned + wild;
         return cardClaim == getLength();
-
-
     }
 
 

@@ -1,7 +1,8 @@
 package board;
 
 /**
- * A class that represent a city
+ * Represents a city on the game board.
+ *
  * @author Lim Lay Ean
  */
 public class City {
@@ -10,14 +11,14 @@ public class City {
     private int yCoordinate;
 
     /**
-     * constructor for city
-     * @param xCoordinate x coordinate of the city
-     * @param yCoordinate y coordinate of the city
-     * @param name name of the city
-     */
-    public City(int xCoordinate,int yCoordinate,  String name) {
+* Constructs a city.
+ *
+ * @param xCoordinate x coordinate of the city
+ * @param yCoordinate y coordinate of the city
+ * @param name        name of the city
+ */
+    public City(int xCoordinate, int yCoordinate, String name) {
         this.xCoordinate = xCoordinate;
-
         this.yCoordinate = yCoordinate;
         this.name = name;
     }

@@ -1,7 +1,8 @@
 package board;
 
 /**
- * A class for route scores
+ * Utility class for computing the score value of a route.
+ *
  * @author Look Wing Yan
  */
 
@@ -10,11 +11,14 @@ public class RouteScore {
     /**
      * Constructor of RouteScore
      */
-    private RouteScore(){};
+    private RouteScore() {
+    }
+
     /**
-     * Static method which returns the route's score based on its length
-     * @param route The route that we require the score of
-     * @return int The route's score
+     * Static method which returns the route's score based on its length.
+     *
+     * @param route the route for which to calculate the score
+     * @return int the route's score
      */
     public static int getRouteScore(Route route) {
         return switch (route.getLength()){
