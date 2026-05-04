@@ -1,7 +1,12 @@
 package enums;
 
-import java.awt.*;
+import java.awt.Color;
 
+/**
+ * Represents the available colours for train car cards and routes in the game.
+ *
+ * <p>Each colour maps to a specific {@link java.awt.Color} instance for rendering in the UI.
+ */
 public enum CardColour {
     BLUE(new Color(30, 80, 200)),
     GREEN(new Color(30, 150, 30)),
@@ -14,10 +19,20 @@ public enum CardColour {
 
     private final Color color;
 
+    /**
+     * Constructs a CardColour.
+     *
+     * @param color The AWT Color representation of the card colour.
+     */
     CardColour(Color color) {
         this.color = color;
     }
 
+    /**
+     * Retrieves the visual AWT Color associated with this card colour.
+     *
+     * @return The corresponding {@link java.awt.Color} object.
+     */
     public Color getColor() {
         return color;
     }

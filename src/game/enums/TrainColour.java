@@ -1,12 +1,12 @@
 package enums;
 
-import java.awt.*;
+import java.awt.Color;
 
 /**
- * An enum class which represents all the train car colours
+ * Represents the available colours for player train car pieces on the board.
+ *
  * @author Look Wing Yan
  */
-
 public enum TrainColour {
     RED(new Color(200, 30, 30)),
     BLUE(new Color(30, 80, 200)),
@@ -16,16 +16,18 @@ public enum TrainColour {
     private final Color color;
 
     /**
-     * Constructor of TrainColour
-     * @param color The train car colour that we require the color of
+     * Constructs a TrainColour.
+     *
+     * @param color The AWT Color representation of the train piece.
      */
     TrainColour(Color color) {
         this.color = color;
     }
 
     /**
-     * A method that returns the color of a train car colour
-     * @return Color The train car colour's color
+     * Retrieves the visual AWT Color associated with this train piece colour.
+     *
+     * @return The corresponding {@link java.awt.Color} object.
      */
     public Color getColor() {
         return color;
