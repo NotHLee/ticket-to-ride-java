@@ -63,7 +63,7 @@ public class DrawDestinationCardAction extends Action {
 
         // if only left minimum amount of cards then the player have to take all cannot choose
         if (deck.getAmountCards() <= minDraw){
-            for (int i = 0; i<minDraw;i++){
+            for (int i = 0; i<deck.getAmountCards();i++){
                 player.addDestinationCard(deck.draw());
 
             }

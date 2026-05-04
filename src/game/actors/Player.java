@@ -58,7 +58,8 @@ public class Player {
     }
 
     public void addScore(int score){
-        this.score+= score;
+        this.score += score;
+        notifyListeners();
     }
 
     /**
@@ -66,11 +67,10 @@ public class Player {
      * @param card card that need to be added into players inventory
      */
     public void addTrainCarCard(TrainCarCard card){
-        List<TrainCarCard> trainList = trainCarCards.getOrDefault(card.getColour(),new ArrayList<>());
+        List<TrainCarCard> trainList = trainCarCards.getOrDefault(card.getColour(), new ArrayList<>());
         trainList.add(card);
-        trainCarCards.put(card.getColour(),trainList);
+        trainCarCards.put(card.getColour(), trainList);
         notifyListeners();
-
     }
 
     /**
@@ -78,7 +78,11 @@ public class Player {
      * @param amount the amount of train cars that has been used
      */
     public void usedTrainCar(int amount){
-        this.trainCar-=amount;
+        if (amount <= 0) {
+            return;
+        }
+        this.trainCar = Math.max(0, this.trainCar - amount);
+        notifyListeners();
     }
 
     /**
@@ -88,17 +92,16 @@ public class Player {
      * @return a list of remove cards
      */
     public List<TrainCarCard> removeTrainCarCardByColour(CardColour color, int amount){
-        List<TrainCarCard> trainList = trainCarCards.getOrDefault(color,new ArrayList<>());
+        List<TrainCarCard> trainList = trainCarCards.getOrDefault(color, new ArrayList<>());
         List<TrainCarCard> removeList = new ArrayList<>();
-        if (!trainList.isEmpty()){
-            for (int i=0; i<amount;i++){
-                removeList.add(trainList.removeFirst());
-            }
+        int removeCount = Math.min(amount, trainList.size());
+        for (int i = 0; i < removeCount; i++){
+            removeList.add(trainList.removeFirst());
         }
-        if(trainList.isEmpty()){
+        if (trainList.isEmpty()){
             trainCarCards.remove(color);
         }
-
+        notifyListeners();
         return removeList;
     }
 
@@ -118,11 +121,14 @@ public class Player {
      */
     public void addClaimRoute(Route route){
         claimedRoutes.add(route);
+        notifyListeners();
     }
 
     public void setHasLongestPathBonus(){
         this.hasLongestPathBonus = true;
+      
     }
+
     public boolean canReach(City start, City end){
         Set<City> visited = new HashSet<>();
 
@@ -130,15 +136,15 @@ public class Player {
     }
 
     public void updateTicketCompleted(){
+        this.completedTicketCount = 0;
         for (DestinationTicketCard ticket: destinationTicketCards){
-            boolean completed = canReach(ticket.getCityOne(),ticket.getCityTwo());
+            boolean completed = canReach(ticket.getCityOne(), ticket.getCityTwo());
             ticket.setCompleted(completed);
             if (completed) {
                 this.completedTicketCount++;
             }
         }
         notifyListeners();
-
     }
 
     private boolean findTargetCity(City current, City target, Set<City> visited){

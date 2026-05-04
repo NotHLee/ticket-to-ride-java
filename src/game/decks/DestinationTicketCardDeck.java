@@ -18,9 +18,14 @@ public class DestinationTicketCardDeck {
      * @param tickets a list of destination ticket card
      */
     public DestinationTicketCardDeck(ArrayList<DestinationTicketCard> tickets){
+
         this.tickets = tickets;
+        shuffle();
     }
 
+    private void shuffle(){
+        Collections.shuffle(tickets);
+    }
     /**
      * a draw method to draw a destination card from the deck
      * @return destination ticket card
