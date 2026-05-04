@@ -2,27 +2,34 @@ package game;
 
 import actions.Action;
 import actors.Player;
+import java.util.List;
+import javax.swing.JOptionPane;
 import ui.EndGameDialog;
 import ui.GameFrame;
 
-import javax.swing.*;
-import java.util.List;
-
-public class GameController{
+/**
+ * Controller orchestrating interactions between the view (UI components) and the main Game model.
+ */
+public class GameController {
 
     private final Game game;
     private GameFrame gameFrame;
 
     private boolean finalRoundNotified = false;
 
+    /**
+     * Constructs a GameController.
+     *
+     * @param game The primary Game state model.
+     */
     public GameController(Game game) {
         this.game = game;
     }
 
     /**
-     * Setup all listener relationships and initial view state
+     * Attaches the main game frame and binds UI components to game event listeners.
      *
-     * @param gameFrame frame that contains all game panels
+     * @param gameFrame The primary GUI frame that contains all game panels.
      */
     public void attachFrame(GameFrame gameFrame) {
         this.gameFrame = gameFrame;
@@ -52,10 +59,15 @@ public class GameController{
         gameFrame.getHeaderPanel().setCurrentPlayer(game.getCurrentPlayer());
     }
 
+    /**
+     * Executes the requested action for the active player, handles failure UI reporting, and advances turns if required.
+     *
+     * @param action The Action attempting to be processed.
+     */
     public void execute(Action action) {
-
-        //
-        if (game.isGameEnd() || action == null) return;
+        if (game.isGameEnd() || action == null) {
+            return;
+        }
 
         // insufficient cost
         if (!game.canExecuteAction(action)) {
@@ -86,14 +98,16 @@ public class GameController{
             player.updateTicketCompleted();
             nextTurn();
         }
-
     }
 
-    public void nextTurn(){
+    /**
+     * Advances to the next player's turn and triggers the final round notifications if relevant.
+     */
+    public void nextTurn() {
         game.checkFinalRound(game.getCurrentPlayer());
         game.resetTurnCost();
 
-        if (game.isFinalRound() && !finalRoundNotified){
+        if (game.isFinalRound() && !finalRoundNotified) {
             EndGameDialog.showFinalRound();
             finalRoundNotified = true;
         }
@@ -102,7 +116,7 @@ public class GameController{
         game.advanceFinalTurn();
 
         // 2. Check if the final round is completely over
-        if (game.isFinalRoundOver()){
+        if (game.isFinalRoundOver()) {
             endGame();
             return;
         }
@@ -110,12 +124,15 @@ public class GameController{
         game.nextTurn();
         JOptionPane.showMessageDialog(
                 null,
-                game.getCurrentPlayer().getName()+"'s turn!",
+                game.getCurrentPlayer().getName() + "'s turn!",
                 "Next Turn",
                 JOptionPane.INFORMATION_MESSAGE
         );
     }
 
+    /**
+     * Ends the game and displays the relevant Game Over UIs.
+     */
     private void endGame() {
         List<Player> winners = game.endGame();
 
@@ -125,5 +142,4 @@ public class GameController{
         EndGameDialog.showGameOver();
         gameFrame.dispose();
     }
-
 }

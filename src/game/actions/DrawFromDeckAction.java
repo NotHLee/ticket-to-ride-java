@@ -4,20 +4,40 @@ import actors.Player;
 import cards.TrainCarCard;
 import decks.TrainCarCardPool;
 
+/**
+ * Action where the player draws the top train car card from the deck (a blind
+ * draw, as opposed to picking from the face-up display).
+ *
+ * @author Hao Yang
+ */
 public class DrawFromDeckAction extends Action {
 
     private final TrainCarCardPool trainCarCardPool;
 
+    /**
+     * @param trainCarCardPool pool containing the deck to draw from
+     * @param turnCost number of turns this draw consumes
+     */
     public DrawFromDeckAction(TrainCarCardPool trainCarCardPool, int turnCost) {
         super(turnCost);
         this.trainCarCardPool = trainCarCardPool;
     }
 
+    /**
+     * @param player player executing the action
+     * @return {@code true} if the train car deck still has cards to draw
+     */
     @Override
     public boolean validate(Player player) {
         return !trainCarCardPool.getTrainCarCarDeck().isEmpty();
     }
 
+    /**
+     * Draws the top card of the deck, adds it to the player's hand, and asks
+     * the pool to refill and re-balance the face-up display.
+     *
+     * @param player player drawing the card
+     */
     @Override
     public void execute(Player player) {
         TrainCarCard card = trainCarCardPool.getTrainCarCarDeck().drawCard();

@@ -3,14 +3,20 @@ package ui;
 import actors.Player;
 import cards.TrainCarCard;
 import enums.CardColour;
-
-import javax.swing.*;
-import java.awt.*;
-import java.util.Map;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
 import java.util.List;
+import java.util.Map;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 /**
- * A class representing the train car cards the player has
+ * A class representing the train car cards the player has.
+ *
  * @author Lim Lay Ean
  */
 public class TrainCarCardHandPanel extends JPanel {
@@ -18,7 +24,7 @@ public class TrainCarCardHandPanel extends JPanel {
     private Player player;
 
     /**
-     * a constructor for CardHandPanel
+     * Constructs a new TrainCarCardHandPanel.
      */
     public TrainCarCardHandPanel(){
         this.setPreferredSize(new Dimension(280, 140));
@@ -28,16 +34,22 @@ public class TrainCarCardHandPanel extends JPanel {
         this.setLayout(new FlowLayout(FlowLayout.LEFT, 4, 4));
     }
 
+    /**
+     * Sets the player for this hand panel and updates the cards displayed.
+     *
+     * @param player the player whose cards should be displayed
+     */
     public void setPlayer(Player player){
         this.player = player;
         updateCards();
     }
 
     /**
-     * method to show the cards in the ui
+     * Creates a box to show the cards in the UI.
+     *
      * @param colour colour of the card
      * @param amount number of cards
-     * @return JPanel
+     * @return a JPanel representing the color box
      */
     public JPanel createColorBox(CardColour colour, int amount){
         JPanel box = new JPanel(new BorderLayout());
@@ -59,7 +71,7 @@ public class TrainCarCardHandPanel extends JPanel {
     }
 
     /**
-     * repaint the ui
+     * Updates and repaints the UI to reflect the current cards in the player's hand.
      */
     public void updateCards(){
         removeAll();

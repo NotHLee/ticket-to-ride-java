@@ -4,24 +4,31 @@ import actors.Player;
 import cards.TrainCarCard;
 import enums.CardColour;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.FlowLayout;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 /**
- * A class representing the ui for player to pick the cards they want to use to claim a route
+ * A class representing the UI for a player to pick the cards they want to use to claim a route.
+ *
+ * @author Lim Lay Ean
  */
 public class SwingRouteChoiceHandler {
     /**
-     * a constructor for SwingRouteChoiceHandler
+     * Constructs a new SwingRouteChoiceHandler.
      */
     public SwingRouteChoiceHandler() {
     }
 
     /**
-     * a method that shows the ui for the player to pick which colour of cards they want to use to claim the route
+     * Shows the UI for the player to pick which colour of cards they want to use to claim the route.
+     *
      * @param player player claiming the route
      * @return a hash map of cards selected
      */

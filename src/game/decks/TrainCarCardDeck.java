@@ -11,11 +11,12 @@ import java.util.*;
  */
 public class TrainCarCardDeck {
 
-    public Queue<TrainCarCard> cards;
-    public List<TrainCarDeckListener> listeners = new ArrayList<>();
+    private final List<TrainCarCard> cards;
+    private final List<TrainCarDeckListener> listeners = new ArrayList<>();
 
-    public TrainCarCardDeck() {
-        this.cards = new ArrayDeque<>();
+    public TrainCarCardDeck(List<TrainCarCard> cards) {
+        this.cards = new ArrayList<>(cards);
+        shuffle();
     }
 
     /**
@@ -29,7 +30,7 @@ public class TrainCarCardDeck {
             return null;
         }
 
-        TrainCarCard selectedCard = cards.remove();
+        TrainCarCard selectedCard = cards.removeFirst();
         notifyListeners();
         return selectedCard;
     }
@@ -57,7 +58,7 @@ public class TrainCarCardDeck {
     /**
      * Add cards to the bottom of the deck
      *
-     * @param cards
+     * @param cards cards to append to the bottom of the deck
      */
     public void addCards(Collection<TrainCarCard> cards) {
         this.cards.addAll(cards);
@@ -76,7 +77,7 @@ public class TrainCarCardDeck {
     /**
      * Register a listener on this deck's updates
      *
-     * @param listener
+     * @param listener listener to register
      */
     public void addListener(TrainCarDeckListener listener) {
         listeners.add(listener);
@@ -85,7 +86,14 @@ public class TrainCarCardDeck {
     /**
      * Notify listeners of change
      */
-    public void notifyListeners() {
+    private void notifyListeners() {
         listeners.forEach(l -> l.onDeckChange(this));
+    }
+
+    /**
+     * Shuffles the deck
+     */
+    private void shuffle() {
+        Collections.shuffle(this.cards);
     }
 }
