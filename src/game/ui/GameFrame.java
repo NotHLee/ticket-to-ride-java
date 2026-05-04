@@ -36,7 +36,7 @@ public class GameFrame extends JFrame {
             if (cards == null) return;
 
 
-            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getTrainCarCardCoordinator().getDiscardPile(), 2,game.getPlayers().size()));
+            controller.execute(new ClaimRouteAction(game.getMaps(),route,cards,game.getTrainCarCardCoordinator(), 2,game.getPlayers().size()));
         });
 
         playerHandDisplayPanel = new PlayerHandDisplayPanel(  ()-> controller.execute(new DrawDestinationCardAction(game.getDestTicketCardDeck(),new TicketChoiceHandler(),3,1,3,2)));

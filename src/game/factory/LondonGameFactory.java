@@ -78,11 +78,7 @@ public class LondonGameFactory extends GameFactory {
             cards.add(new TrainCarCard(CardColour.LOCOMOTIVE,true));
         }
 
-        Collections.shuffle(cards);
-        TrainCarCardDeck deck = new TrainCarCardDeck();
-        deck.addCards(cards);
-
-        return deck;
+        return new TrainCarCardDeck(cards);
     }
 
     /**

@@ -3,58 +3,60 @@ package decks;
 import cards.DestinationTicketCard;
 
 import java.util.ArrayList;
-import java.util.Collections;
 
 /**
- * A class that represent destination ticket card deck
+ * Deck of destination ticket cards. Cards are drawn from the top (index 0) and
+ * unwanted draws are returned to the bottom of the deck so they don't come
+ * straight back on the next draw.
+ *
  * @author Lim Lay Ean
  */
 public class DestinationTicketCardDeck {
 
-    private ArrayList<DestinationTicketCard> tickets;
+    private final ArrayList<DestinationTicketCard> tickets;
 
     /**
-     * a constructor for destination ticket card deck
-     * @param tickets a list of destination ticket card
+     * @param tickets the initial (typically pre-shuffled) list of destination
+     *     ticket cards
      */
-    public DestinationTicketCardDeck(ArrayList<DestinationTicketCard> tickets){
+    public DestinationTicketCardDeck(ArrayList<DestinationTicketCard> tickets) {
         this.tickets = tickets;
     }
 
     /**
-     * a draw method to draw a destination card from the deck
-     * @return destination ticket card
+     * Draws the top destination ticket card from the deck.
+     *
+     * @return the drawn card
+     * @throws IllegalStateException if the deck is empty
      */
-    public DestinationTicketCard draw(){
-        if (tickets.isEmpty()){
+    public DestinationTicketCard draw() {
+        if (tickets.isEmpty()) {
             throw new IllegalStateException("Destination deck is empty");
-
         }
-        DestinationTicketCard remove = tickets.remove(0);
-        return remove;
-
+        return tickets.removeFirst();
     }
 
     /**
-     * add the card back to the deck
-     * @param ticket
+     * Returns a ticket card to the bottom of the deck (used when a player
+     * declines to keep one of the cards they drew).
+     *
+     * @param ticket the ticket card to return
      */
-    public void returnToBottom(DestinationTicketCard ticket){
+    public void returnToBottom(DestinationTicketCard ticket) {
         tickets.add(ticket);
     }
 
-    public int getAmountCards(){
+    /**
+     * @return number of cards currently in the deck
+     */
+    public int getAmountCards() {
         return tickets.size();
     }
 
-
-
-    public boolean isEmpty(){
+    /**
+     * @return {@code true} if the deck has no cards left
+     */
+    public boolean isEmpty() {
         return tickets.isEmpty();
     }
-
-
-
-
-
 }

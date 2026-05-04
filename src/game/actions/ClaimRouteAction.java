@@ -5,7 +5,7 @@ import board.BoardMap;
 import board.Route;
 import board.RouteScore;
 import cards.TrainCarCard;
-import decks.DiscardPile;
+import decks.TrainCarCardPool;
 import enums.CardColour;
 
 import java.util.ArrayList;
@@ -24,7 +24,7 @@ public class ClaimRouteAction extends Action {
 
     private final Route claimRoute;
     private final Map<CardColour,Integer> cardToSpend;
-    private final DiscardPile discardPile;
+    private final TrainCarCardPool trainCarCardPool;
     private final BoardMap map;
     private final int playerCount;
 
@@ -33,18 +33,18 @@ public class ClaimRouteAction extends Action {
      * @param map Boardmap that the route is in
      * @param route the route that is claim
      * @param cardToSpend cards to claim the route
-     * @param discardPile discard pile where the cards will be places after the cards is used to claim the route
+     * @param trainCarCardPool pool containing the all train car card containers
      * @param turnCost cost of turn
      * @param playerCount number of players in this game
      */
     public ClaimRouteAction(BoardMap map,
                             Route route, Map<CardColour,Integer> cardToSpend,
-                            DiscardPile discardPile, int turnCost,
+                            TrainCarCardPool trainCarCardPool, int turnCost,
                             int playerCount){
         super(turnCost);
         this.claimRoute = route;
         this.cardToSpend = cardToSpend;
-        this.discardPile = discardPile;
+        this.trainCarCardPool = trainCarCardPool;
         this.map = map;
         this.playerCount = playerCount;
     }
@@ -88,6 +88,7 @@ public class ClaimRouteAction extends Action {
         int routeScore = RouteScore.getRouteScore(claimRoute);
         player.addScore(routeScore);
 
-        discardPile.addCards(cardRemove);
+        trainCarCardPool.getDiscardPile().addCards(cardRemove);
+        trainCarCardPool.settleCards();
     }
 }
