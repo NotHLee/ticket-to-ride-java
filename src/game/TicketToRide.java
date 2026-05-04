@@ -5,6 +5,9 @@ import ui.StartFrame;
 import javax.swing.*;
 import java.util.ArrayList;
 
+/**
+ * main class to run the game
+ */
 public class TicketToRide {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
