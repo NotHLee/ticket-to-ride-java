@@ -3,26 +3,30 @@ package ui;
 import actors.Player;
 import cards.DestinationTicketCard;
 
-import javax.swing.*;
 import java.util.ArrayList;
+import javax.swing.JCheckBox;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 /**
- * A class representing ui to handle choice for destination ticket card
+ * A class representing UI to handle choice for destination ticket card.
+ *
  * @author Lim Lay Ean
  */
 public class TicketChoiceHandler {
     /**
-     * a constructor for swing choice handler
+     * Constructs a new TicketChoiceHandler.
      */
     public TicketChoiceHandler() {
     }
 
     /**
-     * a method to show the ui for the user to choose their destination ticket card
-     * @param drawn cards drawn
-     * @param minKeep minimum cards to keep
-     * @param maxDraw maximum cards to keep
-     * @param player player that draw
+     * Shows the UI for the user to choose their destination ticket cards.
+     *
+     * @param drawn cards drawn by the player
+     * @param minKeep minimum cards the player must keep
+     * @param maxDraw maximum cards the player is allowed to keep
+     * @param player player that is drawing cards
      * @return a list of cards the player picked
      */
     public ArrayList<DestinationTicketCard> chooseTickets

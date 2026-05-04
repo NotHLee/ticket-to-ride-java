@@ -1,21 +1,26 @@
 package ui;
 import actors.Player;
 import board.BoardMap;
+import board.BoardMapListener;
 import board.City;
-
 import board.Route;
 import enums.CardColour;
-import board.BoardMapListener;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.function.Consumer;
+import javax.swing.JPanel;
 
 /**
- * a class that represent the ui of the board map
+ * Represents the UI of the board map.
+ *
  * @author Lim Lay Ean
  */
 public class BoardPanel extends JPanel implements BoardMapListener {

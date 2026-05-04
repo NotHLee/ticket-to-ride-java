@@ -2,11 +2,17 @@ package ui;
 
 import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.util.function.IntConsumer;
+import javax.swing.BorderFactory;
+import javax.swing.JPanel;
 
+/**
+ * Panel that contains and displays the deck and face-up train car cards.
+ *
+ * @author Hao Yang
+ */
 public class DeckDisplayPanel extends JPanel {
 
     private final FaceUpDisplayPanel faceUpDisplayPanel;

@@ -3,17 +3,30 @@ package ui;
 import actors.Player;
 import actors.PlayerListener;
 import game.TurnListener;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.util.List;
+import javax.swing.JPanel;
 
-
+/**
+ * A panel that displays a list of players, showing their scores, train cars,
+ * and card counts, while highlighting the current player.
+ *
+ * @author Look Wing Yan
+ */
 public class PlayerPanel extends JPanel implements PlayerListener, TurnListener {
 
     private final List<Player> players;
     private Player currentPlayer;
 
+    /**
+     * Constructs the panel with the given list of participants.
+     *
+     * @param players the list of players in the game
+     */
     public PlayerPanel(List<Player> players) {
 
         this.players = players;
@@ -23,6 +36,11 @@ public class PlayerPanel extends JPanel implements PlayerListener, TurnListener 
 
     }
 
+    /**
+     * Sets the currently active player whose turn it is, and repaints to highlight them.
+     *
+     * @param currentPlayer the currently active player
+     */
     public void setCurrentPlayer(Player currentPlayer) {
         this.currentPlayer = currentPlayer;
         repaint();

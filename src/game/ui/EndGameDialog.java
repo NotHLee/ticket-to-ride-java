@@ -1,12 +1,21 @@
 package ui;
 
 import actors.Player;
-
-import javax.swing.*;
 import java.util.List;
+import javax.swing.JDialog;
+import javax.swing.JOptionPane;
 
+/**
+ * Provides dialogs for displaying the end game states, including the final round warning,
+ * the final scores, the winner, and the game over message.
+ *
+ * @author Look Wing Yan
+ */
 public class EndGameDialog {
 
+    /**
+     * Shows a dialog informing players that the final round has begun.
+     */
     public static void showFinalRound() {
         JOptionPane.showMessageDialog(
                 null,
@@ -15,6 +24,11 @@ public class EndGameDialog {
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * Shows a dialog with the final scores of all players in the game.
+     *
+     * @param players the list of players to display scores for
+     */
     public static void showFinalScore(List<Player> players) {
         StringBuilder message = new StringBuilder("Final Scores: \n\n");
 
@@ -27,6 +41,11 @@ public class EndGameDialog {
 
         JOptionPane.showMessageDialog(
                 null,
+    /**
+     * Shows a dialog announcing the winner or winners of the game.
+     *
+     * @param players the list of ultimate winners
+     */
                 message.toString(),
                 "Final Score",
                 JOptionPane.INFORMATION_MESSAGE);
@@ -42,6 +61,9 @@ public class EndGameDialog {
 
         JOptionPane.showMessageDialog(
                 null,
+    /**
+     * Shows a generic game over dialog to conclude the game session.
+     */
                 message.toString(),
                 "Winners",
                 JOptionPane.INFORMATION_MESSAGE);
