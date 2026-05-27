@@ -4,10 +4,13 @@ import actions.DrawDestinationCardAction;
 import actors.Player;
 import board.BoardMap;
 import board.City;
-import board.ColourRoute;
+import board.ColourRule;
 import board.Connection;
-import board.GreyRoute;
+import board.FerryRoute;
+import board.FixedColourRule;
+import board.NormalRoute;
 import board.Route;
+import board.WildColourRule;
 import bonus.DestTicketBonusStrategy;
 import bonus.EndGameBonusStrategy;
 import bonus.LongestPathBonusStrategy;
@@ -231,8 +234,9 @@ public class LondonGameFactory extends GameFactory {
         addConnection(routes, c.get("Buckingham Palace"), c.get("Trafalgar Square"), 2, true, CardColour.GREY);
         addConnection(routes, c.get("Buckingham Palace"), c.get("Big Ben"), 2, false, CardColour.GREEN);
 
-        addConnection(routes, c.get("Big Ben"), c.get("Waterloo"), 1, false, CardColour.BLUE);
-        addConnection(routes, c.get("Big Ben"), c.get("Elephant & Castle"), 3, false, CardColour.YELLOW);
+        // Ferry routes
+        addFerry(routes, c.get("Big Ben"), c.get("Waterloo"), 1, 1, false, CardColour.BLUE);
+        addFerry(routes, c.get("Big Ben"), c.get("Elephant & Castle"), 3, 1, true, CardColour.GREY);    // this is orignal blue, ferry and grey for demo only
         addConnection(routes, c.get("Big Ben"), c.get("Trafalgar Square"), 1, true, CardColour.GREY);
 
         // DOUBLE
@@ -307,14 +311,8 @@ public class LondonGameFactory extends GameFactory {
         List<Route> connectionRoutes = new ArrayList<>();
 
         for (CardColour colour : colours) {
-            Route r;
-            if (isWild) {
-                r = new GreyRoute(a, b, length, colour);
-            } else {
-                r = new ColourRoute(a, b, length, colour);
-            }
-
-            connectionRoutes.add(r);
+            ColourRule rule = isWild ? new WildColourRule() : new FixedColourRule();
+            connectionRoutes.add(new NormalRoute(a, b, length, colour, rule));
         }
 
         Connection conn = new Connection(a, b, connectionRoutes);
@@ -323,6 +321,36 @@ public class LondonGameFactory extends GameFactory {
             r.setConnection(conn);
             routes.add(r);
         }
+    }
+
+    /**
+     * Adds a single ferry route between two cities, wrapped in its own Connection.
+     *
+     * @param routes accumulator that the new route is appended to
+     * @param a one endpoint city
+     * @param b other endpoint city
+     * @param length total length of the route (colour spaces + locomotive spaces)
+     * @param locomotiveCost number of locomotive icons on the route
+     * @param colour colour of the route's non-locomotive spaces
+     */
+    private void addFerry(List<Route> routes,
+                          City a,
+                          City b,
+                          int length,
+                          int locomotiveCost,
+                          boolean isWild,
+                          CardColour colour) {
+        FerryRoute ferry;
+        if (isWild) {
+            ferry = new FerryRoute(a, b, length, colour, new WildColourRule(), locomotiveCost);
+        } else {
+            ferry = new FerryRoute(a, b, length, colour, new FixedColourRule(), locomotiveCost);
+        }
+        List<Route> connectionRoutes = new ArrayList<>();
+        connectionRoutes.add(ferry);
+        Connection conn = new Connection(a, b, connectionRoutes);
+        ferry.setConnection(conn);
+        routes.add(ferry);
     }
 
     /**

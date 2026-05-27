@@ -16,6 +16,7 @@ public abstract class Route {
     protected Player claimedBy;
     protected Connection connection;
     protected final CardColour colour;
+    protected final ColourRule colourRule;
 
     /**
      * a route constructor
@@ -23,18 +24,20 @@ public abstract class Route {
      * @param city2 city two
      * @param length length between two city
      * @param colour colour of the route
+     * @param colourRule strategy that decides what cards may pay the route's colour spaces
      */
-    public Route(City city1, City city2, int length, CardColour colour) {
+    public Route(City city1, City city2, int length, CardColour colour, ColourRule colourRule) {
         this.city1 = city1;
         this.city2 = city2;
         this.length = length;
         this.colour = colour;
+        this.colourRule = colourRule;
     }
 
     /**
      * Template method: enforces the connection rule that applies to every
      * route type, then delegates card validation to the subclass. Final so
-     * subtypes cannot accidentally skip the connection check.
+     * subtypes cannot skip the connection check.
      *
      * @param player player claiming the route
      * @param cardToSpend card used to claim the route

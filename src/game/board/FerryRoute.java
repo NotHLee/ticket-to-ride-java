@@ -3,115 +3,90 @@ package board;
 import actors.Player;
 import enums.CardColour;
 
+import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Class that represents a ferry route
- *
- * @author Hao Yang
+ * A ferry route. Length is divided into colour spaces (paid via the route's
+ * ColourRule) and locomotive icons (paid by locomotive cards 1:1, or
+ * by 3 for 1 substitution from any non-locomotive cards if locomotives are
+ * short).
  */
 public class FerryRoute extends Route {
 
     private static final int SUBSTITUTION_RATE = 3;
     private final int locomotiveCost;
 
-    /**
-     * A ferry route constructor
-     *
-     * @param city1  city one
-     * @param city2  city two
-     * @param length length between two city
-     * @param colour colour of the route
-     * @param locomotiveCost number of required locomotives to claim the route
-     */
-    public FerryRoute(City city1, City city2, int length, CardColour colour, int locomotiveCost) {
-        super(city1, city2, length, colour);
+    public FerryRoute(City city1, City city2, int length, CardColour colour,
+                      ColourRule colourRule, int locomotiveCost) {
+        super(city1, city2, length, colour, colourRule);
         this.locomotiveCost = locomotiveCost;
     }
 
     /**
-     * Ferry routes are only claimable if the player spends:
-     * - Locomotive cards equal to the required locomotives (1 required locomotive can be
-     *   substituted with 3 of any color card if locomotives are insufficient)
-     * - Color cards equal to the remaining color spaces
-     * - Cards spent must be exact, no leftover cards in cardToSpend.
-     *
-     * @param player player claiming the route
-     * @param cardToSpend cards used to claim the route
-     * @param playerCount number of players in the game
-     * @return boolean
+     * Search across all valid allocations of locomotive cards between icon
+     * payment and colour-space wilds. For each viable split, use colour rule to determine
+     * whether the leftover non-locomotive cards form a legal colour-space payment.
      */
     @Override
-    protected boolean validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
-        int colorCost = this.length - this.locomotiveCost;
-        int colorCards = cardToSpend.getOrDefault(this.colour, 0);
-        int locomotiveCards = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE, 0);
-        int otherColorCards = countOtherColorCards(cardToSpend);
+    protected boolean validateClaimCards(Player player,
+                                         Map<CardColour, Integer> cardToSpend,
+                                         int playerCount) {
+        int colourSpaces = this.length - this.locomotiveCost;
+        int totalLocos = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE, 0);
+        int nonLocoTotal = totalCards(cardToSpend) - totalLocos;
 
-        // Pay color spaces with matching color cards, then locomotives as wilds.
-        int colorAfterColorSpaces = colorCards;
-        int locomotivesAfterColorSpaces = locomotiveCards;
-        int colorSpacesUnpaid = colorCost;
+        int maxLocosForIcons = Math.min(totalLocos, this.locomotiveCost);
+        for (int locosForIcons = 0; locosForIcons <= maxLocosForIcons; locosForIcons++) {
+            int iconDeficit = this.locomotiveCost - locosForIcons;
+            int subCardsNeeded = iconDeficit * SUBSTITUTION_RATE;
 
-        int fromColor = Math.min(colorAfterColorSpaces, colorSpacesUnpaid);
-        colorAfterColorSpaces -= fromColor;
-        colorSpacesUnpaid -= fromColor;
+            if (nonLocoTotal < subCardsNeeded) continue;
 
-        int fromLocomotives = Math.min(locomotivesAfterColorSpaces, colorSpacesUnpaid);
-        locomotivesAfterColorSpaces -= fromLocomotives;
-        colorSpacesUnpaid -= fromLocomotives;
+            int nonLocoForColour = nonLocoTotal - subCardsNeeded;
+            int locoForColour = totalLocos - locosForIcons;
 
-        if (colorSpacesUnpaid > 0) {
-            return false;
+            if (nonLocoForColour + locoForColour != colourSpaces) continue;
+
+            if (tryColourSpaceAllocations(cardToSpend, nonLocoForColour, locoForColour, colourSpaces)) {
+                return true;
+            }
         }
-
-        // Pay locomotive icons with remaining locomotive cards.
-        int locomotivesUsedForIcons = Math.min(locomotivesAfterColorSpaces, this.locomotiveCost);
-        int locomotivesRemaining = locomotivesAfterColorSpaces - locomotivesUsedForIcons;
-        int locomotiveIconDeficit = this.locomotiveCost - locomotivesUsedForIcons;
-
-        // Cover any locomotive deficit using 3 for 1 substitution.
-        int substitutionCardsRequired = locomotiveIconDeficit * SUBSTITUTION_RATE;
-        int substitutionCardsAvailable = colorAfterColorSpaces + otherColorCards;
-
-        if (substitutionCardsAvailable < substitutionCardsRequired) {
-            return false;
-        }
-
-        // Claim cards must be exact with no leftover cards.
-        return isExactClaimCards(locomotivesRemaining, substitutionCardsAvailable, substitutionCardsRequired);
+        return false;
     }
 
     /**
-     * Count cards in cardToSpend that are neither the route's color nor locomotives.
-     *
-     * @param cardToSpend cards used to claim the route
-     * @return int
+     * Probe each candidate colour-space payment. If the rule is fixed-colour
+     * only one candidate will pass; if wild, any single non-locomotive colour
+     * with enough cards is acceptable.
      */
-    private int countOtherColorCards(Map<CardColour, Integer> cardToSpend) {
-        int total = 0;
-        for (Map.Entry<CardColour, Integer> entry : cardToSpend.entrySet()) {
-            CardColour c = entry.getKey();
-            if (c == CardColour.LOCOMOTIVE || c == this.colour) continue;
-            total += entry.getValue();
+    private boolean tryColourSpaceAllocations(Map<CardColour, Integer> cardToSpend,
+                                              int nonLocoForColour,
+                                              int locoForColour,
+                                              int colourSpaces) {
+        if (nonLocoForColour == 0) {
+            return colourRule.canPayColourSpaces(
+                    locoOnly(locoForColour), this.colour, colourSpaces);
         }
-        return total;
+
+        for (Map.Entry<CardColour, Integer> e : cardToSpend.entrySet()) {
+            if (e.getKey() == CardColour.LOCOMOTIVE) continue;
+            if (e.getValue() < nonLocoForColour) continue;
+
+            Map<CardColour, Integer> trial = new EnumMap<>(CardColour.class);
+            trial.put(e.getKey(), nonLocoForColour);
+            if (locoForColour > 0) trial.put(CardColour.LOCOMOTIVE, locoForColour);
+
+            if (colourRule.canPayColourSpaces(trial, this.colour, colourSpaces)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    /**
-     * Verify the player paid exactly the right amount. Leftover locomotives or
-     * leftover substitution-eligible cards beyond what's needed both fail.
-     *
-     * @param locomotivesRemaining remaining locomotive after spending it on claiming this route
-     * @param substitutionCardsAvailable the substitution cards available after performing 3 to 1 color card to locomotive conversion
-     * @param substitutionCardsRequired the substitution cards required to claim this route
-     */
-    private boolean isExactClaimCards(int locomotivesRemaining,
-                                      int substitutionCardsAvailable,
-                                      int substitutionCardsRequired) {
-        return locomotivesRemaining == 0
-                && substitutionCardsAvailable == substitutionCardsRequired;
+    private Map<CardColour, Integer> locoOnly(int locoCount) {
+        Map<CardColour, Integer> map = new EnumMap<>(CardColour.class);
+        if (locoCount > 0) map.put(CardColour.LOCOMOTIVE, locoCount);
+        return map;
     }
-
-
 }
