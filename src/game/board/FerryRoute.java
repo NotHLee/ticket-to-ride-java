@@ -42,11 +42,7 @@ public class FerryRoute extends Route {
      * @return boolean
      */
     @Override
-    public boolean canClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
-        if (!super.canClaim(player, cardToSpend, playerCount)) {
-            return false;
-        }
-
+    protected boolean validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
         int colorCost = this.length - this.locomotiveCost;
         int colorCards = cardToSpend.getOrDefault(this.colour, 0);
         int locomotiveCards = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE, 0);
@@ -74,7 +70,7 @@ public class FerryRoute extends Route {
         int locomotivesRemaining = locomotivesAfterColorSpaces - locomotivesUsedForIcons;
         int locomotiveIconDeficit = this.locomotiveCost - locomotivesUsedForIcons;
 
-        // Cover any locomotive deficit using 3-for-1 substitution.
+        // Cover any locomotive deficit using 3 for 1 substitution.
         int substitutionCardsRequired = locomotiveIconDeficit * SUBSTITUTION_RATE;
         int substitutionCardsAvailable = colorAfterColorSpaces + otherColorCards;
 
@@ -82,13 +78,12 @@ public class FerryRoute extends Route {
             return false;
         }
 
-        // Payment must be exact with no leftover cards.
-        return isExactPayment(locomotivesRemaining, substitutionCardsAvailable, substitutionCardsRequired);
+        // Claim cards must be exact with no leftover cards.
+        return isExactClaimCards(locomotivesRemaining, substitutionCardsAvailable, substitutionCardsRequired);
     }
 
     /**
      * Count cards in cardToSpend that are neither the route's color nor locomotives.
-     * These are only useful as substitution cards.
      *
      * @param cardToSpend cards used to claim the route
      * @return int
@@ -111,9 +106,9 @@ public class FerryRoute extends Route {
      * @param substitutionCardsAvailable the substitution cards available after performing 3 to 1 color card to locomotive conversion
      * @param substitutionCardsRequired the substitution cards required to claim this route
      */
-    private boolean isExactPayment(int locomotivesRemaining,
-                                   int substitutionCardsAvailable,
-                                   int substitutionCardsRequired) {
+    private boolean isExactClaimCards(int locomotivesRemaining,
+                                      int substitutionCardsAvailable,
+                                      int substitutionCardsRequired) {
         return locomotivesRemaining == 0
                 && substitutionCardsAvailable == substitutionCardsRequired;
     }

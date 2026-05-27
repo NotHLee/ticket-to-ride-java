@@ -29,40 +29,49 @@ public abstract class Route {
         this.city2 = city2;
         this.length = length;
         this.colour = colour;
-
-
     }
 
     /**
-     * a method to check if the player has the right amount of cards to claim the route
+     * Template method: enforces the connection rule that applies to every
+     * route type, then delegates card validation to the subclass. Final so
+     * subtypes cannot accidentally skip the connection check.
+     *
+     * @param player player claiming the route
+     * @param cardToSpend card used to claim the route
+     * @param playerCount number of players in the game
+     * @return true if the route may be claimed with this payment
+     */
+    public final boolean canClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
+        // Route might be a double route, so it depends on number of players on whether this is claimable
+        if (!connection.canBeClaimBy(player, playerCount)) return false;
+        return validateClaimCards(player, cardToSpend, playerCount);
+    }
+
+    /**
+     * Validates the cards used to claim the route. It should be implemented
+     * by each route subclass as the rules are different for every route.
+     *
      * @param player player claiming the route
      * @param cardToSpend card use to claim the route
      * @param playerCount number of player in the game
      * @return boolean
      */
-    public boolean canClaim(Player player,Map<CardColour,Integer> cardToSpend, int playerCount){
+    protected abstract boolean validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount);
 
-        // Route might be a double route, so it depends on number of players on whether this is claimable
-        if (!getConnection().canBeClaimBy(player,playerCount)) return false;
-
-        // Check if the player has the correct number of cards to spend.
-        int totalCards = 0;
-        for (int count: cardToSpend.values()){
-            totalCards += count;
-        }
-        return totalCards == getLength();
+    /**
+     * Helper for subclasses whose total card spend must equal route length.
+     */
+    protected final int totalCards(Map<CardColour, Integer> cardToSpend) {
+        int total = 0;
+        for (int count : cardToSpend.values()) total += count;
+        return total;
     }
 
-
-    public void setConnection(Connection connection) {
-        this.connection = connection;
-    }
     public boolean isClaimed(){
         return claimedBy != null;
     }
 
     public void claim(Player player){
-        // should they do the checking here for the route?
         claimedBy = player;
     }
 
@@ -83,15 +92,11 @@ public abstract class Route {
         return colour;
     }
 
-
     public Player getClaimedBy() {
         return claimedBy;
     }
 
-
-    public Connection getConnection(){
-        return connection;
-    }
-
+    // setter
+    public void setConnection(Connection connection) { this.connection = connection;}
 
 }

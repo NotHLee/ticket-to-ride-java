@@ -26,18 +26,18 @@ public class GreyRoute extends Route {
     }
 
     /**
-     * validated if the player can claim this route with the cards it has
+     * Grey routes accept any single colour plus locomotives. Total spend
+     * must equal the route's length exactly, and at most one non-locomotive
+     * colour may appear in the payment.
+     *
      * @param player player claiming the route
      * @param cardToSpend card use to claim the route
      * @param playerCount number of player in the game
      * @return boolean
      */
     @Override
-    public boolean canClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
-        // Check the common route claim validation first.
-        if (!super.canClaim(player, cardToSpend, playerCount)) {
-            return false;
-        }
+    protected boolean validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
+        if (totalCards(cardToSpend) != getLength()) return false;
 
         Map<CardColour, Integer> noWild = new HashMap<>(cardToSpend);
         noWild.remove(CardColour.LOCOMOTIVE);
