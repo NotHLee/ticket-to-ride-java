@@ -10,12 +10,12 @@ import java.util.Map;
  */
 public abstract class Route {
 
-    private final City city1;
-    private final City city2;
-    private final int length;
-    private Player claimedBy;
-    private Connection connection;
-    private final CardColour colour;
+    protected final City city1;
+    protected final City city2;
+    protected final int length;
+    protected Player claimedBy;
+    protected Connection connection;
+    protected final CardColour colour;
 
     /**
      * a route constructor
@@ -23,7 +23,6 @@ public abstract class Route {
      * @param city2 city two
      * @param length length between two city
      * @param colour colour of the route
-
      */
     public Route(City city1, City city2, int length, CardColour colour) {
         this.city1 = city1;
@@ -42,8 +41,9 @@ public abstract class Route {
      * @return boolean
      */
     public boolean canClaim(Player player,Map<CardColour,Integer> cardToSpend, int playerCount){
-        if (!getConnection().canBeClaimBy(player,playerCount)) return false;
 
+        // Route might be a double route, so it depends on number of players on whether this is claimable
+        if (!getConnection().canBeClaimBy(player,playerCount)) return false;
 
         // Check if the player has the correct number of cards to spend.
         int totalCards = 0;
