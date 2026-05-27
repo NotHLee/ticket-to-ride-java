@@ -2,6 +2,8 @@ package board;
 
 import actors.Player;
 import enums.CardColour;
+import ui.FerrySpaceRenderer;
+import ui.SolidSpaceRenderer;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -21,6 +23,7 @@ public class FerryRoute extends Route {
                       ColourRule colourRule, int locomotiveCost) {
         super(city1, city2, length, colour, colourRule);
         this.locomotiveCost = locomotiveCost;
+        initRenderer();
     }
 
     /**
@@ -53,6 +56,13 @@ public class FerryRoute extends Route {
             }
         }
         return false;
+    }
+
+    @Override
+    protected void initRenderer() {
+        int solidSpaces = length - locomotiveCost;
+        rendererMap.put(new FerrySpaceRenderer(), locomotiveCost);
+        rendererMap.put(new SolidSpaceRenderer(), solidSpaces);
     }
 
     /**

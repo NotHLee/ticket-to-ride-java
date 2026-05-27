@@ -4,7 +4,6 @@ import board.BoardMap;
 import board.BoardMapListener;
 import board.City;
 import board.Route;
-import enums.CardColour;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -15,6 +14,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Map;
 import java.util.function.Consumer;
 import javax.swing.JPanel;
 
@@ -221,69 +221,54 @@ public class BoardPanel extends JPanel implements BoardMapListener {
     public void drawRoutesSpaces(Graphics2D g, int x1, int y1,
                                  int x2, int y2, Route route){
         int spaces = route.getLength();
-        CardColour routeColor = route.getColour();
         double dx = x2 - x1;
         double dy = y2 - y1;
         double totalLength = Math.sqrt(dx * dx + dy * dy);
 
-        // Size of each space
         double spaceLength = totalLength / spaces;
-        double gap = 4;  // gap between spaces
-        for (int i = 0; i < spaces; i++) {
-            // Calculate start and end of this space
-            double t1 = (i * spaceLength + gap / 2) / totalLength;
-            double t2 = ((i + 1) * spaceLength - gap / 2) / totalLength;
+        double gap = 4;
 
-            int sx = (int) (x1 + dx * t1);
-            int sy = (int) (y1 + dy * t1);
-            int ex = (int) (x1 + dx * t2);
-            int ey = (int) (y1 + dy * t2);
+        int i = 0;
+        for (Map.Entry<RouteSpaceRenderer, Integer> entry : route.getRendererMap().entrySet()) {
+            RouteSpaceRenderer renderer = entry.getKey();
+            int count = entry.getValue();
+            for (int k = 0; k < count; k++, i++) {
+                double t1 = (i * spaceLength + gap / 2) / totalLength;
+                double t2 = ((i + 1) * spaceLength - gap / 2) / totalLength;
 
-            if (route.isClaimed()) {
+                int sx = (int) (x1 + dx * t1);
+                int sy = (int) (y1 + dy * t1);
+                int ex = (int) (x1 + dx * t2);
+                int ey = (int) (y1 + dy * t2);
 
-                // Thick coloured border to make it obvious
-                Player p = route.getClaimedBy();
-                g.setColor(p.getTrainColour().getColor());
-                g.setStroke(new BasicStroke(14, BasicStroke.CAP_ROUND,
-                        BasicStroke.JOIN_ROUND));
-                g.drawLine(sx, sy, ex, ey);
+                if (route.isClaimed()) {
+                    Player p = route.getClaimedBy();
+                    g.setColor(p.getTrainColour().getColor());
+                    g.setStroke(new BasicStroke(14, BasicStroke.CAP_ROUND,
+                            BasicStroke.JOIN_ROUND));
+                    g.drawLine(sx, sy, ex, ey);
 
-                // White inner line
-                g.setColor(Color.WHITE);
-                g.setStroke(new BasicStroke(6, BasicStroke.CAP_ROUND,
-                        BasicStroke.JOIN_ROUND));
-                g.drawLine(sx, sy, ex, ey);
+                    g.setColor(Color.WHITE);
+                    g.setStroke(new BasicStroke(6, BasicStroke.CAP_ROUND,
+                            BasicStroke.JOIN_ROUND));
+                    g.drawLine(sx, sy, ex, ey);
 
-                // Small bus/circle in the middle of each space
-                int cx = (sx + ex) / 2;
-                int cy = (sy + ey) / 2;
-                g.setColor(p.getTrainColour().getColor());
-                g.fillOval(cx - 6, cy - 6, 12, 12);
-                g.setColor(Color.WHITE);
-                g.setStroke(new BasicStroke(1));
-                g.drawOval(cx - 6, cy - 6, 12, 12);
+                    int cx = (sx + ex) / 2;
+                    int cy = (sy + ey) / 2;
+                    g.setColor(p.getTrainColour().getColor());
+                    g.fillOval(cx - 6, cy - 6, 12, 12);
+                    g.setColor(Color.WHITE);
+                    g.setStroke(new BasicStroke(1));
+                    g.drawOval(cx - 6, cy - 6, 12, 12);
+                } else {
+                    g.setColor(Color.BLACK);
+                    g.setStroke(new BasicStroke(10, BasicStroke.CAP_ROUND,
+                            BasicStroke.JOIN_ROUND));
+                    g.drawLine(sx, sy, ex, ey);
 
-            } else {
-                // Unclaimed — normal route colour
-                g.setColor(Color.BLACK);
-                g.setStroke(new BasicStroke(10, BasicStroke.CAP_ROUND,
-                        BasicStroke.JOIN_ROUND));
-                g.drawLine(sx, sy, ex, ey);
-
-                g.setColor(route.getColour().getColor());
-                g.setStroke(new BasicStroke(8, BasicStroke.CAP_ROUND,
-                        BasicStroke.JOIN_ROUND));
-                g.drawLine(sx, sy, ex, ey);
+                    renderer.paintSpace(g, sx, sy, ex, ey, route, i);
+                }
             }
-            g.setStroke(new BasicStroke(8, BasicStroke.CAP_ROUND,
-                    BasicStroke.JOIN_ROUND));
-            g.drawLine(sx, sy, ex, ey);
-
-            // Draw outline
-            g.setColor(Color.BLACK);
-            g.setStroke(new BasicStroke(10, BasicStroke.CAP_ROUND,
-                    BasicStroke.JOIN_ROUND));
-            // Only draw outline below
         }
 
         // Draw length number at midpoint

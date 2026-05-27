@@ -2,6 +2,7 @@ package board;
 
 import actors.Player;
 import enums.CardColour;
+import ui.SolidSpaceRenderer;
 
 import java.util.Map;
 
@@ -14,6 +15,7 @@ public class NormalRoute extends Route {
 
     public NormalRoute(City city1, City city2, int length, CardColour colour, ColourRule colourRule) {
         super(city1, city2, length, colour, colourRule);
+        initRenderer();
     }
 
     @Override
@@ -22,5 +24,10 @@ public class NormalRoute extends Route {
                                          int playerCount) {
         if (totalCards(cardToSpend) != getLength()) return false;
         return colourRule.canPayColourSpaces(cardToSpend, this.colour, this.length);
+    }
+
+    @Override
+    protected void initRenderer() {
+        rendererMap.put(new SolidSpaceRenderer(), length);
     }
 }

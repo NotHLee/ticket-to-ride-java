@@ -2,7 +2,9 @@ package board;
 
 import actors.Player;
 import enums.CardColour;
+import ui.RouteSpaceRenderer;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -17,6 +19,7 @@ public abstract class Route {
     protected Connection connection;
     protected final CardColour colour;
     protected final ColourRule colourRule;
+    protected final Map<RouteSpaceRenderer, Integer> rendererMap = new LinkedHashMap<>();
 
     /**
      * a route constructor
@@ -62,6 +65,11 @@ public abstract class Route {
     protected abstract boolean validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount);
 
     /**
+     * Initialize renderer to display the spaces of a route
+     */
+    protected abstract void initRenderer();
+
+    /**
      * Helper for subclasses whose total card spend must equal route length.
      */
     protected final int totalCards(Map<CardColour, Integer> cardToSpend) {
@@ -98,6 +106,8 @@ public abstract class Route {
     public Player getClaimedBy() {
         return claimedBy;
     }
+
+    public Map<RouteSpaceRenderer, Integer> getRendererMap() { return rendererMap;}
 
     // setter
     public void setConnection(Connection connection) { this.connection = connection;}

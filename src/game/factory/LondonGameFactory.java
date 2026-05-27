@@ -236,7 +236,7 @@ public class LondonGameFactory extends GameFactory {
 
         // Ferry routes
         addFerry(routes, c.get("Big Ben"), c.get("Waterloo"), 1, 1, false, CardColour.BLUE);
-        addFerry(routes, c.get("Big Ben"), c.get("Elephant & Castle"), 3, 1, true, CardColour.GREY);    // this is orignal blue, ferry and grey for demo only
+        addFerry(routes, c.get("Big Ben"), c.get("Elephant & Castle"), 3, 1, false, CardColour.ORANGE);    // this is orignal blue, ferry and grey for demo only
         addConnection(routes, c.get("Big Ben"), c.get("Trafalgar Square"), 1, true, CardColour.GREY);
 
         // DOUBLE
