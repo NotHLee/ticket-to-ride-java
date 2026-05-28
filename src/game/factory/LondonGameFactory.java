@@ -28,13 +28,14 @@ import ui.TicketChoiceHandler;
  */
 public class LondonGameFactory extends GameFactory {
 
-    public static final int PER_COLOR_TRAIN_AMOUNT = 6;
-    public static final int LOCOMOTIVE_AMOUNT = 8;
-    public static final int INITIAL_DRAW_AMOUNT = 4;
-    public static final int TRAIN_PER_PLAYER = 17;
-    public static final int INITIAL_DEST_DRAW = 3;
-    public static final int INITIAL_DEST_MIN = 2;
-    public static final int INITIAL_DEST_MAX = 3;
+    private static final int PER_COLOR_TRAIN_AMOUNT = 6;
+    private static final int LOCOMOTIVE_AMOUNT = 8;
+    private static final int INITIAL_DRAW_AMOUNT = 4;
+    private static final int TRAIN_PER_PLAYER = 17;
+    private static final int INITIAL_DEST_DRAW = 3;
+    private static final int INITIAL_DEST_MIN = 2;
+    private static final int INITIAL_DEST_MAX = 3;
+    private static final String MAP_RESOURCE = "/maps/london.json";
 
     /**
      * Constructs a LondonGameFactory.
@@ -152,14 +153,10 @@ public class LondonGameFactory extends GameFactory {
         return tickets;
     }
 
-    private static final String MAP_RESOURCE = "/maps/london.json";
-
     /**
-     * Loads the London board map from its JSON resource. Route subtypes are
-     * resolved via {@link BoardMapLoader}'s registry-based parser, so
-     * adding a new route variant requires no edits here.
+     * Loads the London board map from its JSON resource.
      *
-     * @return The fully populated representation of the board map.
+     * @return The board map
      */
     @Override
     protected BoardMap createBoardMap() {
