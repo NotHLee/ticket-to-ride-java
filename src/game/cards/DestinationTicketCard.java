@@ -1,6 +1,9 @@
 package cards;
 
 import board.City;
+import org.json.JSONObject;
+
+import java.util.function.Function;
 
 /**
  * Represents a destination ticket card that awards points if the player connects two cities.
@@ -10,10 +13,10 @@ import board.City;
  */
 public class DestinationTicketCard {
 
-    private int points;
+    private final int points;
     private boolean completed = false;
-    private City cityOne;
-    private City cityTwo;
+    private final City cityOne;
+    private final City cityTwo;
 
     /**
      * Constructs a destination ticket card.
@@ -26,6 +29,21 @@ public class DestinationTicketCard {
         this.cityTwo = cityTwo;
         this.cityOne = cityOne;
         this.points = points;
+    }
+
+    /**
+     * Builds a destination ticket from its JSON representation. Expected shape:
+     * <pre>{ "city1": "...", "city2": "...", "points": N }</pre>
+     *
+     * @param ticketJson JSON object for one ticket
+     * @param cityLookup resolves city names to City instances
+     * @return a new DestinationTicketCard
+     */
+    public static DestinationTicketCard fromJson(JSONObject ticketJson, Function<String, City> cityLookup) {
+        City cityOne = cityLookup.apply(ticketJson.getString("city1"));
+        City cityTwo = cityLookup.apply(ticketJson.getString("city2"));
+        int points = ticketJson.getInt("points");
+        return new DestinationTicketCard(cityOne, cityTwo, points);
     }
 
     /**

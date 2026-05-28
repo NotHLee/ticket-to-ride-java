@@ -1,5 +1,15 @@
 {
   "name": "London",
+  "trainPerPlayer": 17,
+  "initialTrainDraw": 4,
+  "initialDestDraw": 3,
+  "initialDestMin": 2,
+  "initialDestMax": 3,
+  "trainDeck": {
+    "perColorAmount": 6,
+    "locomotiveAmount": 8,
+    "colours": ["PINK", "BLUE", "YELLOW", "ORANGE", "BLACK", "GREEN"]
+  },
   "cities": [
     { "name": "Regent's Park",      "x": 250, "y": 80  },
     { "name": "King's Cross",       "x": 480, "y": 80  },
@@ -131,5 +141,27 @@
 
     { "city1": "Brick Lane", "city2": "Tower of London",
       "routes": [ { "type": "normal", "length": 3, "colour": "BLUE", "wild": false } ] }
+  ],
+  "destinationTickets": [
+    { "city1": "Baker Street",        "city2": "Brick Lane",       "points": 4  },
+    { "city1": "Baker Street",        "city2": "St Paul's",        "points": 9  },
+    { "city1": "St Paul's",           "city2": "Big Ben",          "points": 5  },
+    { "city1": "King's Cross",        "city2": "Waterloo",         "points": 8  },
+    { "city1": "Buckingham Palace",   "city2": "British Museum",   "points": 4  },
+    { "city1": "Buckingham Palace",   "city2": "Tower of London",  "points": 5  },
+    { "city1": "Buckingham Palace",   "city2": "Globe Theatre",    "points": 5  },
+    { "city1": "Hyde Park",           "city2": "Globe Theatre",    "points": 5  },
+    { "city1": "Hyde Park",           "city2": "Elephant & Castle","points": 5  },
+    { "city1": "Waterloo",            "city2": "Brick Lane",       "points": 4  },
+    { "city1": "Waterloo",            "city2": "Tower of London",  "points": 6  },
+    { "city1": "Trafalgar Square",    "city2": "Brick Lane",       "points": 7  },
+    { "city1": "Big Ben",             "city2": "Brick Lane",       "points": 5  },
+    { "city1": "Covent Garden",       "city2": "Elephant & Castle","points": 6  },
+    { "city1": "Regent's Park",       "city2": "Tower of London",  "points": 12 },
+    { "city1": "The Charterhouse",    "city2": "Elephant & Castle","points": 5  },
+    { "city1": "Piccadilly Circus",   "city2": "Elephant & Castle","points": 11 },
+    { "city1": "British Museum",      "city2": "Globe Theatre",    "points": 6  },
+    { "city1": "Brick Lane",          "city2": "Covent Garden",    "points": 11 },
+    { "city1": "King's Cross",        "city2": "Waterloo",         "points": 8  }
   ]
 }

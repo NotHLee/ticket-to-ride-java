@@ -2,7 +2,9 @@ package ui;
 
 import enums.TrainColour;
 import factory.GameFactory;
-import factory.GameVersionOption;
+import factory.MapOption;
+import factory.MapConfig;
+import factory.MapConfigLoader;
 import factory.PlayerConfig;
 
 import java.awt.BorderLayout;
@@ -46,7 +48,7 @@ public class StartFrame extends JFrame {
     private static final Color BACKGROUND = new Color(223, 214, 192);
     private static final Color ERROR_COLOUR = new Color(170, 30, 30);
 
-    private final JComboBox<GameVersionOption> mapCombo;
+    private final JComboBox<MapOption> mapCombo;
 
     private final List<PlayerRow> rows = new ArrayList<>();
     private final JPanel rowsPanel = new JPanel();
@@ -54,8 +56,8 @@ public class StartFrame extends JFrame {
     private final JButton removeBtn = new JButton("− Remove");
     private final JLabel errorLabel = new JLabel(" ");
 
-    public StartFrame(List<GameVersionOption> versions) {
-        this.mapCombo = new JComboBox<>(versions.toArray(new GameVersionOption[0]));
+    public StartFrame(List<MapOption> versions) {
+        this.mapCombo = new JComboBox<>(versions.toArray(new MapOption[0]));
         setTitle("Ticket To Ride");
         setSize(1100, 800);
         setLayout(new BorderLayout());
@@ -185,7 +187,7 @@ public class StartFrame extends JFrame {
     // ---- start ----
 
     private void onStart() {
-        List<PlayerConfig> configs = new ArrayList<>();
+        List<PlayerConfig> playerConfigs = new ArrayList<>();
         Set<TrainColour> seen = new HashSet<>();
         for (PlayerRow row : rows) {
             String name = row.name().trim();
@@ -198,15 +200,16 @@ public class StartFrame extends JFrame {
                 showError("Each player must pick a different colour.");
                 return;
             }
-            configs.add(new PlayerConfig(name, colour));
+            playerConfigs.add(new PlayerConfig(name, colour));
         }
 
-        GameVersionOption selected = (GameVersionOption) mapCombo.getSelectedItem();
+        MapOption selected = (MapOption) mapCombo.getSelectedItem();
         if (selected == null) {
             showError("Pick a map version.");
             return;
         }
-        GameFactory factory = selected.builder().apply(configs);
+        MapConfig mapConfig = new MapConfigLoader().load(selected.mapResource());
+        GameFactory factory = new GameFactory(playerConfigs, mapConfig);
         GameFrame frame = factory.createApp();
         frame.setVisible(true);
         setVisible(false);

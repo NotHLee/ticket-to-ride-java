@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 /**
  * Converts JSON map data into Route instances grouped by Connection.
@@ -17,11 +18,11 @@ import java.util.Map;
  */
 public class RouteJSONParser {
 
-    private final CityLookup cities;
+    private final Function<String, City> cityLookup;
     private final Map<String, Route.JsonFactory<? extends Route>> registry = new HashMap<>();
 
-    public RouteJSONParser(CityLookup cities) {
-        this.cities = cities;
+    public RouteJSONParser(Function<String, City>  cityLookup) {
+        this.cityLookup = cityLookup;
         registerRoute();
     }
 
@@ -45,8 +46,8 @@ public class RouteJSONParser {
         List<Route> all = new ArrayList<>();
         for (int i = 0; i < connections.length(); i++) {
             JSONObject conn = connections.getJSONObject(i);
-            City a = cities.get(conn.getString("city1"));
-            City b = cities.get(conn.getString("city2"));
+            City a = cityLookup.apply(conn.getString("city1"));
+            City b = cityLookup.apply(conn.getString("city2"));
             JSONArray routesJson = conn.getJSONArray("routes");
 
             List<Route> connectionRoutes = new ArrayList<>();
