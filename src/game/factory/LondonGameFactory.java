@@ -13,7 +13,6 @@ import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
 import decks.TrainCarCardDeck;
 import enums.CardColour;
-import enums.TrainColour;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -40,10 +39,10 @@ public class LondonGameFactory extends GameFactory {
     /**
      * Constructs a LondonGameFactory.
      *
-     * @param playerNames The list of participating player names.
+     * @param playerConfigs The (name, colour) pairs chosen for each player.
      */
-    public LondonGameFactory(List<String> playerNames) {
-        super(playerNames);
+    public LondonGameFactory(List<PlayerConfig> playerConfigs) {
+        super(playerConfigs);
     }
 
     /**
@@ -164,22 +163,18 @@ public class LondonGameFactory extends GameFactory {
     }
 
     /**
-     * Recreates exactly all registered entities returning a mapping representation holding individual player instance states.
+     * Builds player objects from each (name, colour) chosen on the start screen.
+     * The 2-5 range and colour uniqueness are enforced by the UI.
      *
-     * @param playerNames String list carrying provided identities.
-     * @return Generated active configured elements carrying individual colors assigned implicitly sequentially.
+     * @param playerConfigs Per-player configuration from the start screen.
+     * @return Constructed players, in the same order as the configs.
      */
     @Override
-    protected ArrayList<Player> createPlayers(List<String> playerNames) {
+    protected ArrayList<Player> createPlayers(List<PlayerConfig> playerConfigs) {
         ArrayList<Player> players = new ArrayList<>();
-        TrainColour[] colors = TrainColour.values();
-        if (playerNames.size() > colors.length) {
-            throw new IllegalArgumentException("Too many players");
+        for (PlayerConfig cfg : playerConfigs) {
+            players.add(new Player(cfg.name(), cfg.colour(), TRAIN_PER_PLAYER));
         }
-        for (int i = 0; i < playerNames.size(); i++) {
-            players.add(new Player(playerNames.get(i), colors[i], TRAIN_PER_PLAYER));
-        }
-
         return players;
     }
 

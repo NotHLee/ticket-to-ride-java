@@ -25,15 +25,15 @@ import ui.GameFrame;
  */
 public abstract class GameFactory {
 
-    private final List<String> playerNames;
+    private final List<PlayerConfig> playerConfigs;
 
     /**
      * Constructs the factory with the participating players.
      *
-     * @param playerNames The list of player names playing the game.
+     * @param playerConfigs The (name, colour) pairs chosen on the start screen.
      */
-    public GameFactory(List<String> playerNames) {
-        this.playerNames = playerNames;
+    public GameFactory(List<PlayerConfig> playerConfigs) {
+        this.playerConfigs = playerConfigs;
     }
 
     /**
@@ -59,7 +59,7 @@ public abstract class GameFactory {
         BoardMap boardMap = createBoardMap();
 
         // Create player object and assign train color
-        ArrayList<Player> players = createPlayers(playerNames);
+        ArrayList<Player> players = createPlayers(playerConfigs);
 
         // create the train card deck and shuffle cards
         TrainCarCardDeck trainCarCardDeck = createTrainCarCardDeck();
@@ -106,12 +106,12 @@ public abstract class GameFactory {
     protected abstract BoardMap createBoardMap();
 
     /**
-     * Converts a given list of strings into player objects with appropriate initial parameters.
+     * Converts the chosen (name, colour) configs into player objects.
      *
-     * @param playerNames List of player names.
+     * @param playerConfigs List of player configurations from the start screen.
      * @return A constructed list of valid {@link Player} entities.
      */
-    protected abstract ArrayList<Player> createPlayers(List<String> playerNames);
+    protected abstract ArrayList<Player> createPlayers(List<PlayerConfig> playerConfigs);
 
     /**
      * Configures the total standard deck of train car cards appropriate for the specific format.

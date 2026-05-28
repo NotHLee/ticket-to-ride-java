@@ -1,0 +1,135 @@
+{
+  "name": "London",
+  "cities": [
+    { "name": "Regent's Park",      "x": 250, "y": 80  },
+    { "name": "King's Cross",       "x": 480, "y": 80  },
+    { "name": "Baker Street",       "x": 180, "y": 220 },
+    { "name": "The Charterhouse",   "x": 530, "y": 220 },
+    { "name": "Brick Lane",         "x": 730, "y": 180 },
+    { "name": "British Museum",     "x": 340, "y": 280 },
+    { "name": "St Paul's",          "x": 540, "y": 330 },
+    { "name": "Tower of London",    "x": 750, "y": 310 },
+    { "name": "Piccadilly Circus",  "x": 230, "y": 390 },
+    { "name": "Covent Garden",      "x": 410, "y": 380 },
+    { "name": "Globe Theatre",      "x": 640, "y": 390 },
+    { "name": "Trafalgar Square",   "x": 350, "y": 450 },
+    { "name": "Waterloo",           "x": 470, "y": 470 },
+    { "name": "Hyde Park",          "x": 150, "y": 480 },
+    { "name": "Buckingham Palace",  "x": 270, "y": 540 },
+    { "name": "Big Ben",            "x": 390, "y": 540 },
+    { "name": "Elephant & Castle",  "x": 570, "y": 550 }
+  ],
+  "connections": [
+    { "city1": "Regent's Park", "city2": "Baker Street",
+      "routes": [ { "type": "normal", "length": 2, "colour": "BLUE",   "wild": false } ] },
+    { "city1": "Regent's Park", "city2": "King's Cross",
+      "routes": [ { "type": "normal", "length": 3, "colour": "GREEN",  "wild": false } ] },
+    { "city1": "Regent's Park", "city2": "British Museum",
+      "routes": [ { "type": "normal", "length": 3, "colour": "YELLOW", "wild": false } ] },
+
+    { "city1": "Baker Street", "city2": "British Museum",
+      "routes": [ { "type": "normal", "length": 4, "colour": "ORANGE", "wild": false } ] },
+    { "city1": "Baker Street", "city2": "Hyde Park",
+      "routes": [ { "type": "normal", "length": 4, "colour": "BLACK",  "wild": false } ] },
+    { "city1": "Baker Street", "city2": "Piccadilly Circus",
+      "routes": [ { "type": "normal", "length": 4, "colour": "GREY",   "wild": true  } ] },
+
+    { "city1": "Hyde Park", "city2": "Piccadilly Circus",
+      "routes": [
+        { "type": "normal", "length": 2, "colour": "GREY", "wild": true },
+        { "type": "normal", "length": 2, "colour": "GREY", "wild": true }
+      ] },
+    { "city1": "Hyde Park", "city2": "Buckingham Palace",
+      "routes": [
+        { "type": "normal", "length": 1, "colour": "YELLOW", "wild": false },
+        { "type": "normal", "length": 1, "colour": "ORANGE", "wild": false }
+      ] },
+
+    { "city1": "Buckingham Palace", "city2": "Piccadilly Circus",
+      "routes": [ { "type": "normal", "length": 2, "colour": "PINK",  "wild": false } ] },
+    { "city1": "Buckingham Palace", "city2": "Trafalgar Square",
+      "routes": [ { "type": "normal", "length": 2, "colour": "GREY",  "wild": true  } ] },
+    { "city1": "Buckingham Palace", "city2": "Big Ben",
+      "routes": [ { "type": "normal", "length": 2, "colour": "GREEN", "wild": false } ] },
+
+    { "city1": "Big Ben", "city2": "Waterloo",
+      "routes": [ { "type": "ferry", "length": 1, "locomotiveCost": 1, "colour": "BLUE",   "wild": false } ] },
+    { "city1": "Big Ben", "city2": "Elephant & Castle",
+      "routes": [ { "type": "ferry", "length": 3, "locomotiveCost": 1, "colour": "ORANGE", "wild": false } ] },
+    { "city1": "Big Ben", "city2": "Trafalgar Square",
+      "routes": [ { "type": "normal", "length": 1, "colour": "GREY", "wild": true } ] },
+
+    { "city1": "Trafalgar Square", "city2": "Covent Garden",
+      "routes": [
+        { "type": "normal", "length": 1, "colour": "BLACK", "wild": false },
+        { "type": "normal", "length": 1, "colour": "PINK",  "wild": false }
+      ] },
+    { "city1": "Trafalgar Square", "city2": "Piccadilly Circus",
+      "routes": [
+        { "type": "normal", "length": 1, "colour": "BLUE",   "wild": false },
+        { "type": "normal", "length": 1, "colour": "ORANGE", "wild": false }
+      ] },
+    { "city1": "Trafalgar Square", "city2": "Waterloo",
+      "routes": [ { "type": "normal", "length": 2, "colour": "GREY", "wild": true } ] },
+
+    { "city1": "Covent Garden", "city2": "British Museum",
+      "routes": [
+        { "type": "normal", "length": 1, "colour": "GREY", "wild": true },
+        { "type": "normal", "length": 1, "colour": "GREY", "wild": true }
+      ] },
+    { "city1": "Covent Garden", "city2": "Piccadilly Circus",
+      "routes": [
+        { "type": "normal", "length": 1, "colour": "GREEN",  "wild": false },
+        { "type": "normal", "length": 1, "colour": "YELLOW", "wild": false }
+      ] },
+    { "city1": "Covent Garden", "city2": "St Paul's",
+      "routes": [
+        { "type": "normal", "length": 3, "colour": "GREY", "wild": true },
+        { "type": "normal", "length": 3, "colour": "GREY", "wild": true }
+      ] },
+
+    { "city1": "British Museum", "city2": "Piccadilly Circus",
+      "routes": [ { "type": "normal", "length": 2, "colour": "GREY",  "wild": true  } ] },
+    { "city1": "British Museum", "city2": "King's Cross",
+      "routes": [ { "type": "normal", "length": 2, "colour": "BLACK", "wild": false } ] },
+    { "city1": "British Museum", "city2": "The Charterhouse",
+      "routes": [ { "type": "normal", "length": 4, "colour": "BLUE",  "wild": false } ] },
+
+    { "city1": "King's Cross", "city2": "The Charterhouse",
+      "routes": [ { "type": "normal", "length": 2, "colour": "PINK", "wild": false } ] },
+
+    { "city1": "Waterloo", "city2": "Globe Theatre",
+      "routes": [ { "type": "normal", "length": 2, "colour": "PINK",   "wild": false } ] },
+    { "city1": "Waterloo", "city2": "Elephant & Castle",
+      "routes": [ { "type": "normal", "length": 2, "colour": "ORANGE", "wild": false } ] },
+
+    { "city1": "Globe Theatre", "city2": "Tower of London",
+      "routes": [ { "type": "normal", "length": 3, "colour": "GREY",  "wild": true  } ] },
+    { "city1": "Globe Theatre", "city2": "Elephant & Castle",
+      "routes": [ { "type": "normal", "length": 2, "colour": "GREEN", "wild": false } ] },
+    { "city1": "Globe Theatre", "city2": "St Paul's",
+      "routes": [
+        { "type": "normal", "length": 1, "colour": "GREY", "wild": true },
+        { "type": "normal", "length": 1, "colour": "GREY", "wild": true }
+      ] },
+
+    { "city1": "Elephant & Castle", "city2": "Tower of London",
+      "routes": [ { "type": "normal", "length": 4, "colour": "BLACK", "wild": false } ] },
+
+    { "city1": "St Paul's", "city2": "Tower of London",
+      "routes": [
+        { "type": "normal", "length": 3, "colour": "PINK",   "wild": false },
+        { "type": "normal", "length": 3, "colour": "YELLOW", "wild": false }
+      ] },
+    { "city1": "St Paul's", "city2": "Brick Lane",
+      "routes": [ { "type": "normal", "length": 3, "colour": "ORANGE", "wild": false } ] },
+    { "city1": "St Paul's", "city2": "The Charterhouse",
+      "routes": [ { "type": "normal", "length": 1, "colour": "BLACK",  "wild": false } ] },
+
+    { "city1": "The Charterhouse", "city2": "Brick Lane",
+      "routes": [ { "type": "normal", "length": 3, "colour": "GREEN", "wild": false } ] },
+
+    { "city1": "Brick Lane", "city2": "Tower of London",
+      "routes": [ { "type": "normal", "length": 3, "colour": "BLUE", "wild": false } ] }
+  ]
+}
