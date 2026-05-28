@@ -48,11 +48,15 @@ public class DrawDestinationCardAction extends Action {
 
     /**
      * @param player player executing the action
-     * @return {@code true} if the destination deck still has cards
+     * @return {@link ActionResult#ok()} if the destination deck still has cards,
+     *     otherwise a failure with a descriptive message
      */
     @Override
-    public boolean validate(Player player) {
-        return !deck.isEmpty();
+    public ActionResult validate(Player player) {
+        if (deck.isEmpty()) {
+            return ActionResult.failure("The destination ticket deck is empty.");
+        }
+        return ActionResult.ok();
     }
 
     /**

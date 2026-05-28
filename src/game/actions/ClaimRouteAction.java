@@ -55,12 +55,19 @@ public class ClaimRouteAction extends Action {
      * given the current player count (e.g. double-route rules).
      *
      * @param player player executing the action
-     * @return {@code true} if the player can legally claim this route with the
-     *     specified cards
+     * @return {@link ActionResult#ok()} if the claim is legal, otherwise a
+     *     failure with a message indicating the specific reason
      */
     @Override
-    public boolean validate(Player player) {
-        return claimRoute.canClaim(player, cardToSpend, playerCount);
+    public ActionResult validate(Player player) {
+        if (claimRoute.isClaimed()) {
+            return ActionResult.failure("This route has already been claimed.");
+        }
+        if (!claimRoute.canClaim(player, cardToSpend, playerCount)) {
+            return ActionResult.failure(
+                    "Cannot claim this route — check that you have the required matching cards and that the parallel route is still available.");
+        }
+        return ActionResult.ok();
     }
 
     /**

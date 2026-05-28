@@ -25,11 +25,15 @@ public class DrawFromDeckAction extends Action {
 
     /**
      * @param player player executing the action
-     * @return {@code true} if the train car deck still has cards to draw
+     * @return {@link ActionResult#ok()} if the train car deck still has cards
+     *     to draw, otherwise a failure with a descriptive message
      */
     @Override
-    public boolean validate(Player player) {
-        return !trainCarCardPool.getTrainCarCarDeck().isEmpty();
+    public ActionResult validate(Player player) {
+        if (trainCarCardPool.getTrainCarCarDeck().isEmpty()) {
+            return ActionResult.failure("The train car deck is empty.");
+        }
+        return ActionResult.ok();
     }
 
     /**

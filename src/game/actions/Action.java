@@ -24,9 +24,10 @@ public abstract class Action {
      * Checks whether the given player may legally perform this action right now.
      *
      * @param player the player attempting the action
-     * @return {@code true} if the action is currently valid for the player
+     * @return an {@link ActionResult} indicating success or carrying a message
+     *     describing why the action is invalid
      */
-    public abstract boolean validate(Player player);
+    public abstract ActionResult validate(Player player);
 
     /**
      * Performs the action, applying its effects to the player and the game state.

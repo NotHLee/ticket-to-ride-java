@@ -38,14 +38,16 @@ public class DrawFaceUpCardAction extends Action {
 
     /**
      * @param player player executing the action
-     * @return {@code true} if the chosen index points to a non-null face-up card
+     * @return {@link ActionResult#ok()} if the chosen index points to a non-null
+     *     face-up card, otherwise a failure with a descriptive message
      */
     @Override
-    public boolean validate(Player player) {
+    public ActionResult validate(Player player) {
         TrainCarCard[] visible = trainCarCardPool.getFaceUpDisplay().getVisibleCards();
-        return cardIndex >= 0
-                && cardIndex < visible.length
-                && visible[cardIndex] != null;
+        if (cardIndex < 0 || cardIndex >= visible.length || visible[cardIndex] == null) {
+            return ActionResult.failure("No face-up card available at the chosen slot.");
+        }
+        return ActionResult.ok();
     }
 
     /**

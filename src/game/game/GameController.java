@@ -1,6 +1,7 @@
 package game;
 
 import actions.Action;
+import actions.ActionResult;
 import actors.Player;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -82,10 +83,11 @@ public class GameController {
 
         // failed to perform action
         Player player = game.getCurrentPlayer();
-        if (!action.validate(player)) {
+        ActionResult result = action.validate(player);
+        if (!result.isSuccess()) {
             JOptionPane.showMessageDialog(
                     null,
-                    "This action has failed to perform because you failed to meet the criteria",
+                    result.getMessage(),
                     "Invalid action",
                     JOptionPane.WARNING_MESSAGE
             );
