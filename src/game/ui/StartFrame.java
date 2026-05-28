@@ -2,7 +2,7 @@ package ui;
 
 import enums.TrainColour;
 import factory.GameFactory;
-import factory.LondonGameFactory;
+import factory.GameVersionOption;
 import factory.PlayerConfig;
 
 import java.awt.BorderLayout;
@@ -34,10 +34,10 @@ import javax.swing.SwingConstants;
 import java.awt.image.BufferedImage;
 
 /**
- * Start screen. The player adds between 2 and 5 player rows, picks each
- * player's name and TrainColour, then clicks Start Game. On valid input
- * the LondonGameFactory is constructed with the chosen PlayerConfigs and
- * the GameFrame is shown.
+ * Start screen. The user picks a map version, adds between 2 and 5 player
+ * rows, picks each player's name and TrainColour, then clicks Start Game.
+ * On valid input the GameFactory for the chosen version is built with the
+ * chosen PlayerConfigs and the GameFrame is shown.
  */
 public class StartFrame extends JFrame {
 
@@ -46,13 +46,16 @@ public class StartFrame extends JFrame {
     private static final Color BACKGROUND = new Color(223, 214, 192);
     private static final Color ERROR_COLOUR = new Color(170, 30, 30);
 
+    private final JComboBox<GameVersionOption> mapCombo;
+
     private final List<PlayerRow> rows = new ArrayList<>();
     private final JPanel rowsPanel = new JPanel();
     private final JButton addBtn = new JButton("+ Add Player");
     private final JButton removeBtn = new JButton("− Remove");
     private final JLabel errorLabel = new JLabel(" ");
 
-    public StartFrame() {
+    public StartFrame(List<GameVersionOption> versions) {
+        this.mapCombo = new JComboBox<>(versions.toArray(new GameVersionOption[0]));
         setTitle("Ticket To Ride");
         setSize(1100, 800);
         setLayout(new BorderLayout());
@@ -97,10 +100,20 @@ public class StartFrame extends JFrame {
         errorLabel.setHorizontalAlignment(SwingConstants.CENTER);
         errorLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        JPanel mapRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 4));
+        mapRow.setOpaque(false);
+        JLabel mapLabel = new JLabel("Map:");
+        mapLabel.setFont(mapLabel.getFont().deriveFont(Font.BOLD, 14f));
+        mapCombo.setPreferredSize(new Dimension(220, 32));
+        mapRow.add(mapLabel);
+        mapRow.add(mapCombo);
+
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
         center.setOpaque(false);
         center.add(Box.createVerticalGlue());
+        center.add(wrapCentered(mapRow));
+        center.add(Box.createVerticalStrut(16));
         center.add(wrapCentered(rowsPanel));
         center.add(Box.createVerticalStrut(8));
         center.add(wrapCentered(addRemoveBar));
@@ -188,7 +201,12 @@ public class StartFrame extends JFrame {
             configs.add(new PlayerConfig(name, colour));
         }
 
-        GameFactory factory = new LondonGameFactory(configs);
+        GameVersionOption selected = (GameVersionOption) mapCombo.getSelectedItem();
+        if (selected == null) {
+            showError("Pick a map version.");
+            return;
+        }
+        GameFactory factory = selected.builder().apply(configs);
         GameFrame frame = factory.createApp();
         frame.setVisible(true);
         setVisible(false);
