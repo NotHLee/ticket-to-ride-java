@@ -2,6 +2,7 @@ package board;
 
 import actors.Player;
 import enums.CardColour;
+import org.json.JSONObject;
 import ui.FerrySpaceRenderer;
 import ui.SolidSpaceRenderer;
 
@@ -24,6 +25,21 @@ public class FerryRoute extends Route {
         super(city1, city2, length, colour, colourRule);
         this.locomotiveCost = locomotiveCost;
         initRenderer();
+    }
+
+    /**
+     * Static factory used by {@link RouteJSONParser}. Knows how to read a
+     * ferry route's JSON shape.
+     *
+     * Expected JSON fields: length (int), colour (CardColour name),
+     * wild (bool), locomotiveCost (int).
+     */
+    public static FerryRoute fromJson(JSONObject json, City city1, City city2) {
+        int length = json.getInt("length");
+        CardColour colour = CardColour.valueOf(json.getString("colour"));
+        ColourRule rule = json.getBoolean("wild") ? new WildColourRule() : new FixedColourRule();
+        int locomotiveCost = json.getInt("locomotiveCost");
+        return new FerryRoute(city1, city2, length, colour, rule, locomotiveCost);
     }
 
     /**
