@@ -88,7 +88,7 @@ public class MapConfigLoader {
         return tickets;
     }
 
-    private MapConfig.TrainDeckSpec parseTrainDeck(JSONObject obj) {
+    private TrainDeckConfig parseTrainDeck(JSONObject obj) {
         int perColor = obj.getInt("perColorAmount");
         int locos = obj.getInt("locomotiveAmount");
         JSONArray coloursArr = obj.getJSONArray("colours");
@@ -96,6 +96,6 @@ public class MapConfigLoader {
         for (int i = 0; i < coloursArr.length(); i++) {
             colours.add(CardColour.valueOf(coloursArr.getString(i)));
         }
-        return new MapConfig.TrainDeckSpec(perColor, locos, colours);
+        return new TrainDeckConfig(perColor, locos, colours);
     }
 }

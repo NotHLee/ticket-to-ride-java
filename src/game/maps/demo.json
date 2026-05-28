@@ -1,0 +1,47 @@
+{
+  "name": "Demo",
+  "trainPerPlayer": 12,
+  "initialTrainDraw": 3,
+  "initialDestDraw": 2,
+  "initialDestMin": 1,
+  "initialDestMax": 2,
+  "trainDeck": {
+    "perColorAmount": 4,
+    "locomotiveAmount": 4,
+    "colours": ["BLUE", "GREEN", "YELLOW", "ORANGE", "BLACK", "PINK"]
+  },
+  "cities": [
+    { "name": "Alpha",   "x": 200, "y": 150 },
+    { "name": "Beta",    "x": 450, "y": 150 },
+    { "name": "Gamma",   "x": 700, "y": 150 },
+    { "name": "Delta",   "x": 300, "y": 420 },
+    { "name": "Epsilon", "x": 620, "y": 420 }
+  ],
+  "connections": [
+    { "city1": "Alpha", "city2": "Beta",
+      "routes": [ { "type": "normal", "length": 2, "colour": "BLUE",  "wild": false } ] },
+
+    { "city1": "Beta", "city2": "Gamma",
+      "routes": [ { "type": "normal", "length": 3, "colour": "GREEN", "wild": false } ] },
+
+    { "city1": "Alpha", "city2": "Delta",
+      "routes": [ { "type": "ferry", "length": 2, "locomotiveCost": 1, "colour": "ORANGE", "wild": false } ] },
+
+    { "city1": "Beta", "city2": "Delta",
+      "routes": [
+        { "type": "normal", "length": 1, "colour": "PINK",   "wild": false },
+        { "type": "normal", "length": 1, "colour": "YELLOW", "wild": false }
+      ] },
+
+    { "city1": "Delta", "city2": "Epsilon",
+      "routes": [ { "type": "normal", "length": 4, "colour": "GREY", "wild": true } ] },
+
+    { "city1": "Epsilon", "city2": "Gamma",
+      "routes": [ { "type": "normal", "length": 2, "colour": "BLACK", "wild": false } ] }
+  ],
+  "destinationTickets": [
+    { "city1": "Alpha", "city2": "Gamma",   "points": 8 },
+    { "city1": "Delta", "city2": "Gamma",   "points": 6 },
+    { "city1": "Alpha", "city2": "Epsilon", "points": 7 }
+  ]
+}

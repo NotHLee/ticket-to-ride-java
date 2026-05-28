@@ -24,10 +24,7 @@ import ui.TicketChoiceHandler;
 /**
  * Builds every component of one Ticket to Ride game. The map-specific data
  * (board topology, deck composition, ticket list, per-player constants) all
- * come from a {@link MapConfig} parsed from JSON, so this class needs no
- * subclasses to add a new map — just ship a new JSON file.
- *
- * @author Lim Lay Ean
+ * come from a {@link MapConfig} parsed from JSON.
  */
 public class GameFactory {
 
@@ -95,7 +92,7 @@ public class GameFactory {
     }
 
     private TrainCarCardDeck createTrainCarCardDeck() {
-        MapConfig.TrainDeckSpec spec = mapConfig.trainDeck();
+        TrainDeckConfig spec = mapConfig.trainDeck();
         List<TrainCarCard> cards = new ArrayList<>();
         for (CardColour colour : spec.colours()) {
             for (int i = 0; i < spec.perColorAmount(); i++) {
