@@ -2,7 +2,6 @@ package factory;
 
 import board.BoardMap;
 import cards.DestinationTicketCard;
-import enums.CardColour;
 
 import java.util.List;
 
@@ -26,15 +25,7 @@ public record MapConfig(
         int initialDestDraw,
         int initialDestMin,
         int initialDestMax,
-        TrainDeckSpec trainDeck,
+        TrainDeckConfig trainDeck,
         List<DestinationTicketCard> destinationTickets
 ) {
-    /**
-     * Train car deck composition.
-     *
-     * @param perColorAmount  cards per coloured suit
-     * @param locomotiveAmount number of LOCOMOTIVE cards
-     * @param colours          colours included in the deck
-     */
-    public record TrainDeckSpec(int perColorAmount, int locomotiveAmount, List<CardColour> colours) {}
 }
