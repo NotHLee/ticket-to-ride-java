@@ -98,8 +98,7 @@ public class FerryRoute extends Route {
             return "You need " + deficit + " more locomotive"
                     + (deficit == 1 ? "" : "s") + " (or 3 substitute cards each) to pay the ferry icons.";
         }
-        int provided4Colour = cardToSpend.getOrDefault(this.colour, 0);
-        return colourRule.describeColourShortfall(colourSpaces, this.colour, provided4Colour);
+        return colourRule.describeColourShortfall(colourSpaces, this.colour, cardToSpend);
     }
 
     @Override
