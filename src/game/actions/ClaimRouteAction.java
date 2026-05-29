@@ -102,4 +102,18 @@ public class ClaimRouteAction extends Action {
         trainCarCardPool.getDiscardPile().addCards(cardRemove);
         trainCarCardPool.settleCards();
     }
+
+    @Override
+    public String describeForLog(Player player) {
+        StringBuilder cards = new StringBuilder();
+        boolean first = true;
+        for (Map.Entry<CardColour, Integer> entry : cardToSpend.entrySet()) {
+            if (entry.getValue() == null || entry.getValue() == 0) continue;
+            if (!first) cards.append(" + ");
+            cards.append(entry.getValue()).append(' ').append(entry.getKey().name().toLowerCase());
+            first = false;
+        }
+        return "claims " + claimRoute.getCity1().getName() + " -> "
+                + claimRoute.getCity2().getName() + " with " + cards + " cards";
+    }
 }

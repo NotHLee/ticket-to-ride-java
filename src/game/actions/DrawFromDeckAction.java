@@ -49,4 +49,9 @@ public class DrawFromDeckAction extends Action {
         player.addTrainCarCard(card);
         trainCarCardPool.settleCards();
     }
+
+    @Override
+    public String describeForLog(Player player) {
+        return "draws 1 blind train car card";
+    }
 }

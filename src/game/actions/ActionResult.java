@@ -3,7 +3,7 @@ package actions;
 import actions.exceptions.ActionException;
 
 /**
- * Result of validating an {@link Action}. On failure it carries the
+ * Result of validating an {@link Action}. On failure, it carries the
  * {@link ActionException} that explains why
  */
 public class ActionResult {
@@ -26,10 +26,6 @@ public class ActionResult {
 
     public boolean isSuccess() {
         return failure == null;
-    }
-
-    public ActionException getFailure() {
-        return failure;
     }
 
     public String getMessage() {

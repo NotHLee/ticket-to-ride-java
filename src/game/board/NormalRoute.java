@@ -43,9 +43,9 @@ public class NormalRoute extends Route {
             throw new InvalidCardCountException(getLength(), provided);
         }
         if (!colourRule.canPayColourSpaces(cardToSpend, this.colour, this.length)) {
-            int provided4Colour = cardToSpend.getOrDefault(this.colour, 0)
+            int providedColour = cardToSpend.getOrDefault(this.colour, 0)
                     + cardToSpend.getOrDefault(CardColour.LOCOMOTIVE, 0);
-            throw colourRule.describeColourShortfall(this.length, this.colour, provided4Colour);
+            throw colourRule.describeColourShortfall(this.length, this.colour, providedColour);
         }
     }
 

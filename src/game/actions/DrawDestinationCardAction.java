@@ -1,5 +1,6 @@
 package actions;
 
+import actions.exceptions.EmptyDestinationDeckException;
 import actors.Player;
 import cards.DestinationTicketCard;
 import decks.DestinationTicketCardDeck;
@@ -22,6 +23,7 @@ public class DrawDestinationCardAction extends Action {
     private final int cardsDraw;
     private final int minDraw;
     private final int maxDraw;
+    private int kept = 0;
 
     /**
      * @param deck the destination card deck
@@ -75,9 +77,11 @@ public class DrawDestinationCardAction extends Action {
 
         // if only left minimum amount of cards then the player have to take all cannot choose
         if (deck.getAmountCards() <= minDraw){
-            for (int i = 0; i<deck.getAmountCards();i++){
+            int forced = deck.getAmountCards();
+            for (int i = 0; i < forced; i++){
                 player.addDestinationCard(deck.draw());
             }
+            kept = forced;
             return;
         }
 
@@ -85,16 +89,22 @@ public class DrawDestinationCardAction extends Action {
             drawn.add(deck.draw());
         }
 
-        ArrayList<DestinationTicketCard> kept =
+        ArrayList<DestinationTicketCard> chosen =
                 choiceHandler.chooseTickets(drawn, minDraw, maxDraw, player);
 
-        for (DestinationTicketCard card : kept) {
+        for (DestinationTicketCard card : chosen) {
             player.addDestinationCard(card);
         }
 
-        drawn.removeAll(kept);
+        drawn.removeAll(chosen);
         for (DestinationTicketCard card : drawn) {
             deck.returnToBottom(card);
         }
+        kept = chosen.size();
+    }
+
+    @Override
+    public String describeForLog(Player player) {
+        return "draws " + kept + " destination ticket" + (kept == 1 ? "" : "s");
     }
 }

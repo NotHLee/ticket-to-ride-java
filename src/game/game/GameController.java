@@ -5,6 +5,7 @@ import actions.ActionResult;
 import actors.Player;
 import java.util.List;
 import javax.swing.JOptionPane;
+import log.ActionLogEntry;
 import ui.EndGameDialog;
 import ui.GameFrame;
 
@@ -95,6 +96,11 @@ public class GameController {
         }
 
         action.execute(player);
+
+        game.getActionLog().append(new ActionLogEntry(
+                game.getRoundNumber(),
+                player.getName(),
+                action.describeForLog(player)));
 
         if (game.checkTurnEnd(action) || game.isPlayerStuck()) {
             player.updateTicketCompleted();

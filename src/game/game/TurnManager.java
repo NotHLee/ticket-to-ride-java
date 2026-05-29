@@ -18,6 +18,8 @@ public class TurnManager {
 
     private Player currentPlayer;
     private final Queue<Player> turnQueue;
+    private final int playerCount;
+    private int turnsTaken = 0;
     private final List<TurnListener> listeners = new ArrayList<>();
     private int turnCostUsed = 0;
     private static final int MAX_COST_SINGLE_TURN = 2;
@@ -30,6 +32,7 @@ public class TurnManager {
     public TurnManager(List<Player> players) {
         turnQueue = new ArrayDeque<>(players);
         currentPlayer = turnQueue.peek();
+        playerCount = players.size();
     }
 
     /**
@@ -39,7 +42,16 @@ public class TurnManager {
         turnQueue.add(turnQueue.remove());
         this.currentPlayer = turnQueue.peek();
         this.turnCostUsed = 0;
+        this.turnsTaken++;
         notifyListeners();
+    }
+
+    /**
+     * @return the current round number, starting at 1. Increments after every
+     *     full cycle through the player queue.
+     */
+    public int getRoundNumber() {
+        return (turnsTaken / playerCount) + 1;
     }
 
     /**

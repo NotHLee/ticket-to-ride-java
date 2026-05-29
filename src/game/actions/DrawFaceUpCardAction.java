@@ -19,6 +19,7 @@ public class DrawFaceUpCardAction extends Action {
     private final int cardIndex;
     private final int locomotiveDrawCost;
     private final boolean targetIsLocomotive;
+    private TrainCarCard drawnCard;
 
     /**
      * @param trainCarCardPool pool containing the face-up display and deck
@@ -60,9 +61,15 @@ public class DrawFaceUpCardAction extends Action {
      */
     @Override
     public void execute(Player player) {
-        TrainCarCard card = trainCarCardPool.getFaceUpDisplay().drawCard(cardIndex);
-        player.addTrainCarCard(card);
+        drawnCard = trainCarCardPool.getFaceUpDisplay().drawCard(cardIndex);
+        player.addTrainCarCard(drawnCard);
         trainCarCardPool.settleCards();
+    }
+
+    @Override
+    public String describeForLog(Player player) {
+        String colour = drawnCard != null ? drawnCard.getColour().name().toLowerCase() : "card";
+        return "draws 1 " + colour + " card from the face-up display";
     }
 
     /**

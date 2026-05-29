@@ -5,7 +5,8 @@ import actors.Player;
 /**
  * Base class for all player actions in the game (e.g. claiming a route, drawing
  * cards). Subclasses define how the action is validated against the current
- * game state and how it mutates that state when executed.
+ * game state, how it mutates that state when executed, and how it should appear
+ * in the per-turn action log after a successful execution.
  *
  * @author Lim Lay Ean
  */
@@ -24,8 +25,9 @@ public abstract class Action {
      * Checks whether the given player may legally perform this action right now.
      *
      * @param player the player attempting the action
-     * @return an {@link ActionResult} indicating success or carrying a message
-     *     describing why the action is invalid
+     * @return an {@link ActionResult} indicating success or carrying the typed
+     *     {@link actions.exceptions.ActionException} describing why the action
+     *     is invalid
      */
     public abstract ActionResult validate(Player player);
 
@@ -35,6 +37,17 @@ public abstract class Action {
      * @param player the player performing the action
      */
     public abstract void execute(Player player);
+
+    /**
+     * Produces the log line describing what this action just did, in the form
+     * appended after the player's name (e.g. {@code "claims London – Paris with 3 PINK cards"}).
+     * Called only after a successful {@link #execute(Player)}, so subclasses may
+     * rely on state captured during execution.
+     *
+     * @param player the player who performed the action
+     * @return description for the action log
+     */
+    public abstract String describeForLog(Player player);
 
     /**
      * @return the number of turns this action costs

@@ -6,6 +6,7 @@ import board.BoardMap;
 import bonus.EndGameBonusStrategy;
 import decks.DestinationTicketCardDeck;
 import decks.TrainCarCardPool;
+import log.ActionLog;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -29,6 +30,7 @@ public class Game {
     private final TrainCarCardPool trainCarCardPool;
     private final TurnManager turnManager;
     private final List<EndGameBonusStrategy> endGameBonusStrategies;
+    private final ActionLog actionLog = new ActionLog();
 
     // end game flags & variables
     private boolean finalRound = false;
@@ -264,5 +266,13 @@ public class Game {
 
     public List<Player> getPlayers() {
         return Collections.unmodifiableList(players);
+    }
+
+    public int getRoundNumber() {
+        return turnManager.getRoundNumber();
+    }
+
+    public ActionLog getActionLog() {
+        return actionLog;
     }
 }

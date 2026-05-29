@@ -54,6 +54,8 @@ public class GameFrame extends JFrame {
         playerPanel = new PlayerPanel(game.getPlayers());
 
         headerPanel = new HeaderPanel();
+        headerPanel.getViewLogButton().addActionListener(
+                e -> ActionLogDialog.show(this, game.getActionLog()));
         deckDisplayPanel = new DeckDisplayPanel(
                 game.getTrainCarCardCoordinator().getFaceUpDisplay(),
                 game.getTrainCarCardCoordinator().getTrainCarCarDeck(),
