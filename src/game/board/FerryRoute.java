@@ -1,5 +1,8 @@
 package board;
 
+import actions.exceptions.ClaimRouteException;
+import actions.exceptions.InsufficientLocomotiveException;
+import actions.exceptions.InvalidCardCountException;
 import actors.Player;
 import enums.CardColour;
 import org.json.JSONObject;
@@ -46,14 +49,20 @@ public class FerryRoute extends Route {
      * Search across all valid allocations of locomotive cards between icon
      * payment and colour-space wilds. For each viable split, use colour rule to determine
      * whether the leftover non-locomotive cards form a legal colour-space payment.
+     * If no allocation succeeds, diagnose the best matching reason and throw it.
      */
     @Override
-    protected boolean validateClaimCards(Player player,
-                                         Map<CardColour, Integer> cardToSpend,
-                                         int playerCount) {
+    protected void validateClaimCards(Player player,
+                                      Map<CardColour, Integer> cardToSpend,
+                                      int playerCount) throws ClaimRouteException {
+        int provided = totalCards(cardToSpend);
+        if (provided != this.length) {
+            throw new InvalidCardCountException(this.length, provided);
+        }
+
         int colourSpaces = this.length - this.locomotiveCost;
         int totalLocos = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE, 0);
-        int nonLocoTotal = totalCards(cardToSpend) - totalLocos;
+        int nonLocoTotal = provided - totalLocos;
 
         int maxLocosForIcons = Math.min(totalLocos, this.locomotiveCost);
         for (int locosForIcons = 0; locosForIcons <= maxLocosForIcons; locosForIcons++) {
@@ -68,10 +77,29 @@ public class FerryRoute extends Route {
             if (nonLocoForColour + locoForColour != colourSpaces) continue;
 
             if (tryColourSpaceAllocations(cardToSpend, nonLocoForColour, locoForColour, colourSpaces)) {
-                return true;
+                return;
             }
         }
-        return false;
+
+        throw diagnoseFailure(cardToSpend, totalLocos, nonLocoTotal, colourSpaces);
+    }
+
+    /**
+     * Pick the most relevant failure reason. If the player can't even cover the
+     * locomotive icons (with the 3-for-1 substitution as a fallback), it's a
+     * locomotive shortage; otherwise it's a colour-space payment issue.
+     */
+    private ClaimRouteException diagnoseFailure(Map<CardColour, Integer> cardToSpend,
+                                                int totalLocos,
+                                                int nonLocoTotal,
+                                                int colourSpaces) {
+        int substitutableLocos = nonLocoTotal / SUBSTITUTION_RATE;
+        int locoCoverage = totalLocos + substitutableLocos;
+        if (locoCoverage < this.locomotiveCost) {
+            return new InsufficientLocomotiveException(this.locomotiveCost - locoCoverage);
+        }
+        int provided4Colour = cardToSpend.getOrDefault(this.colour, 0);
+        return colourRule.describeColourShortfall(colourSpaces, this.colour, provided4Colour);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package board;
 
+import actions.exceptions.ClaimRouteException;
+import actions.exceptions.InvalidCardCountException;
 import actors.Player;
 import enums.CardColour;
 import org.json.JSONObject;
@@ -33,11 +35,18 @@ public class NormalRoute extends Route {
     }
 
     @Override
-    protected boolean validateClaimCards(Player player,
-                                         Map<CardColour, Integer> cardToSpend,
-                                         int playerCount) {
-        if (totalCards(cardToSpend) != getLength()) return false;
-        return colourRule.canPayColourSpaces(cardToSpend, this.colour, this.length);
+    protected void validateClaimCards(Player player,
+                                      Map<CardColour, Integer> cardToSpend,
+                                      int playerCount) throws ClaimRouteException {
+        int provided = totalCards(cardToSpend);
+        if (provided != getLength()) {
+            throw new InvalidCardCountException(getLength(), provided);
+        }
+        if (!colourRule.canPayColourSpaces(cardToSpend, this.colour, this.length)) {
+            int provided4Colour = cardToSpend.getOrDefault(this.colour, 0)
+                    + cardToSpend.getOrDefault(CardColour.LOCOMOTIVE, 0);
+            throw colourRule.describeColourShortfall(this.length, this.colour, provided4Colour);
+        }
     }
 
     @Override
