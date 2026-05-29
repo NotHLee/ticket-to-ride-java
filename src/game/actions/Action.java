@@ -25,9 +25,8 @@ public abstract class Action {
      * Checks whether the given player may legally perform this action right now.
      *
      * @param player the player attempting the action
-     * @return an {@link ActionResult} indicating success or carrying the typed
-     *     {@link actions.exceptions.ActionException} describing why the action
-     *     is invalid
+     * @return an {@link ActionResult} indicating success, or carrying a
+     *     human-readable reason describing why the action is invalid
      */
     public abstract ActionResult validate(Player player);
 

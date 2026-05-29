@@ -1,34 +1,43 @@
 package actions;
 
-import actions.exceptions.ActionException;
-
 /**
- * Result of validating an {@link Action}. On failure, it carries the
- * {@link ActionException} that explains why
+ * Result of validating an {@link Action}. On success it carries no message; on
+ * failure it carries a human-readable reason explaining why the action was
+ * rejected, suitable for display to the player.
  */
 public class ActionResult {
 
     private static final ActionResult OK = new ActionResult(null);
 
-    private final ActionException failure;
+    private final String message;
 
-    private ActionResult(ActionException failure) {
-        this.failure = failure;
+    private ActionResult(String message) {
+        this.message = message;
     }
 
+    /**
+     * @return the shared success result
+     */
     public static ActionResult ok() {
         return OK;
     }
 
-    public static ActionResult failure(ActionException failure) {
-        return new ActionResult(failure);
+    /**
+     * @param message reason the action was rejected
+     * @return a failure result carrying the given reason
+     */
+    public static ActionResult failure(String message) {
+        return new ActionResult(message);
     }
 
     public boolean isSuccess() {
-        return failure == null;
+        return message == null;
     }
 
+    /**
+     * @return the failure reason, or {@code null} on success
+     */
     public String getMessage() {
-        return failure == null ? null : failure.getMessage();
+        return message;
     }
 }

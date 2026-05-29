@@ -1,6 +1,5 @@
 package board;
 
-import actions.exceptions.InsufficientColourCardsException;
 import enums.CardColour;
 
 import java.util.Map;
@@ -32,9 +31,10 @@ public class WildColourRule implements ColourRule {
     }
 
     @Override
-    public InsufficientColourCardsException describeColourShortfall(int spaces,
-                                                                    CardColour routeColour,
-                                                                    int providedForColour) {
-        return InsufficientColourCardsException.wildMismatch(spaces);
+    public String describeColourShortfall(int spaces,
+                                          CardColour routeColour,
+                                          int providedForColour) {
+        return "This grey route needs " + spaces
+                + " cards of a single colour (locomotives may substitute).";
     }
 }

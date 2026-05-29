@@ -1,6 +1,5 @@
 package actions;
 
-import actions.exceptions.EmptyDestinationDeckException;
 import actors.Player;
 import cards.DestinationTicketCard;
 import decks.DestinationTicketCardDeck;
@@ -51,12 +50,12 @@ public class DrawDestinationCardAction extends Action {
     /**
      * @param player player executing the action
      * @return {@link ActionResult#ok()} if the destination deck still has cards,
-     *     otherwise a failure carrying an {@link EmptyDestinationDeckException}
+     *     otherwise a failure
      */
     @Override
     public ActionResult validate(Player player) {
         if (deck.isEmpty()) {
-            return ActionResult.failure(new EmptyDestinationDeckException());
+            return ActionResult.failure("The destination ticket deck is empty.");
         }
         return ActionResult.ok();
     }

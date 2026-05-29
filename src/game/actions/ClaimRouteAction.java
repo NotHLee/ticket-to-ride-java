@@ -1,7 +1,5 @@
 package actions;
 
-import actions.exceptions.ClaimRouteException;
-import actions.exceptions.RouteAlreadyClaimedException;
 import actors.Player;
 import board.BoardMap;
 import board.Route;
@@ -52,26 +50,21 @@ public class ClaimRouteAction extends Action {
     }
 
     /**
-     * Validates the claim by delegating to the route, which throws a specific
-     * {@link ClaimRouteException} indicating the exact reason the claim was
-     * rejected (e.g. missing locomotive, wrong colour, parallel route already
-     * owned).
+     * Validates the claim by delegating to the route, which returns the reason
+     * the claim was rejected (e.g. missing locomotive, wrong colour, parallel
+     * route already owned), or {@code null} if it is legal.
      *
      * @param player player executing the action
      * @return {@link ActionResult#ok()} if the claim is legal, otherwise a
-     *     failure carrying the typed exception with a precise message
+     *     failure carrying the reason
      */
     @Override
     public ActionResult validate(Player player) {
         if (claimRoute.isClaimed()) {
-            return ActionResult.failure(new RouteAlreadyClaimedException(claimRoute));
+            return ActionResult.failure("This route has already been claimed.");
         }
-        try {
-            claimRoute.checkClaim(player, cardToSpend, playerCount);
-        } catch (ClaimRouteException e) {
-            return ActionResult.failure(e);
-        }
-        return ActionResult.ok();
+        String error = claimRoute.checkClaim(player, cardToSpend, playerCount);
+        return error == null ? ActionResult.ok() : ActionResult.failure(error);
     }
 
     /**

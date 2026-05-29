@@ -1,6 +1,5 @@
 package board;
 
-import actions.exceptions.InsufficientColourCardsException;
 import enums.CardColour;
 
 import java.util.Map;
@@ -26,9 +25,11 @@ public class FixedColourRule implements ColourRule {
     }
 
     @Override
-    public InsufficientColourCardsException describeColourShortfall(int spaces,
-                                                                    CardColour routeColour,
-                                                                    int providedForColour) {
-        return new InsufficientColourCardsException(routeColour, spaces, providedForColour);
+    public String describeColourShortfall(int spaces,
+                                          CardColour routeColour,
+                                          int providedForColour) {
+        return "This route needs " + spaces + " "
+                + routeColour.name().toLowerCase() + " (or locomotive) cards, but you provided "
+                + providedForColour + ".";
     }
 }

@@ -1,8 +1,5 @@
 package board;
 
-import actions.exceptions.ClaimRouteException;
-import actions.exceptions.InsufficientLocomotiveException;
-import actions.exceptions.InvalidCardCountException;
 import actors.Player;
 import enums.CardColour;
 import org.json.JSONObject;
@@ -49,15 +46,16 @@ public class FerryRoute extends Route {
      * Search across all valid allocations of locomotive cards between icon
      * payment and colour-space wilds. For each viable split, use colour rule to determine
      * whether the leftover non-locomotive cards form a legal colour-space payment.
-     * If no allocation succeeds, diagnose the best matching reason and throw it.
+     * If no allocation succeeds, diagnose the best matching reason and return it.
      */
     @Override
-    protected void validateClaimCards(Player player,
-                                      Map<CardColour, Integer> cardToSpend,
-                                      int playerCount) throws ClaimRouteException {
+    protected String validateClaimCards(Player player,
+                                        Map<CardColour, Integer> cardToSpend,
+                                        int playerCount) {
         int provided = totalCards(cardToSpend);
         if (provided != this.length) {
-            throw new InvalidCardCountException(this.length, provided);
+            return "This route needs exactly " + this.length
+                    + " cards, but you provided " + provided + ".";
         }
 
         int colourSpaces = this.length - this.locomotiveCost;
@@ -77,11 +75,11 @@ public class FerryRoute extends Route {
             if (nonLocoForColour + locoForColour != colourSpaces) continue;
 
             if (tryColourSpaceAllocations(cardToSpend, nonLocoForColour, locoForColour, colourSpaces)) {
-                return;
+                return null;
             }
         }
 
-        throw diagnoseFailure(cardToSpend, totalLocos, nonLocoTotal, colourSpaces);
+        return diagnoseFailure(cardToSpend, totalLocos, nonLocoTotal, colourSpaces);
     }
 
     /**
@@ -89,14 +87,16 @@ public class FerryRoute extends Route {
      * locomotive icons (with the 3-for-1 substitution as a fallback), it's a
      * locomotive shortage; otherwise it's a colour-space payment issue.
      */
-    private ClaimRouteException diagnoseFailure(Map<CardColour, Integer> cardToSpend,
-                                                int totalLocos,
-                                                int nonLocoTotal,
-                                                int colourSpaces) {
+    private String diagnoseFailure(Map<CardColour, Integer> cardToSpend,
+                                   int totalLocos,
+                                   int nonLocoTotal,
+                                   int colourSpaces) {
         int substitutableLocos = nonLocoTotal / SUBSTITUTION_RATE;
         int locoCoverage = totalLocos + substitutableLocos;
         if (locoCoverage < this.locomotiveCost) {
-            return new InsufficientLocomotiveException(this.locomotiveCost - locoCoverage);
+            int deficit = this.locomotiveCost - locoCoverage;
+            return "You need " + deficit + " more locomotive"
+                    + (deficit == 1 ? "" : "s") + " (or 3 substitute cards each) to pay the ferry icons.";
         }
         int provided4Colour = cardToSpend.getOrDefault(this.colour, 0);
         return colourRule.describeColourShortfall(colourSpaces, this.colour, provided4Colour);

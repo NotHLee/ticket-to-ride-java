@@ -1,6 +1,5 @@
 package board;
 
-import actions.exceptions.ClaimRouteException;
 import actors.Player;
 import enums.CardColour;
 import ui.RouteSpaceRenderer;
@@ -46,27 +45,28 @@ public abstract class Route {
      * @param player player claiming the route
      * @param cardToSpend cards the player is offering
      * @param playerCount number of players in the game
-     * @throws ClaimRouteException with a specific subtype describing why the claim
-     *     was rejected (parallel-route rule, wrong card count, wrong colour, missing
+     * @return {@code null} if the claim is legal, otherwise the reason it was
+     *     rejected (parallel-route rule, wrong card count, wrong colour, missing
      *     locomotives, etc.)
      */
-    public final void checkClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount)
-            throws ClaimRouteException {
-        connection.checkClaimable(player, playerCount);
-        validateClaimCards(player, cardToSpend, playerCount);
+    public final String checkClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
+        String connectionError = connection.checkClaimable(player, playerCount);
+        if (connectionError != null) {
+            return connectionError;
+        }
+        return validateClaimCards(player, cardToSpend, playerCount);
     }
 
     /**
      * Validates the cards used to claim the route. Implemented by each route
-     * subclass since the rules differ per type. Implementations must throw a
-     * specific {@link ClaimRouteException} subclass on failure.
+     * subclass since the rules differ per type.
      *
      * @param player player claiming the route
      * @param cardToSpend cards used to claim the route
      * @param playerCount number of players in the game
+     * @return {@code null} if the cards are a valid payment, otherwise the reason
      */
-    protected abstract void validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount)
-            throws ClaimRouteException;
+    protected abstract String validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount);
 
     /**
      * Initialize renderer to display the spaces of a route

@@ -1,6 +1,5 @@
 package board;
 
-import actions.exceptions.InsufficientColourCardsException;
 import enums.CardColour;
 
 import java.util.Map;
@@ -23,15 +22,15 @@ public interface ColourRule {
                                int spaces);
 
     /**
-     * Builds the exception describing why this rule rejected the colour-space
+     * Builds the message describing why this rule rejected the colour-space
      * payment. Each rule owns its own failure message.
      *
      * @param spaces            number of colour-space cells that went unpaid
      * @param routeColour       the route's primary colour
      * @param providedForColour number of cards the player offered toward the colour spaces
-     * @return the typed exception to throw for the rejected claim
+     * @return the reason explaining the rejected claim
      */
-    InsufficientColourCardsException describeColourShortfall(int spaces,
-                                                            CardColour routeColour,
-                                                            int providedForColour);
+    String describeColourShortfall(int spaces,
+                                   CardColour routeColour,
+                                   int providedForColour);
 }
