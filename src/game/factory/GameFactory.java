@@ -3,9 +3,13 @@ package factory;
 import actions.DrawDestinationCardAction;
 import actors.Player;
 import board.BoardMap;
+import board.City;
+import board.Route;
+import board.RouteJSONParser;
 import bonus.DestTicketBonusStrategy;
 import bonus.EndGameBonusStrategy;
 import bonus.LongestPathBonusStrategy;
+import cards.DestinationTicketCard;
 import cards.TrainCarCard;
 import decks.DestinationTicketCardDeck;
 import decks.DiscardPile;
@@ -16,30 +20,41 @@ import enums.CardColour;
 import game.Game;
 import game.GameController;
 import game.TurnManager;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
+
+import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+
 import ui.GameFrame;
 import ui.TicketChoiceHandler;
 
 /**
  * Builds every component of one Ticket to Ride game. The map-specific data
- * (board topology, deck composition, ticket list, per-player constants) all
- * come from a {@link MapConfig} parsed from JSON.
+ * (board topology, deck composition, ticket list, per-player constants) is
+ * parsed directly from the map JSON resource by the {@code create} methods.
+ * The JSON carries cities, connections, deck composition, ticket list and
+ * per-map constants.
  */
 public class GameFactory {
 
     private static final int INITIAL_DEST_TURN_COST = 2;
 
     private final List<PlayerConfig> playerConfigs;
-    private final MapConfig mapConfig;
+    private final JSONObject root;
 
     /**
      * @param playerConfigs the (name, colour) pairs chosen on the start screen
-     * @param mapConfig     the parsed map JSON for the chosen variant
+     * @param mapResource   classpath path to the map JSON, e.g. {@code "/maps/london.json"}
      */
-    public GameFactory(List<PlayerConfig> playerConfigs, MapConfig mapConfig) {
+    public GameFactory(List<PlayerConfig> playerConfigs, String mapResource) {
         this.playerConfigs = playerConfigs;
-        this.mapConfig = mapConfig;
+        this.root = readJson(mapResource);
     }
 
     /**
@@ -56,17 +71,29 @@ public class GameFactory {
     }
 
     /**
-     * Instantiates and connects all the critical inner components needed for a new game.
+     * Instantiates and connects all the inner components needed for a new game.
      *
      * @return a fully initialized {@link Game} object
      */
     public Game createGame() {
-        BoardMap boardMap = mapConfig.boardMap();
-        ArrayList<Player> players = createPlayers();
-        TrainCarCardDeck trainCarCardDeck = createTrainCarCardDeck();
-        DestinationTicketCardDeck destDeck = createDestinationDeck();
+        Map<String, City> cityMap = createCitiesLookup(root.getJSONArray("cities"));
+        Function<String, City> cityLookup = name -> {
+            City c = cityMap.get(name);
+            if (c == null) throw new IllegalArgumentException("Unknown city: " + name);
+            return c;
+        };
 
-        drawInitialCards(trainCarCardDeck, destDeck, players);
+        BoardMap boardMap = createBoardMap(cityMap, root.getJSONArray("connections"), cityLookup);
+        ArrayList<Player> players = createPlayers(root.getInt("trainPerPlayer"));
+        TrainCarCardDeck trainCarCardDeck = createTrainCarCardDeck(root.getJSONObject("trainDeck"));
+        DestinationTicketCardDeck destDeck =
+                createDestinationDeck(root.getJSONArray("destinationTickets"), cityLookup);
+
+        drawInitialCards(trainCarCardDeck, destDeck, players,
+                root.getInt("initialTrainDraw"),
+                root.getInt("initialDestDraw"),
+                root.getInt("initialDestMin"),
+                root.getInt("initialDestMax"));
 
         FaceUpDisplay faceUpDisplay = new FaceUpDisplay(trainCarCardDeck);
         DiscardPile discardPile = new DiscardPile();
@@ -83,46 +110,65 @@ public class GameFactory {
                 destDeck);
     }
 
-    private ArrayList<Player> createPlayers() {
+    private BoardMap createBoardMap(Map<String, City> cityMap, JSONArray connections,
+                                    Function<String, City> cityLookup) {
+        ArrayList<City> cities = new ArrayList<>(cityMap.values());
+        ArrayList<Route> routes = new ArrayList<>(
+                new RouteJSONParser(cityLookup).parseConnections(connections));
+        return new BoardMap(cities, routes);
+    }
+
+    private ArrayList<Player> createPlayers(int trainPerPlayer) {
         ArrayList<Player> players = new ArrayList<>();
         for (PlayerConfig cfg : playerConfigs) {
-            players.add(new Player(cfg.name(), cfg.colour(), mapConfig.trainPerPlayer()));
+            players.add(new Player(cfg.name(), cfg.colour(), trainPerPlayer));
         }
         return players;
     }
 
-    private TrainCarCardDeck createTrainCarCardDeck() {
-        TrainDeckConfig spec = mapConfig.trainDeck();
+    private TrainCarCardDeck createTrainCarCardDeck(JSONObject obj) {
+        int perColor = obj.getInt("perColorAmount");
+        int locos = obj.getInt("locomotiveAmount");
+        JSONArray coloursArr = obj.getJSONArray("colours");
         List<TrainCarCard> cards = new ArrayList<>();
-        for (CardColour colour : spec.colours()) {
-            for (int i = 0; i < spec.perColorAmount(); i++) {
+        for (int i = 0; i < coloursArr.length(); i++) {
+            CardColour colour = CardColour.valueOf(coloursArr.getString(i));
+            for (int j = 0; j < perColor; j++) {
                 cards.add(new TrainCarCard(colour, false));
             }
         }
-        for (int i = 0; i < spec.locomotiveAmount(); i++) {
+        for (int i = 0; i < locos; i++) {
             cards.add(new TrainCarCard(CardColour.LOCOMOTIVE, true));
         }
         return new TrainCarCardDeck(cards);
     }
 
-    private DestinationTicketCardDeck createDestinationDeck() {
-        return new DestinationTicketCardDeck(new ArrayList<>(mapConfig.destinationTickets()));
+    private DestinationTicketCardDeck createDestinationDeck(JSONArray arr, Function<String, City> cityLookup) {
+        List<DestinationTicketCard> tickets = new ArrayList<>();
+        for (int i = 0; i < arr.length(); i++) {
+            tickets.add(DestinationTicketCard.fromJson(arr.getJSONObject(i), cityLookup));
+        }
+        return new DestinationTicketCardDeck(tickets);
     }
 
     private void drawInitialCards(TrainCarCardDeck trainCarCardDeck,
                                   DestinationTicketCardDeck destDeck,
-                                  List<Player> players) {
+                                  List<Player> players,
+                                  int initialTrainDraw,
+                                  int initialDestDraw,
+                                  int initialDestMin,
+                                  int initialDestMax) {
         for (Player player : players) {
-            for (int j = 0; j < mapConfig.initialTrainDraw(); j++) {
+            for (int j = 0; j < initialTrainDraw; j++) {
                 TrainCarCard card = trainCarCardDeck.drawCard();
                 player.addTrainCarCard(card);
             }
             DrawDestinationCardAction action = new DrawDestinationCardAction(
                     destDeck,
                     new TicketChoiceHandler(),
-                    mapConfig.initialDestDraw(),
-                    mapConfig.initialDestMin(),
-                    mapConfig.initialDestMax(),
+                    initialDestDraw,
+                    initialDestMin,
+                    initialDestMax,
                     INITIAL_DEST_TURN_COST);
             action.execute(player);
         }
@@ -133,5 +179,26 @@ public class GameFactory {
         strategies.add(new LongestPathBonusStrategy());
         strategies.add(new DestTicketBonusStrategy());
         return strategies;
+    }
+
+    private Map<String, City> createCitiesLookup(JSONArray arr) {
+        Map<String, City> map = new HashMap<>();
+        for (int i = 0; i < arr.length(); i++)   {
+            JSONObject c = arr.getJSONObject(i);
+            String cityName = c.getString("name");
+            map.put(cityName, City.fromJson(c));
+        }
+        return map;
+    }
+
+    private JSONObject readJson(String resourcePath) {
+        try (InputStream in = GameFactory.class.getResourceAsStream(resourcePath)) {
+            if (in == null) {
+                throw new IllegalArgumentException("Map resource not found on classpath: " + resourcePath);
+            }
+            return new JSONObject(new JSONTokener(in));
+        } catch (java.io.IOException e) {
+            throw new RuntimeException("Failed to read map resource: " + resourcePath, e);
+        }
     }
 }

@@ -35,14 +35,14 @@ public class DestinationTicketCard {
      * Builds a destination ticket from its JSON representation. Expected shape:
      * <pre>{ "city1": "...", "city2": "...", "points": N }</pre>
      *
-     * @param ticketJson JSON object for one ticket
+     * @param json JSON object for one ticket
      * @param cityLookup resolves city names to City instances
      * @return a new DestinationTicketCard
      */
-    public static DestinationTicketCard fromJson(JSONObject ticketJson, Function<String, City> cityLookup) {
-        City cityOne = cityLookup.apply(ticketJson.getString("city1"));
-        City cityTwo = cityLookup.apply(ticketJson.getString("city2"));
-        int points = ticketJson.getInt("points");
+    public static DestinationTicketCard fromJson(JSONObject json, Function<String, City> cityLookup) {
+        City cityOne = cityLookup.apply(json.getString("city1"));
+        City cityTwo = cityLookup.apply(json.getString("city2"));
+        int points = json.getInt("points");
         return new DestinationTicketCard(cityOne, cityTwo, points);
     }
 

@@ -3,8 +3,6 @@ package ui;
 import enums.TrainColour;
 import factory.GameFactory;
 import factory.MapOption;
-import factory.MapConfig;
-import factory.MapConfigLoader;
 import factory.PlayerConfig;
 
 import java.awt.BorderLayout;
@@ -208,8 +206,7 @@ public class StartFrame extends JFrame {
             showError("Pick a map version.");
             return;
         }
-        MapConfig mapConfig = new MapConfigLoader().load(selected.mapResource());
-        GameFactory factory = new GameFactory(playerConfigs, mapConfig);
+        GameFactory factory = new GameFactory(playerConfigs, selected.mapResource());
         GameFrame frame = factory.createApp();
         frame.setVisible(true);
         setVisible(false);

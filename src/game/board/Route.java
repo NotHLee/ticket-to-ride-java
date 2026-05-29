@@ -3,7 +3,6 @@ package board;
 import actions.exceptions.ClaimRouteException;
 import actors.Player;
 import enums.CardColour;
-import org.json.JSONObject;
 import ui.RouteSpaceRenderer;
 
 import java.util.LinkedHashMap;
@@ -13,17 +12,6 @@ import java.util.Map;
  * Abstract base class representing a route between two cities.
  */
 public abstract class Route {
-
-    /**
-     * Each Route subclass exposes a static factory method matching this
-     * signature and registers it with {@link RouteJSONParser}.
-     * Generic so the parser preserves the concrete subtype without casts,
-     * and so adding a new subtype is a one-line registry entry.
-     */
-    @FunctionalInterface
-    public interface JsonFactory<R extends Route> {
-        R fromJson(JSONObject routeJson, City city1, City city2);
-    }
 
     protected final City city1;
     protected final City city2;

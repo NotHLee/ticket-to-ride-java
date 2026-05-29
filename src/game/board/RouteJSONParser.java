@@ -19,9 +19,9 @@ import java.util.function.Function;
 public class RouteJSONParser {
 
     private final Function<String, City> cityLookup;
-    private final Map<String, Route.JsonFactory<? extends Route>> registry = new HashMap<>();
+    private final Map<String, RouteJsonFactory<? extends Route>> registry = new HashMap<>();
 
-    public RouteJSONParser(Function<String, City>  cityLookup) {
+    public RouteJSONParser(Function<String, City> cityLookup) {
         this.cityLookup = cityLookup;
         registerRoute();
     }
@@ -66,7 +66,7 @@ public class RouteJSONParser {
 
     private Route parseOne(JSONObject routeJson, City a, City b) {
         String type = routeJson.getString("type");
-        Route.JsonFactory<? extends Route> factory = registry.get(type);
+        RouteJsonFactory<? extends Route> factory = registry.get(type);
         if (factory == null) {
             throw new IllegalArgumentException("Unknown route type: " + type);
         }
