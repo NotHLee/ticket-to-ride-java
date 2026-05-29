@@ -1,40 +1,38 @@
 package actions;
 
+import actions.exceptions.ActionException;
+
 /**
- * Result of validating an {@link Action}. Carries a success flag and, on
- * failure, a human-readable message describing why the action could not be
- * performed so the UI can surface it directly to the player.
+ * Result of validating an {@link Action}. On failure it carries the
+ * {@link ActionException} that explains why
  */
 public class ActionResult {
 
-    private final boolean success;
-    private final String message;
+    private static final ActionResult OK = new ActionResult(null);
 
-    private ActionResult(boolean success, String message) {
-        this.success = success;
-        this.message = message;
+    private final ActionException failure;
+
+    private ActionResult(ActionException failure) {
+        this.failure = failure;
     }
 
-    /**
-     * @return a result indicating the action is valid
-     */
     public static ActionResult ok() {
-        return new ActionResult(true, null);
+        return OK;
     }
 
-    /**
-     * @param message reason the action is invalid, shown to the player
-     * @return a result indicating the action is invalid
-     */
-    public static ActionResult failure(String message) {
-        return new ActionResult(false, message);
+    public static ActionResult failure(ActionException failure) {
+        return new ActionResult(failure);
     }
 
     public boolean isSuccess() {
-        return success;
+        return failure == null;
+    }
+
+    public ActionException getFailure() {
+        return failure;
     }
 
     public String getMessage() {
-        return message;
+        return failure == null ? null : failure.getMessage();
     }
 }

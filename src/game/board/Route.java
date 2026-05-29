@@ -1,5 +1,6 @@
 package board;
 
+import actions.exceptions.ClaimRouteException;
 import actors.Player;
 import enums.CardColour;
 import org.json.JSONObject;
@@ -55,26 +56,29 @@ public abstract class Route {
      * subtypes cannot skip the connection check.
      *
      * @param player player claiming the route
-     * @param cardToSpend card used to claim the route
+     * @param cardToSpend cards the player is offering
      * @param playerCount number of players in the game
-     * @return true if the route may be claimed with this payment
+     * @throws ClaimRouteException with a specific subtype describing why the claim
+     *     was rejected (parallel-route rule, wrong card count, wrong colour, missing
+     *     locomotives, etc.)
      */
-    public final boolean canClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
-        // Route might be a double route, so it depends on number of players on whether this is claimable
-        if (!connection.canBeClaimBy(player, playerCount)) return false;
-        return validateClaimCards(player, cardToSpend, playerCount);
+    public final void checkClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount)
+            throws ClaimRouteException {
+        connection.checkClaimable(player, playerCount);
+        validateClaimCards(player, cardToSpend, playerCount);
     }
 
     /**
-     * Validates the cards used to claim the route. It should be implemented
-     * by each route subclass as the rules are different for every route.
+     * Validates the cards used to claim the route. Implemented by each route
+     * subclass since the rules differ per type. Implementations must throw a
+     * specific {@link ClaimRouteException} subclass on failure.
      *
      * @param player player claiming the route
-     * @param cardToSpend card use to claim the route
-     * @param playerCount number of player in the game
-     * @return boolean
+     * @param cardToSpend cards used to claim the route
+     * @param playerCount number of players in the game
      */
-    protected abstract boolean validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount);
+    protected abstract void validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount)
+            throws ClaimRouteException;
 
     /**
      * Initialize renderer to display the spaces of a route

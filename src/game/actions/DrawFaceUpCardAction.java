@@ -1,5 +1,6 @@
 package actions;
 
+import actions.exceptions.EmptyFaceUpSlotException;
 import actors.Player;
 import cards.TrainCarCard;
 import decks.TrainCarCardPool;
@@ -39,13 +40,14 @@ public class DrawFaceUpCardAction extends Action {
     /**
      * @param player player executing the action
      * @return {@link ActionResult#ok()} if the chosen index points to a non-null
-     *     face-up card, otherwise a failure with a descriptive message
+     *     face-up card, otherwise a failure carrying an
+     *     {@link EmptyFaceUpSlotException}
      */
     @Override
     public ActionResult validate(Player player) {
         TrainCarCard[] visible = trainCarCardPool.getFaceUpDisplay().getVisibleCards();
         if (cardIndex < 0 || cardIndex >= visible.length || visible[cardIndex] == null) {
-            return ActionResult.failure("No face-up card available at the chosen slot.");
+            return ActionResult.failure(new EmptyFaceUpSlotException(cardIndex));
         }
         return ActionResult.ok();
     }

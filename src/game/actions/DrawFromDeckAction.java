@@ -1,5 +1,6 @@
 package actions;
 
+import actions.exceptions.EmptyTrainDeckException;
 import actors.Player;
 import cards.TrainCarCard;
 import decks.TrainCarCardPool;
@@ -26,12 +27,12 @@ public class DrawFromDeckAction extends Action {
     /**
      * @param player player executing the action
      * @return {@link ActionResult#ok()} if the train car deck still has cards
-     *     to draw, otherwise a failure with a descriptive message
+     *     to draw, otherwise a failure carrying an {@link EmptyTrainDeckException}
      */
     @Override
     public ActionResult validate(Player player) {
         if (trainCarCardPool.getTrainCarCarDeck().isEmpty()) {
-            return ActionResult.failure("The train car deck is empty.");
+            return ActionResult.failure(new EmptyTrainDeckException());
         }
         return ActionResult.ok();
     }

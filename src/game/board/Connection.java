@@ -1,5 +1,7 @@
 package board;
 
+import actions.exceptions.ClaimRouteException;
+import actions.exceptions.ParallelRouteBlockedException;
 import actors.Player;
 
 import java.util.List;
@@ -31,29 +33,27 @@ public class Connection {
     }
 
     /**
-     * Checks whether a player can claim a route on this connection.
+     * Throws if the player cannot claim a route on this connection
      *
      * @param player      player trying to claim the route
      * @param playerCount number of players in the game
-     * @return true if the player can claim a route on this connection
+     * @throws ParallelRouteBlockedException when the same player already owns the
+     *     parallel route, or when the double-route rule (≤3 players) is violated
      */
-    public boolean canBeClaimBy(Player player, int playerCount) {
-        // same player cannot claim more than one route
+    public void checkClaimable(Player player, int playerCount) throws ClaimRouteException {
         for (Route r : routes) {
             if (r.isClaimed() && r.getClaimedBy() == player) {
-                return false;
+                throw ParallelRouteBlockedException.sameOwner();
             }
         }
 
-        // if player count is lesser than or equal to 3 then the route beside the claimed route cannot be claimed
         if (playerCount <= PLAYER_RULE_COUNT) {
             for (Route r : routes) {
                 if (r.isClaimed()) {
-                    return false;
+                    throw ParallelRouteBlockedException.doubleRouteRule();
                 }
             }
         }
-        return true;
     }
 
     public City getCity1() {
