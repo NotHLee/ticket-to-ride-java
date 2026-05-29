@@ -30,9 +30,9 @@ public interface ColourRule {
      * @param cardToSpend the full set of cards the player offered for the claim
      * @return the reason explaining the rejected claim
      */
-    String describeColourShortfall(int spaces,
-                                   CardColour routeColour,
-                                   Map<CardColour, Integer> cardToSpend);
+    String describeRejection(int spaces,
+                             CardColour routeColour,
+                             Map<CardColour, Integer> cardToSpend);
 
     /**
      * Formats a card spend as a human-readable list, e.g. {@code "3 green, 1 black"}.

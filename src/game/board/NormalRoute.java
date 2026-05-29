@@ -42,7 +42,7 @@ public class NormalRoute extends Route {
                     + " cards, but you provided " + provided + ".";
         }
         if (!colourRule.canPayColourSpaces(cardToSpend, this.colour, this.length)) {
-            return colourRule.describeColourShortfall(this.length, this.colour, cardToSpend);
+            return colourRule.describeRejection(this.length, this.colour, cardToSpend);
         }
         return null;
     }

@@ -31,9 +31,9 @@ public class WildColourRule implements ColourRule {
     }
 
     @Override
-    public String describeColourShortfall(int spaces,
-                                          CardColour routeColour,
-                                          Map<CardColour, Integer> cardToSpend) {
+    public String describeRejection(int spaces,
+                                    CardColour routeColour,
+                                    Map<CardColour, Integer> cardToSpend) {
         return "This grey route needs " + spaces
                 + " cards of a single colour (locomotives may substitute), but you provided "
                 + ColourRule.describeSpend(cardToSpend) + ".";

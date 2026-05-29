@@ -25,9 +25,9 @@ public class FixedColourRule implements ColourRule {
     }
 
     @Override
-    public String describeColourShortfall(int spaces,
-                                          CardColour routeColour,
-                                          Map<CardColour, Integer> cardToSpend) {
+    public String describeRejection(int spaces,
+                                    CardColour routeColour,
+                                    Map<CardColour, Integer> cardToSpend) {
         return "This route needs " + spaces + " "
                 + routeColour.name().toLowerCase() + " (or locomotive) cards, but you provided "
                 + ColourRule.describeSpend(cardToSpend) + ".";
