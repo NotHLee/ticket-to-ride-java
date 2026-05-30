@@ -65,7 +65,9 @@ public class GameFactory {
      */
     public GameFrame createApp() {
         Game game = createGame();
-        GameController controller = new GameController(game);
+        TurnManager turnManager = new TurnManager(game.getPlayers());
+        EndGameManager endGameManager = new EndGameManager(game.getPlayers(), createEndGameBonusStrategies());
+        GameController controller = new GameController(game, turnManager, endGameManager);
         GameFrame frame = new GameFrame(game, controller);
         controller.attachFrame(frame);
         return frame;
@@ -100,15 +102,10 @@ public class GameFactory {
         DiscardPile discardPile = new DiscardPile();
         TrainCarCardPool trainCarCardPool = new TrainCarCardPool(trainCarCardDeck, discardPile, faceUpDisplay);
 
-        TurnManager turnManager = new TurnManager(players);
-        EndGameManager endGameManager = new EndGameManager(players, createEndGameBonusStrategies());
-
         return new Game(
                 boardMap,
                 players,
                 trainCarCardPool,
-                turnManager,
-                endGameManager,
                 destDeck);
     }
 

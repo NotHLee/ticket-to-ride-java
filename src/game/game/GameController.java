@@ -10,11 +10,16 @@ import ui.EndGameDialog;
 import ui.GameFrame;
 
 /**
- * Controller orchestrating interactions between the view (UI components) and the main Game model.
+ * Controller orchestrating interactions between the view (UI components) and the
+ * game model. It owns the turn flow ({@link TurnManager}) and the end-game
+ * lifecycle ({@link EndGameManager}), driving them against the shared
+ * {@link Game} state.
  */
 public class GameController {
 
     private final Game game;
+    private final TurnManager turnManager;
+    private final EndGameManager endGameManager;
     private GameFrame gameFrame;
 
     private boolean finalRoundNotified = false;
@@ -23,9 +28,13 @@ public class GameController {
      * Constructs a GameController.
      *
      * @param game The primary Game state model.
+     * @param turnManager The manager responsible for rotating turns.
+     * @param endGameManager The manager responsible for the final round, scoring and winners.
      */
-    public GameController(Game game) {
+    public GameController(Game game, TurnManager turnManager, EndGameManager endGameManager) {
         this.game = game;
+        this.turnManager = turnManager;
+        this.endGameManager = endGameManager;
     }
 
     /**
@@ -42,9 +51,9 @@ public class GameController {
         game.getPlayers().forEach(p -> p.addListener(gameFrame.getPlayerHandDisplayPanel()));
 
         // turn manager
-        game.addTurnListener(gameFrame.getHeaderPanel());
-        game.addTurnListener(gameFrame.getPlayerPanel());
-        game.addTurnListener(gameFrame.getPlayerHandDisplayPanel());
+        turnManager.addListener(gameFrame.getHeaderPanel());
+        turnManager.addListener(gameFrame.getPlayerPanel());
+        turnManager.addListener(gameFrame.getPlayerHandDisplayPanel());
 
         // face up display
         game.getTrainCarCardCoordinator().getFaceUpDisplay().addListener(gameFrame.getDeckDisplayPanel().getFaceUpDisplayPanel());
@@ -56,9 +65,9 @@ public class GameController {
         game.getMaps().addListener(gameFrame.getBoardPanel());
 
         // set initial player in panels
-        gameFrame.getPlayerPanel().setCurrentPlayer(game.getCurrentPlayer());
-        gameFrame.getPlayerHandDisplayPanel().setPlayer(game.getCurrentPlayer());
-        gameFrame.getHeaderPanel().setCurrentPlayer(game.getCurrentPlayer());
+        gameFrame.getPlayerPanel().setCurrentPlayer(turnManager.getCurrentPlayer());
+        gameFrame.getPlayerHandDisplayPanel().setPlayer(turnManager.getCurrentPlayer());
+        gameFrame.getHeaderPanel().setCurrentPlayer(turnManager.getCurrentPlayer());
     }
 
     /**
@@ -67,12 +76,12 @@ public class GameController {
      * @param action The Action attempting to be processed.
      */
     public void execute(Action action) {
-        if (game.isGameEnd() || action == null) {
+        if (endGameManager.isGameEnd() || action == null) {
             return;
         }
 
         // insufficient cost
-        if (!game.canExecuteAction(action)) {
+        if (!turnManager.canExecuteAction(action)) {
             JOptionPane.showMessageDialog(
                     null,
                     "Choose another action:\n1. Draw non-locomotive train car card from face up cards\n2. Draw from blind deck",
@@ -83,7 +92,7 @@ public class GameController {
         }
 
         // failed to perform action
-        Player player = game.getCurrentPlayer();
+        Player player = turnManager.getCurrentPlayer();
         Result result = action.validate(player);
         if (!result.isSuccess()) {
             JOptionPane.showMessageDialog(
@@ -98,11 +107,11 @@ public class GameController {
         action.execute(player);
 
         game.getActionLog().append(new ActionLogEntry(
-                game.getRoundNumber(),
+                turnManager.getRoundNumber(),
                 player.getName(),
                 action.describeForLog(player)));
 
-        if (game.checkTurnEnd(action) || game.isPlayerStuck()) {
+        if (turnManager.consumeTurnCostAndCheckEnd(action) || isPlayerStuck()) {
             player.updateTicketCompleted();
             nextTurn();
         }
@@ -112,27 +121,27 @@ public class GameController {
      * Advances to the next player's turn and triggers the final round notifications if relevant.
      */
     public void nextTurn() {
-        game.checkFinalRound(game.getCurrentPlayer());
-        game.resetTurnCost();
+        endGameManager.checkFinalRound(turnManager.getCurrentPlayer());
+        turnManager.resetTurnCost();
 
-        if (game.isFinalRound() && !finalRoundNotified) {
+        if (endGameManager.isFinalRound() && !finalRoundNotified) {
             EndGameDialog.showFinalRound();
             finalRoundNotified = true;
         }
 
         // 1. Explicitly deduct a turn if we are in the final round
-        game.advanceFinalTurn();
+        endGameManager.advanceFinalTurn();
 
         // 2. Check if the final round is completely over
-        if (game.isFinalRoundOver()) {
+        if (endGameManager.isFinalRoundOver()) {
             endGame();
             return;
         }
 
-        game.nextTurn();
+        turnManager.nextTurn();
         JOptionPane.showMessageDialog(
                 null,
-                game.getCurrentPlayer().getName() + "'s turn!",
+                turnManager.getCurrentPlayer().getName() + "'s turn!",
                 "Next Turn",
                 JOptionPane.INFORMATION_MESSAGE
         );
@@ -142,12 +151,33 @@ public class GameController {
      * Ends the game and displays the relevant Game Over UIs.
      */
     private void endGame() {
-        List<Player> winners = game.endGame();
+        List<Player> winners = endGameManager.endGame();
 
         // show end game ui
         EndGameDialog.showFinalScore(game.getPlayers());
         EndGameDialog.showWinner(winners);
         EndGameDialog.showGameOver();
         gameFrame.dispose();
+    }
+
+    /**
+     * @return the player whose turn it currently is.
+     */
+    public Player getCurrentPlayer() {
+        return turnManager.getCurrentPlayer();
+    }
+
+    /**
+     * Detects a draw soft-lock during a player's turn.
+     * A soft-lock occurs if a player has spent some turn cost (e.g., drawing one card) but no
+     * valid cost-1 draw actions remain available in the train car card pool.
+     *
+     * @return true if the player is stuck and their turn must end forcibly, false otherwise.
+     */
+    private boolean isPlayerStuck() {
+        if (turnManager.getTurnCostUsed() == 0) {
+            return false;
+        }
+        return !game.getTrainCarCardCoordinator().canPerformAnyCostOneDraw();
     }
 }

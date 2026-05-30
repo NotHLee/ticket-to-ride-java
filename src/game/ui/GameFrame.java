@@ -38,7 +38,7 @@ public class GameFrame extends JFrame {
             // Player clicked a route
             SwingRouteChoiceHandler routeHandler = new SwingRouteChoiceHandler();
             Map<CardColour, Integer> cards = routeHandler.chooseCardsToSpend(
-                    game.getCurrentPlayer()
+                    controller.getCurrentPlayer()
             );
 
             // Player cancelled
