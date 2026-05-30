@@ -110,6 +110,24 @@ public class TrainCarCardPool {
         return canDrawFaceUpNonLoco || canDrawFromDeck;
     }
 
+        /**
+     * Registers a listener notified whenever the face-up display changes.
+     *
+     * @param listener the listener to register on the face-up display
+     */
+    public void addFaceUpDisplayListener(FaceUpDisplayListener listener) {
+        faceUpDisplay.addListener(listener);
+    }
+
+    /**
+     * Registers a listener notified whenever the blind deck changes.
+     *
+     * @param listener the listener to register on the blind deck
+     */
+    public void addTrainCarDeckListener(TrainCarDeckListener listener) {
+        trainCarCardDeck.addListener(listener);
+    }
+
     /**
      * @return the blind draw deck
      */

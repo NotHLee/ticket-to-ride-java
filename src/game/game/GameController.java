@@ -56,10 +56,10 @@ public class GameController {
         turnManager.addListener(gameFrame.getPlayerHandDisplayPanel());
 
         // face up display
-        game.getTrainCarCardCoordinator().getFaceUpDisplay().addListener(gameFrame.getDeckDisplayPanel().getFaceUpDisplayPanel());
+        game.getTrainCarCardCoordinator().addFaceUpDisplayListener(gameFrame.getDeckDisplayPanel().getFaceUpDisplayPanel());
 
         // train car deck
-        game.getTrainCarCardCoordinator().getTrainCarCarDeck().addListener(gameFrame.getDeckDisplayPanel().getTrainCarCardDeckPanel());
+        game.getTrainCarCardCoordinator().addTrainCarDeckListener(gameFrame.getDeckDisplayPanel().getTrainCarCardDeckPanel());
 
         // board map
         game.getMaps().addListener(gameFrame.getBoardPanel());
