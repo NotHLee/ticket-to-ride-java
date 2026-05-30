@@ -1,6 +1,7 @@
 package board;
 
 import actors.Player;
+import common.Result;
 import enums.CardColour;
 import org.json.JSONObject;
 import ui.FerrySpaceRenderer;
@@ -49,13 +50,13 @@ public class FerryRoute extends Route {
      * If no allocation succeeds, diagnose the best matching reason and return it.
      */
     @Override
-    protected String validateClaimCards(Player player,
+    protected Result validateClaimCards(Player player,
                                         Map<CardColour, Integer> cardToSpend,
                                         int playerCount) {
         int provided = totalCards(cardToSpend);
         if (provided != this.length) {
-            return "This route needs exactly " + this.length
-                    + " cards, but you provided " + provided + ".";
+            return Result.failure("This route needs exactly " + this.length
+                    + " cards, but you provided " + provided + ".");
         }
 
         int colourSpaces = this.length - this.locomotiveCost;
@@ -75,11 +76,11 @@ public class FerryRoute extends Route {
             if (nonLocoForColour + locoForColour != colourSpaces) continue;
 
             if (tryColourSpaceAllocations(cardToSpend, nonLocoForColour, locoForColour, colourSpaces)) {
-                return null;
+                return Result.ok();
             }
         }
 
-        return diagnoseFailure(cardToSpend, totalLocos, nonLocoTotal, colourSpaces);
+        return Result.failure(diagnoseFailure(cardToSpend, totalLocos, nonLocoTotal, colourSpaces));
     }
 
     /**

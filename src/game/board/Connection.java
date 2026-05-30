@@ -1,6 +1,7 @@
 package board;
 
 import actors.Player;
+import common.Result;
 
 import java.util.List;
 
@@ -35,27 +36,27 @@ public class Connection {
      *
      * @param player      player trying to claim the route
      * @param playerCount number of players in the game
-     * @return {@code null} if claimable, otherwise the reason: when the same
-     *     player already owns the parallel route, or when the double-route rule
-     *     is violated
+     * @return a success {@link Result} if claimable, otherwise a failure carrying
+     *     the reason: when the same player already owns the parallel route, or
+     *     when the double-route rule is violated
      */
-    public String checkClaimable(Player player, int playerCount) {
+    public Result checkClaimable(Player player, int playerCount) {
         for (Route r : routes) {
             if (r.isClaimed() && r.getClaimedBy() == player) {
-                return "You already own the parallel route on this connection.";
+                return Result.failure("You already own the parallel route on this connection.");
             }
         }
 
         if (playerCount <= PLAYER_RULE_COUNT) {
             for (Route r : routes) {
                 if (r.isClaimed()) {
-                    return "With " + PLAYER_RULE_COUNT
-                            + " or fewer players, the parallel route on this connection cannot be claimed.";
+                    return Result.failure("With " + PLAYER_RULE_COUNT
+                            + " or fewer players, the parallel route on this connection cannot be claimed.");
                 }
             }
         }
 
-        return null;
+        return Result.ok();
     }
 
     public City getCity1() {

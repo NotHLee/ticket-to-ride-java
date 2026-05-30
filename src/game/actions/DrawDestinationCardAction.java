@@ -2,6 +2,7 @@ package actions;
 
 import actors.Player;
 import cards.DestinationTicketCard;
+import common.Result;
 import decks.DestinationTicketCardDeck;
 import ui.TicketChoiceHandler;
 import java.util.ArrayList;
@@ -49,15 +50,15 @@ public class DrawDestinationCardAction extends Action {
 
     /**
      * @param player player executing the action
-     * @return {@link ActionResult#ok()} if the destination deck still has cards,
+     * @return {@link Result#ok()} if the destination deck still has cards,
      *     otherwise a failure
      */
     @Override
-    public ActionResult validate(Player player) {
+    public Result validate(Player player) {
         if (deck.isEmpty()) {
-            return ActionResult.failure("The destination ticket deck is empty.");
+            return Result.failure("The destination ticket deck is empty.");
         }
-        return ActionResult.ok();
+        return Result.ok();
     }
 
     /**

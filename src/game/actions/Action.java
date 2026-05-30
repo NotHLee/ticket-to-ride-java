@@ -1,6 +1,7 @@
 package actions;
 
 import actors.Player;
+import common.Result;
 
 /**
  * Base class for all player actions in the game (e.g. claiming a route, drawing
@@ -25,10 +26,10 @@ public abstract class Action {
      * Checks whether the given player may legally perform this action right now.
      *
      * @param player the player attempting the action
-     * @return an {@link ActionResult} indicating success, or carrying a
+     * @return a {@link Result} indicating success, or carrying a
      *     human-readable reason describing why the action is invalid
      */
-    public abstract ActionResult validate(Player player);
+    public abstract Result validate(Player player);
 
     /**
      * Performs the action, applying its effects to the player and the game state.

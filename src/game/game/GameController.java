@@ -1,8 +1,8 @@
 package game;
 
 import actions.Action;
-import actions.ActionResult;
 import actors.Player;
+import common.Result;
 import java.util.List;
 import javax.swing.JOptionPane;
 import log.ActionLogEntry;
@@ -84,7 +84,7 @@ public class GameController {
 
         // failed to perform action
         Player player = game.getCurrentPlayer();
-        ActionResult result = action.validate(player);
+        Result result = action.validate(player);
         if (!result.isSuccess()) {
             JOptionPane.showMessageDialog(
                     null,

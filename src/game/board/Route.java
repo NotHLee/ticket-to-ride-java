@@ -1,6 +1,7 @@
 package board;
 
 import actors.Player;
+import common.Result;
 import enums.CardColour;
 import ui.RouteSpaceRenderer;
 
@@ -45,14 +46,14 @@ public abstract class Route {
      * @param player player claiming the route
      * @param cardToSpend cards the player is offering
      * @param playerCount number of players in the game
-     * @return {@code null} if the claim is legal, otherwise the reason it was
-     *     rejected (parallel-route rule, wrong card count, wrong colour, missing
-     *     locomotives, etc.)
+     * @return a success {@link Result} if the claim is legal, otherwise a failure
+     *     carrying the reason it was rejected (parallel-route rule, wrong card
+     *     count, wrong colour, missing locomotives, etc.)
      */
-    public final String checkClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
-        String connectionError = connection.checkClaimable(player, playerCount);
-        if (connectionError != null) {
-            return connectionError;
+    public final Result checkClaim(Player player, Map<CardColour, Integer> cardToSpend, int playerCount) {
+        Result connectionResult = connection.checkClaimable(player, playerCount);
+        if (!connectionResult.isSuccess()) {
+            return connectionResult;
         }
         return validateClaimCards(player, cardToSpend, playerCount);
     }
@@ -64,9 +65,10 @@ public abstract class Route {
      * @param player player claiming the route
      * @param cardToSpend cards used to claim the route
      * @param playerCount number of players in the game
-     * @return {@code null} if the cards are a valid payment, otherwise the reason
+     * @return a success {@link Result} if the cards are a valid payment,
+     *     otherwise a failure carrying the reason
      */
-    protected abstract String validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount);
+    protected abstract Result validateClaimCards(Player player, Map<CardColour, Integer> cardToSpend, int playerCount);
 
     /**
      * Initialize renderer to display the spaces of a route

@@ -5,6 +5,7 @@ import board.BoardMap;
 import board.Route;
 import board.RouteScore;
 import cards.TrainCarCard;
+import common.Result;
 import decks.TrainCarCardPool;
 import enums.CardColour;
 
@@ -55,16 +56,15 @@ public class ClaimRouteAction extends Action {
      * route already owned), or {@code null} if it is legal.
      *
      * @param player player executing the action
-     * @return {@link ActionResult#ok()} if the claim is legal, otherwise a
+     * @return {@link Result#ok()} if the claim is legal, otherwise a
      *     failure carrying the reason
      */
     @Override
-    public ActionResult validate(Player player) {
+    public Result validate(Player player) {
         if (claimRoute.isClaimed()) {
-            return ActionResult.failure("This route has already been claimed.");
+            return Result.failure("This route has already been claimed.");
         }
-        String error = claimRoute.checkClaim(player, cardToSpend, playerCount);
-        return error == null ? ActionResult.ok() : ActionResult.failure(error);
+        return claimRoute.checkClaim(player, cardToSpend, playerCount);
     }
 
     /**

@@ -1,6 +1,7 @@
 package board;
 
 import actors.Player;
+import common.Result;
 import enums.CardColour;
 import org.json.JSONObject;
 import ui.SolidSpaceRenderer;
@@ -33,18 +34,18 @@ public class NormalRoute extends Route {
     }
 
     @Override
-    protected String validateClaimCards(Player player,
+    protected Result validateClaimCards(Player player,
                                         Map<CardColour, Integer> cardToSpend,
                                         int playerCount) {
         int provided = totalCards(cardToSpend);
         if (provided != getLength()) {
-            return "This route needs exactly " + getLength()
-                    + " cards, but you provided " + provided + ".";
+            return Result.failure("This route needs exactly " + getLength()
+                    + " cards, but you provided " + provided + ".");
         }
         if (!colourRule.canPayColourSpaces(cardToSpend, this.colour, this.length)) {
-            return colourRule.describeRejection(this.length, this.colour, cardToSpend);
+            return Result.failure(colourRule.describeRejection(this.length, this.colour, cardToSpend));
         }
-        return null;
+        return Result.ok();
     }
 
     @Override
