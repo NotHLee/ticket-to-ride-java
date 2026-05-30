@@ -17,6 +17,7 @@ import decks.FaceUpDisplay;
 import decks.TrainCarCardDeck;
 import decks.TrainCarCardPool;
 import enums.CardColour;
+import game.EndGameManager;
 import game.Game;
 import game.GameController;
 import game.TurnManager;
@@ -100,13 +101,14 @@ public class GameFactory {
         TrainCarCardPool trainCarCardPool = new TrainCarCardPool(trainCarCardDeck, discardPile, faceUpDisplay);
 
         TurnManager turnManager = new TurnManager(players);
+        EndGameManager endGameManager = new EndGameManager(players, createEndGameBonusStrategies());
 
         return new Game(
                 boardMap,
                 players,
                 trainCarCardPool,
                 turnManager,
-                createEndGameBonusStrategies(),
+                endGameManager,
                 destDeck);
     }
 

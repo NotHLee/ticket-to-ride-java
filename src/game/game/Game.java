@@ -3,21 +3,19 @@ package game;
 import actions.Action;
 import actors.Player;
 import board.BoardMap;
-import bonus.EndGameBonusStrategy;
 import decks.DestinationTicketCardDeck;
 import decks.TrainCarCardPool;
 import log.ActionLog;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Represents the main state of the Ticket to Ride game.
  *
- * <p>This class manages the core game components, turn changes, action validation, and checking
- * end-game conditions to calculate final scores and determine the winner(s).
+ * <p>This class orchestrates the core game components, delegating turn handling
+ * to {@link TurnManager} and the end-game lifecycle (final round, scoring and
+ * winner determination) to {@link EndGameManager}.
  *
  * @author Lim Lay Ean, Look Wing Yan
  */
@@ -29,13 +27,8 @@ public class Game {
     private final DestinationTicketCardDeck destTicketCardDeck;
     private final TrainCarCardPool trainCarCardPool;
     private final TurnManager turnManager;
-    private final List<EndGameBonusStrategy> endGameBonusStrategies;
+    private final EndGameManager endGameManager;
     private final ActionLog actionLog = new ActionLog();
-
-    // end game flags & variables
-    private boolean finalRound = false;
-    private int finalTurns;
-    private boolean gameEnd = false;
 
     /**
      * Constructs the main Game instance.
@@ -44,19 +37,19 @@ public class Game {
      * @param players The list of players playing the game.
      * @param trainCarCardPool The manager for all train car card sources (deck, face up, discard).
      * @param turnManager The manager responsible for rotating turns.
-     * @param endGameBonusStrategies The strategies used to calculate extra points at game end.
+     * @param endGameManager The manager responsible for the final round, scoring and winners.
      * @param destTicketCardDeck The deck for drawing destination tickets.
      */
     public Game(BoardMap maps, ArrayList<Player> players,
                 TrainCarCardPool trainCarCardPool,
                 TurnManager turnManager,
-                List<EndGameBonusStrategy> endGameBonusStrategies,
+                EndGameManager endGameManager,
                 DestinationTicketCardDeck destTicketCardDeck) {
         this.maps = maps;
         this.players = players;
         this.trainCarCardPool = trainCarCardPool;
         this.turnManager = turnManager;
-        this.endGameBonusStrategies = endGameBonusStrategies;
+        this.endGameManager = endGameManager;
         this.destTicketCardDeck = destTicketCardDeck;
     }
 
@@ -90,7 +83,7 @@ public class Game {
     /**
      * Detects a draw soft-lock during a player's turn.
      *
-     * <p>A soft-lock occurs if a player has spent some turn cost (e.g., drawing one card) but no 
+     * <p>A soft-lock occurs if a player has spent some turn cost (e.g., drawing one card) but no
      * valid cost-1 draw actions remain available in the train car card pool.
      *
      * @return true if the player is stuck and their turn must end forcibly, false otherwise.
@@ -100,20 +93,6 @@ public class Game {
             return false;
         }
         return !trainCarCardPool.canPerformAnyCostOneDraw();
-    }
-
-    /**
-     * Checks whether the current game state triggers the final round condition.
-     *
-     * <p>The final round is triggered when a player's remaining train cars fall to 2 or fewer.
-     *
-     * @param player The current player who recently finished an action.
-     */
-    public void checkFinalRound(Player player) {
-        if (!finalRound && player.getTrainCar() <= 2) {
-            finalRound = true;
-            finalTurns = players.size();
-        }
     }
 
     /**
@@ -133,21 +112,28 @@ public class Game {
     }
 
     /**
-     * Determines whether the final round itself has entirely concluded.
+     * Checks whether the current game state triggers the final round condition.
      *
-     * @return true if all final turns have been exhausted, false otherwise.
+     * @param player The current player who recently finished an action.
      */
-    public boolean isFinalRoundOver() {
-        return finalRound && finalTurns < 0;
+    public void checkFinalRound(Player player) {
+        endGameManager.checkFinalRound(player);
     }
 
     /**
      * Decrements the remaining final turn count if the game is in the final round.
      */
     public void advanceFinalTurn() {
-        if (isFinalRound()) {
-            finalTurns--;
-        }
+        endGameManager.advanceFinalTurn();
+    }
+
+    /**
+     * Determines whether the final round itself has entirely concluded.
+     *
+     * @return true if all final turns have been exhausted, false otherwise.
+     */
+    public boolean isFinalRoundOver() {
+        return endGameManager.isFinalRoundOver();
     }
 
     /**
@@ -156,96 +142,18 @@ public class Game {
      * @return A list of players who have tied for the win, or a single winner.
      */
     public List<Player> endGame() {
-        calculateFinalScore();
-        gameEnd = true;
-        return findWinners();
-    }
-
-    /**
-     * Computes the final scores by executing all end-game bonus strategies.
-     */
-    private void calculateFinalScore() {
-        Map<Player, Integer> results = new HashMap<>();
-
-        for (EndGameBonusStrategy strategy : endGameBonusStrategies) {
-            Map<Player, Integer> scores = strategy.calculateBonus(players);
-
-            // merge hash maps to one
-            for (Map.Entry<Player, Integer> entry : scores.entrySet()) {
-                results.merge(entry.getKey(), entry.getValue(), Integer::sum);
-            }
-        }
-
-        // update score of players according to bonus hash map
-        for (Map.Entry<Player, Integer> entry : results.entrySet()) {
-            entry.getKey().addScore(entry.getValue());
-        }
-    }
-
-    /**
-     * Finds the winner(s) of the game according to score and tie-breaker rules.
-     *
-     * @return A list of the winning player(s).
-     */
-    private List<Player> findWinners() {
-
-        // highest score
-        int highestScore = Integer.MIN_VALUE;
-        List<Player> candidates = new ArrayList<>();
-
-        for (Player player : players) {
-            if (player.getScore() > highestScore) {
-                highestScore = player.getScore();
-                candidates.clear();
-                candidates.add(player);
-            } else if (player.getScore() == highestScore) {
-                candidates.add(player);
-            }
-        }
-
-        // tie breaker 1 - completed most destination tickets
-        if (candidates.size() > 1) {
-            int mostTickets = Integer.MIN_VALUE;
-            List<Player> filtered = new ArrayList<>();
-            for (Player player : candidates) {
-                if (player.getCompletedTicketCount() > mostTickets) {
-                    mostTickets = player.getCompletedTicketCount();
-                    filtered.clear();
-                    filtered.add(player);
-                } else if (player.getCompletedTicketCount() == mostTickets) {
-                    filtered.add(player);
-                }
-            }
-
-            candidates = filtered;
-        }
-
-        // tie breaker 2 - longest path bonus
-        if (candidates.size() > 1) {
-            List<Player> filtered = new ArrayList<>();
-
-            for (Player player : candidates) {
-                if (player.getHasLongestPathBonus()) {
-                    filtered.add(player);
-                }
-            }
-
-            if (!filtered.isEmpty()) {
-                candidates = filtered;
-            }
-        }
-        return candidates;
+        return endGameManager.endGame();
     }
 
     /**
      * Getters
      */
     public boolean isFinalRound() {
-        return finalRound;
+        return endGameManager.isFinalRound();
     }
 
     public boolean isGameEnd() {
-        return gameEnd;
+        return endGameManager.isGameEnd();
     }
 
     public TrainCarCardPool getTrainCarCardCoordinator() {
