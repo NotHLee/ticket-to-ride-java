@@ -3,7 +3,6 @@ package actions;
 import actors.Player;
 import board.BoardMap;
 import board.Route;
-import board.RouteScore;
 import cards.TrainCarCard;
 import common.Result;
 import decks.TrainCarCardPool;
@@ -89,7 +88,7 @@ public class ClaimRouteAction extends Action {
         player.addClaimRoute(claimRoute);
         player.usedTrainCar(claimRoute.getLength());
 
-        int routeScore = RouteScore.getRouteScore(claimRoute);
+        int routeScore = Route.getRouteScore(claimRoute);
         player.addScore(routeScore);
 
         trainCarCardPool.getDiscardPile().addCards(cardRemove);
