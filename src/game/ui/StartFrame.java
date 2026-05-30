@@ -46,7 +46,13 @@ public class StartFrame extends JFrame {
     private static final Color BACKGROUND = new Color(223, 214, 192);
     private static final Color ERROR_COLOUR = new Color(170, 30, 30);
 
-    private final JComboBox<MapOption> mapCombo;
+    // TODO: in this sprint's implementation, we hardcode it here. however, it is a better solution to save it into a json
+    // and read it dynamically too.
+    private final List<MapOption> MAPS = List.of(
+            new MapOption("London", "/maps/london.json"),
+            new MapOption("Demo",   "/maps/demo.json")
+    );
+    private final JComboBox<MapOption> mapCombo = new JComboBox<>(MAPS.toArray(new MapOption[0]));
 
     private final List<PlayerRow> rows = new ArrayList<>();
     private final JPanel rowsPanel = new JPanel();
@@ -54,8 +60,7 @@ public class StartFrame extends JFrame {
     private final JButton removeBtn = new JButton("− Remove");
     private final JLabel errorLabel = new JLabel(" ");
 
-    public StartFrame(List<MapOption> versions) {
-        this.mapCombo = new JComboBox<>(versions.toArray(new MapOption[0]));
+    public StartFrame() {
         setTitle("Ticket To Ride");
         setSize(1100, 800);
         setLayout(new BorderLayout());
