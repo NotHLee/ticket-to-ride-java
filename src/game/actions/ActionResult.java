@@ -7,8 +7,6 @@ package actions;
  */
 public class ActionResult {
 
-    private static final ActionResult OK = new ActionResult(null);
-
     private final String message;
 
     private ActionResult(String message) {
@@ -19,7 +17,7 @@ public class ActionResult {
      * @return the shared success result
      */
     public static ActionResult ok() {
-        return OK;
+        return new ActionResult(null);
     }
 
     /**
