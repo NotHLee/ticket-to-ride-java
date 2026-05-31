@@ -21,6 +21,14 @@ public class FerryRoute extends Route {
     private static final int SUBSTITUTION_RATE = 3;
     private final int locomotiveCost;
 
+    /**
+     * @param city1          first city endpoint
+     * @param city2          second city endpoint
+     * @param length         total number of spaces on the route
+     * @param colour         the route's colour
+     * @param colourRule     rule deciding which cards may pay the colour spaces
+     * @param locomotiveCost number of locomotive-icon spaces on the route
+     */
     public FerryRoute(City city1, City city2, int length, CardColour colour,
                       ColourRule colourRule, int locomotiveCost) {
         super(city1, city2, length, colour, colourRule);

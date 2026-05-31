@@ -18,6 +18,9 @@ public class DiscardPile {
 
     private final ArrayList<TrainCarCard> cards;
 
+    /**
+     * Constructs an empty discard pile.
+     */
     public DiscardPile() {
         this.cards = new ArrayList<>();
     }

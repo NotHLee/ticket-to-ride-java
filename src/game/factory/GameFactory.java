@@ -109,6 +109,15 @@ public class GameFactory {
                 destDeck);
     }
 
+    /**
+     * Builds the board map: collects the cities and parses the connection JSON
+     * into route instances via {@link RouteJSONParser}.
+     *
+     * @param cityMap     resolved cities keyed by name
+     * @param connections JSON array of connection objects
+     * @param cityLookup  resolves city names to {@link City} instances
+     * @return the assembled {@link BoardMap}
+     */
     private BoardMap createBoardMap(Map<String, City> cityMap, JSONArray connections,
                                     Function<String, City> cityLookup) {
         ArrayList<City> cities = new ArrayList<>(cityMap.values());
@@ -117,6 +126,13 @@ public class GameFactory {
         return new BoardMap(cities, routes);
     }
 
+    /**
+     * Creates one {@link Player} per start-screen config, each seeded with the
+     * given number of train car pieces.
+     *
+     * @param trainPerPlayer starting train car pieces for every player
+     * @return the list of players
+     */
     private ArrayList<Player> createPlayers(int trainPerPlayer) {
         ArrayList<Player> players = new ArrayList<>();
         for (PlayerConfig cfg : playerConfigs) {
@@ -125,6 +141,13 @@ public class GameFactory {
         return players;
     }
 
+    /**
+     * Builds the train car card deck from the JSON deck spec: the per-colour
+     * count for each listed colour plus the locomotive cards.
+     *
+     * @param obj the {@code trainDeck} JSON object
+     * @return the assembled (and shuffled) train car card deck
+     */
     private TrainCarCardDeck createTrainCarCardDeck(JSONObject obj) {
         int perColor = obj.getInt("perColorAmount");
         int locos = obj.getInt("locomotiveAmount");
@@ -142,6 +165,14 @@ public class GameFactory {
         return new TrainCarCardDeck(cards);
     }
 
+    /**
+     * Builds the destination ticket deck by parsing each ticket entry in the
+     * JSON array.
+     *
+     * @param arr        JSON array of destination ticket objects
+     * @param cityLookup resolves city names to {@link City} instances
+     * @return the assembled destination ticket deck
+     */
     private DestinationTicketCardDeck createDestinationDeck(JSONArray arr, Function<String, City> cityLookup) {
         List<DestinationTicketCard> tickets = new ArrayList<>();
         for (int i = 0; i < arr.length(); i++) {
@@ -150,6 +181,18 @@ public class GameFactory {
         return new DestinationTicketCardDeck(tickets);
     }
 
+    /**
+     * Deals each player their opening hand: a fixed number of train car cards
+     * plus an initial destination ticket draw they must partly keep.
+     *
+     * @param trainCarCardDeck deck dealt the initial train car cards
+     * @param destDeck         deck dealt the initial destination tickets
+     * @param players          players receiving the opening hands
+     * @param initialTrainDraw number of train car cards dealt to each player
+     * @param initialDestDraw  number of destination tickets offered to each player
+     * @param initialDestMin   minimum tickets each player must keep
+     * @param initialDestMax   maximum tickets each player may keep
+     */
     private void drawInitialCards(TrainCarCardDeck trainCarCardDeck,
                                   DestinationTicketCardDeck destDeck,
                                   List<Player> players,
@@ -173,6 +216,12 @@ public class GameFactory {
         }
     }
 
+    /**
+     * Builds the end-game bonus strategies applied when scoring: longest path
+     * and completed destination tickets.
+     *
+     * @return the ordered list of end-game bonus strategies
+     */
     private List<EndGameBonusStrategy> createEndGameBonusStrategies() {
         List<EndGameBonusStrategy> strategies = new ArrayList<>();
         strategies.add(new LongestPathBonusStrategy());
@@ -180,6 +229,13 @@ public class GameFactory {
         return strategies;
     }
 
+    /**
+     * Parses the cities JSON array into a name-keyed lookup used to resolve
+     * city references elsewhere in the map data.
+     *
+     * @param arr JSON array of city objects
+     * @return cities keyed by name
+     */
     private Map<String, City> createCitiesLookup(JSONArray arr) {
         Map<String, City> map = new HashMap<>();
         for (int i = 0; i < arr.length(); i++)   {
@@ -190,6 +246,14 @@ public class GameFactory {
         return map;
     }
 
+    /**
+     * Reads and parses a map JSON resource from the classpath.
+     *
+     * @param resourcePath classpath path to the map JSON
+     * @return the parsed root JSON object
+     * @throws IllegalArgumentException if the resource is not found
+     * @throws RuntimeException         if the resource cannot be read
+     */
     private JSONObject readJson(String resourcePath) {
         try (InputStream in = GameFactory.class.getResourceAsStream(resourcePath)) {
             if (in == null) {

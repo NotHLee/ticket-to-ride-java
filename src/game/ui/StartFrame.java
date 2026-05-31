@@ -60,6 +60,10 @@ public class StartFrame extends JFrame {
     private final JButton removeBtn = new JButton("− Remove");
     private final JLabel errorLabel = new JLabel(" ");
 
+    /**
+     * Builds the start screen: map selector, the add/remove player controls,
+     * and the footer, then seeds the minimum number of player rows.
+     */
     public StartFrame() {
         setTitle("Ticket To Ride");
         setSize(1100, 800);
@@ -79,6 +83,11 @@ public class StartFrame extends JFrame {
 
     // ---- layout ----
 
+    /**
+     * Builds the centered title banner shown across the top of the screen.
+     *
+     * @return the header component
+     */
     private JComponent buildHeader() {
         JLabel title = new JLabel("Ticket To Ride", SwingConstants.CENTER);
         title.setFont(title.getFont().deriveFont(Font.BOLD, 36f));
@@ -88,6 +97,12 @@ public class StartFrame extends JFrame {
         return title;
     }
 
+    /**
+     * Builds the central column: the map selector, the player rows, the
+     * add/remove buttons, and the error label.
+     *
+     * @return the center component
+     */
     private JComponent buildCenter() {
         rowsPanel.setLayout(new BoxLayout(rowsPanel, BoxLayout.Y_AXIS));
         rowsPanel.setOpaque(false);
@@ -128,6 +143,11 @@ public class StartFrame extends JFrame {
         return center;
     }
 
+    /**
+     * Builds the footer containing the Start Game button.
+     *
+     * @return the footer component
+     */
     private JComponent buildFooter() {
         JButton start = new JButton("Start Game");
         start.setFocusable(false);
@@ -141,6 +161,12 @@ public class StartFrame extends JFrame {
         return footer;
     }
 
+    /**
+     * Wraps a component in a panel that keeps it horizontally centered.
+     *
+     * @param c component to center
+     * @return a panel containing {@code c}, centered
+     */
     private JPanel wrapCentered(JComponent c) {
         JPanel wrap = new JPanel(new GridBagLayout());
         wrap.setOpaque(false);
@@ -150,6 +176,10 @@ public class StartFrame extends JFrame {
 
     // ---- row management ----
 
+    /**
+     * Adds a new player row (up to {@link #MAX_PLAYERS}), defaulting its colour
+     * to the first one not already taken.
+     */
     private void addRow() {
         if (rows.size() >= MAX_PLAYERS) return;
         PlayerRow row = new PlayerRow(rows.size() + 1, defaultColourFor(rows.size()));
@@ -160,6 +190,10 @@ public class StartFrame extends JFrame {
         repaint();
     }
 
+    /**
+     * Removes the last player row (down to {@link #MIN_PLAYERS}), along with the
+     * spacing strut beneath it.
+     */
     private void removeRow() {
         if (rows.size() <= MIN_PLAYERS) return;
         rows.removeLast();
@@ -182,6 +216,9 @@ public class StartFrame extends JFrame {
         return TrainColour.values()[newRowIndex % TrainColour.values().length];
     }
 
+    /**
+     * Enables or disables the add/remove buttons based on the current row count.
+     */
     private void refreshControls() {
         addBtn.setEnabled(rows.size() < MAX_PLAYERS);
         removeBtn.setEnabled(rows.size() > MIN_PLAYERS);
@@ -189,6 +226,11 @@ public class StartFrame extends JFrame {
 
     // ---- start ----
 
+    /**
+     * Validates the player rows (non-empty names, unique colours) and the map
+     * selection, then builds the game via {@link GameFactory} and shows the
+     * {@link GameFrame}. Displays an inline error and aborts on invalid input.
+     */
     private void onStart() {
         List<PlayerConfig> playerConfigs = new ArrayList<>();
         Set<TrainColour> seen = new HashSet<>();
@@ -218,6 +260,11 @@ public class StartFrame extends JFrame {
         dispose();
     }
 
+    /**
+     * Displays an inline validation message in the error label.
+     *
+     * @param msg the message to show
+     */
     private void showError(String msg) {
         errorLabel.setText(msg);
     }
@@ -229,6 +276,10 @@ public class StartFrame extends JFrame {
         private final JTextField nameField;
         private final JComboBox<TrainColour> colourCombo;
 
+        /**
+         * @param displayNumber 1-based player number shown on the row label
+         * @param defaultColour  colour pre-selected in the colour combo
+         */
         PlayerRow(int displayNumber, TrainColour defaultColour) {
             setLayout(new FlowLayout(FlowLayout.CENTER, 12, 4));
             setOpaque(false);
@@ -249,12 +300,19 @@ public class StartFrame extends JFrame {
             add(colourCombo);
         }
 
+        /** @return the entered player name (untrimmed) */
         String name() { return nameField.getText(); }
+
+        /** @return the train colour currently selected for this row */
         TrainColour selectedColour() { return (TrainColour) colourCombo.getSelectedItem(); }
     }
 
     /** Renders a TrainColour as a coloured swatch + the enum name. */
     private static final class TrainColourCellRenderer extends DefaultListCellRenderer {
+        /**
+         * Renders a {@link TrainColour} value as its enum name preceded by a
+         * small colour swatch.
+         */
         @Override
         public Component getListCellRendererComponent(JList<?> list, Object value,
                                                       int index, boolean isSelected,
@@ -269,6 +327,12 @@ public class StartFrame extends JFrame {
             return label;
         }
 
+        /**
+         * Builds a small square swatch icon filled with the given colour.
+         *
+         * @param color fill colour of the swatch
+         * @return the swatch icon
+         */
         private static ImageIcon swatchIcon(Color color) {
             int size = 14;
             BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);

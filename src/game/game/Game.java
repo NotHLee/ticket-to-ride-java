@@ -46,24 +46,36 @@ public class Game {
     }
 
     /**
-     * Getters
+     * @return the pool owning the deck, discard pile, and face-up display
      */
     public TrainCarCardPool getTrainCarCardCoordinator() {
         return trainCarCardPool;
     }
 
+    /**
+     * @return the board map
+     */
     public BoardMap getMaps() {
         return maps;
     }
 
+    /**
+     * @return the destination ticket deck
+     */
     public DestinationTicketCardDeck getDestTicketCardDeck() {
         return destTicketCardDeck;
     }
 
+    /**
+     * @return an unmodifiable view of the players
+     */
     public List<Player> getPlayers() {
         return Collections.unmodifiableList(players);
     }
 
+    /**
+     * @return the action log
+     */
     public ActionLog getActionLog() {
         return actionLog;
     }

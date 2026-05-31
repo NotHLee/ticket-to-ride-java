@@ -36,6 +36,11 @@ public class DestinationTicketHandPanel extends JPanel {
 
     }
 
+    /**
+     * Sets the player whose destination tickets this panel displays and repaints.
+     *
+     * @param player the player whose tickets to display
+     */
     public void setPlayer(Player player){
         this.player = player;
         repaint();

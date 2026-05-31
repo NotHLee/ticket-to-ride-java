@@ -19,6 +19,13 @@ public class ActionLogDialog {
 
     private ActionLogDialog() {}
 
+    /**
+     * Opens a scrollable dialog listing the current action log entries, built
+     * from a fresh snapshot and positioned relative to the given parent.
+     *
+     * @param parent component the dialog is positioned relative to
+     * @param log    the action log to display
+     */
     public static void show(Component parent, ActionLog log) {
         DefaultListModel<String> model = new DefaultListModel<>();
         for (ActionLogEntry entry : log.snapshot()) {

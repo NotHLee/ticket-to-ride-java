@@ -14,6 +14,10 @@ public class TrainCarCardDeck {
     private final List<TrainCarCard> cards;
     private final List<TrainCarDeckListener> listeners = new ArrayList<>();
 
+    /**
+     * @param cards the initial cards to populate the deck with; the deck is
+     *     shuffled on construction
+     */
     public TrainCarCardDeck(List<TrainCarCard> cards) {
         this.cards = new ArrayList<>(cards);
         shuffle();

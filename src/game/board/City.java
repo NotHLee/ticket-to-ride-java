@@ -8,9 +8,9 @@ import org.json.JSONObject;
  * @author Lim Lay Ean
  */
 public class City {
-    private String name;
-    private int xCoordinate;
-    private int yCoordinate;
+    private final String name;
+    private final int xCoordinate;
+    private final int yCoordinate;
 
     /**
      * Constructs a city.
@@ -25,14 +25,23 @@ public class City {
         this.name = name;
     }
 
+    /**
+     * @return the city's name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * @return the city's x coordinate
+     */
     public int getX() {
         return xCoordinate;
     }
 
+    /**
+     * @return the city's y coordinate
+     */
     public int getY() {
         return yCoordinate;
     }

@@ -121,29 +121,54 @@ public abstract class Route {
     }
 
     // getter methods
+
+    /**
+     * @return the first city endpoint
+     */
     public City getCity1() {
         return city1;
     }
 
+    /**
+     * @return the second city endpoint
+     */
     public City getCity2() {
         return city2;
     }
 
+    /**
+     * @return the number of spaces on the route
+     */
     public int getLength() {
         return length;
     }
 
+    /**
+     * @return the route's colour
+     */
     public CardColour getColour() {
         return colour;
     }
 
+    /**
+     * @return the player who claimed this route, or {@code null} if unclaimed
+     */
     public Player getClaimedBy() {
         return claimedBy;
     }
 
+    /**
+     * @return the renderers for this route's spaces, keyed by how many spaces each one draws
+     */
     public Map<RouteSpaceRenderer, Integer> getRendererMap() { return rendererMap;}
 
     // setter
+
+    /**
+     * Sets the connection this route belongs to.
+     *
+     * @param connection the connection grouping this route with any parallel routes
+     */
     public void setConnection(Connection connection) { this.connection = connection;}
 
 }

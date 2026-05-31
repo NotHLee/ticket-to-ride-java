@@ -60,14 +60,24 @@ public class Connection {
     }
 
     // getters
+
+    /**
+     * @return the first city endpoint
+     */
     public City getCity1() {
         return city1;
     }
 
+    /**
+     * @return the second city endpoint
+     */
     public City getCity2() {
         return city2;
     }
 
+    /**
+     * @return the routes linking the two cities
+     */
     public List<Route> getRoutes() {
         return routes;
     }

@@ -18,6 +18,14 @@ public class DeckDisplayPanel extends JPanel {
     private final FaceUpDisplayPanel faceUpDisplayPanel;
     private final TrainCarCardDeckPanel trainCarCardDeckPanel;
 
+    /**
+     * Builds the bottom strip holding the face-up cards and the draw pile.
+     *
+     * @param faceUpDisplay    the face-up display model
+     * @param trainCarCardDeck the blind draw deck model
+     * @param onFaceUpClicked  callback invoked with the index of a clicked face-up card
+     * @param onDeckClicked    callback invoked when the draw pile is clicked
+     */
     public DeckDisplayPanel(FaceUpDisplay faceUpDisplay,
                             TrainCarCardDeck trainCarCardDeck,
                             IntConsumer onFaceUpClicked,
@@ -40,10 +48,16 @@ public class DeckDisplayPanel extends JPanel {
         add(trainCarCardDeckPanel, BorderLayout.EAST);
     }
 
+    /**
+     * @return the face-up cards sub-panel
+     */
     public FaceUpDisplayPanel getFaceUpDisplayPanel() {
         return faceUpDisplayPanel;
     }
 
+    /**
+     * @return the draw pile sub-panel
+     */
     public TrainCarCardDeckPanel getTrainCarCardDeckPanel() {
         return trainCarCardDeckPanel;
     }

@@ -99,12 +99,15 @@ public class TurnManager {
     }
 
     /**
-     * Getters
+     * @return the player whose turn it currently is
      */
     public Player getCurrentPlayer() {
         return currentPlayer;
     }
 
+    /**
+     * @return the turn cost already spent in the current turn
+     */
     public int getTurnCostUsed() {
         return turnCostUsed;
     }

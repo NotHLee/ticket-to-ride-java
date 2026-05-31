@@ -150,10 +150,17 @@ public class    EndGameManager {
     }
 
     // getters
+
+    /**
+     * @return {@code true} once the final round has been triggered
+     */
     public boolean isFinalRound() {
         return finalRound;
     }
 
+    /**
+     * @return {@code true} once the game has ended and final scores are applied
+     */
     public boolean isGameEnd() {
         return gameEnd;
     }

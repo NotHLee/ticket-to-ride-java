@@ -218,26 +218,44 @@ public class Player {
 
     // getters
 
+    /**
+     * @return the player's name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * @return the colour of the player's train pieces
+     */
     public TrainColour getTrainColour() {
         return trainColour;
     }
 
+    /**
+     * @return the number of train car pieces the player has left
+     */
     public int getTrainCar() {
         return trainCar;
     }
 
+    /**
+     * @return the player's destination ticket cards
+     */
     public ArrayList<DestinationTicketCard> getDestinationTicketCards() {
         return destinationTicketCards;
     }
 
+    /**
+     * @return the player's train car cards, bucketed by colour
+     */
     public Map<CardColour, List<TrainCarCard>> getTrainCarCards() {
         return trainCarCards;
     }
 
+    /**
+     * @return the total number of train car cards in the player's hand
+     */
     public int getTrainCarCardsCount() {
         int totalCards = 0;
         for (List<TrainCarCard> cards : trainCarCards.values()) {
@@ -246,18 +264,30 @@ public class Player {
         return totalCards;
     }
 
+    /**
+     * @return the routes the player has claimed
+     */
     public ArrayList<Route> getClaimedRoutes() {
         return claimedRoutes;
     }
 
+    /**
+     * @return the player's current score
+     */
     public int getScore() {
         return score;
     }
 
+    /**
+     * @return {@code true} if the player holds the longest-path bonus
+     */
     public boolean getHasLongestPathBonus() {
         return hasLongestPathBonus;
     }
 
+    /**
+     * @return the number of destination tickets the player has completed
+     */
     public int getCompletedTicketCount() {
         return this.completedTicketCount;
     }

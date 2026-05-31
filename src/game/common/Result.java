@@ -9,6 +9,9 @@ public class Result {
 
     private final String message;
 
+    /**
+     * @param message the failure reason, or {@code null} for success
+     */
     private Result(String message) {
         this.message = message;
     }
@@ -28,6 +31,9 @@ public class Result {
         return new Result(message);
     }
 
+    /**
+     * @return {@code true} if this result represents success
+     */
     public boolean isSuccess() {
         return message == null;
     }

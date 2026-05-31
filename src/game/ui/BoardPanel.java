@@ -51,10 +51,12 @@ public class BoardPanel extends JPanel implements BoardMapListener {
     }
 
     /**
-     * a method to detect which route has been clicked
-     * @param mouseX
-     * @param mouseY
-     * @return a route that has been clicked
+     * Detects which route was clicked by finding the nearest route line within
+     * a small pixel threshold of the click point.
+     *
+     * @param mouseX x-coordinate of the click
+     * @param mouseY y-coordinate of the click
+     * @return the closest route to the point, or {@code null} if none is near enough
      */
     private Route getRouteAtPoint(int mouseX, int mouseY) {
         Route closest = null;
@@ -147,8 +149,9 @@ public class BoardPanel extends JPanel implements BoardMapListener {
     }
 
     /**
-     * method to draw the cities
-     * @param g
+     * Draws each city as a labelled white circle on top of the routes.
+     *
+     * @param g the graphics context to draw on
      */
     private void drawCities(Graphics2D g) {
         int radius = 18;
@@ -181,8 +184,10 @@ public class BoardPanel extends JPanel implements BoardMapListener {
     }
 
     /**
-     * a method to draw the routes
-     * @param g
+     * Draws every route on the board, applying a perpendicular offset to the
+     * two halves of a double route so they render side by side.
+     *
+     * @param g the graphics context to draw on
      */
     private void drawRoutes(Graphics2D g){
         for (Route route: map.getRoutes()){
@@ -218,6 +223,19 @@ public class BoardPanel extends JPanel implements BoardMapListener {
         }
     }
 
+    /**
+     * Draws a single route as a row of evenly spaced segments between its two
+     * endpoints. Each segment is painted by the route's {@link RouteSpaceRenderer}
+     * when unclaimed, or as the owning player's coloured carriage when claimed,
+     * with the route length shown in a circle at the midpoint.
+     *
+     * @param g     the graphics context to draw on
+     * @param x1    start x of the route line
+     * @param y1    start y of the route line
+     * @param x2    end x of the route line
+     * @param y2    end y of the route line
+     * @param route the route being drawn
+     */
     public void drawRoutesSpaces(Graphics2D g, int x1, int y1,
                                  int x2, int y2, Route route){
         int spaces = route.getLength();
@@ -288,9 +306,12 @@ public class BoardPanel extends JPanel implements BoardMapListener {
     }
 
     /**
-     * get offset to render double routes
-     * @param route
-     * @return
+     * Computes the perpendicular pixel offset used to separate the two parallel
+     * routes of a double connection.
+     *
+     * @param route the route to offset
+     * @return {@code 0} for a single route, or a negative/positive offset for
+     *     the first/second route of a double connection
      */
     private int getDoubleRouteOffset(Route route){
         int count = 0;
@@ -311,10 +332,12 @@ public class BoardPanel extends JPanel implements BoardMapListener {
     }
 
     /**
-     * a method to check if the two routes are connected to the same cities
-     * @param r1 route 1
-     * @param r2 route 2
-     * @return
+     * Checks whether two routes connect the same pair of cities (in either
+     * order), i.e. whether they form a double connection.
+     *
+     * @param r1 first route
+     * @param r2 second route
+     * @return {@code true} if both routes join the same two cities
      */
     private boolean connectsSameCities(Route r1, Route r2){
         String routeOneCityOne = r1.getCity1().getName();

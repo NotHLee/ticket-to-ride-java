@@ -21,11 +21,18 @@ public class RouteJSONParser {
     private final Function<String, City> cityLookup;
     private final Map<String, RouteJsonFactory<? extends Route>> registry = new HashMap<>();
 
+    /**
+     * @param cityLookup resolves a city name to its {@link City} instance
+     */
     public RouteJSONParser(Function<String, City> cityLookup) {
         this.cityLookup = cityLookup;
         registerRoute();
     }
 
+    /**
+     * Registers the per-type route factories. Adding a new route subtype is a
+     * single new entry here.
+     */
     private void registerRoute() {
         registry.put("normal", NormalRoute::fromJson);
         registry.put("ferry", FerryRoute::fromJson);
@@ -64,6 +71,16 @@ public class RouteJSONParser {
         return all;
     }
 
+    /**
+     * Builds one route from its JSON object by dispatching to the factory
+     * registered for its {@code "type"}.
+     *
+     * @param routeJson JSON object for a single route
+     * @param a         first city endpoint
+     * @param b         second city endpoint
+     * @return the parsed route
+     * @throws IllegalArgumentException if the route type is unknown
+     */
     private Route parseOne(JSONObject routeJson, City a, City b) {
         String type = routeJson.getString("type");
         RouteJsonFactory<? extends Route> factory = registry.get(type);

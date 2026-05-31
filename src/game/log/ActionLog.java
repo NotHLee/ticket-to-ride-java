@@ -12,10 +12,20 @@ public class ActionLog {
 
     private final List<ActionLogEntry> entries = new ArrayList<>();
 
+    /**
+     * Appends one entry to the end of the log.
+     *
+     * @param entry the entry to append
+     */
     public void append(ActionLogEntry entry) {
         entries.add(entry);
     }
 
+    /**
+     * Returns an immutable copy of the log entries in insertion order.
+     *
+     * @return a snapshot of the current log entries
+     */
     public List<ActionLogEntry> snapshot() {
         return List.copyOf(entries);
     }

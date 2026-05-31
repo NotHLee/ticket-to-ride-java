@@ -15,6 +15,13 @@ import java.util.Map;
  */
 public class NormalRoute extends Route {
 
+    /**
+     * @param city1      first city endpoint
+     * @param city2      second city endpoint
+     * @param length     number of spaces on the route
+     * @param colour     the route's colour
+     * @param colourRule rule deciding which cards may pay the colour spaces
+     */
     public NormalRoute(City city1, City city2, int length, CardColour colour, ColourRule colourRule) {
         super(city1, city2, length, colour, colourRule);
         initRenderer();

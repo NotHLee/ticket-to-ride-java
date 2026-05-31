@@ -56,24 +56,15 @@ public class BoardMap {
     }
 
     /**
-     * Returns a city by name.
-     *
-     * @param name name of the city
-     * @return city object, or null if not found
+     * @return the cities on the board
      */
-    public City getCityByName(String name) {
-        for (City city : cities) {
-            if (city.getName().equals(name)) {
-                return city;
-            }
-        }
-        return null;
-    }
-
     public ArrayList<City> getCities() {
         return cities;
     }
 
+    /**
+     * @return the routes on the board
+     */
     public ArrayList<Route> getRoutes() {
         return routes;
     }

@@ -26,6 +26,10 @@ public class TrainCarCardDeckPanel extends JPanel implements TrainCarDeckListene
         rebuild();
     }
 
+    /**
+     * Rebuilds the panel, showing the clickable draw component only while the
+     * deck still has cards.
+     */
     private void rebuild() {
         removeAll();
         if (!deck.isEmpty()) {

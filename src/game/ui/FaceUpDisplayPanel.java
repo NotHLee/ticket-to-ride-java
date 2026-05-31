@@ -34,6 +34,10 @@ public class FaceUpDisplayPanel extends JPanel implements FaceUpDisplayListener 
         rebuild();
     }
 
+    /**
+     * Rebuilds the row of face-up slots, adding a clickable card for each
+     * filled slot and an empty placeholder for each gap.
+     */
     private void rebuild() {
         removeAll();
         TrainCarCard[] cards = faceUpDisplay.getVisibleCards();
