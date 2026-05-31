@@ -70,11 +70,7 @@ public class FerryRoute extends Route {
         int maxCards = colourSpaces + this.locomotiveCost * SUBSTITUTION_RATE;
         int provided = totalCards(cardToSpend);
         if (provided < minCards || provided > maxCards) {
-            String needed = (minCards == maxCards)
-                    ? "exactly " + minCards + " cards"
-                    : "between " + minCards + " and " + maxCards + " cards";
-            return Result.failure("This route needs " + needed
-                    + ", but you provided " + provided + ".");
+            return Result.failure(describeRequirement());
         }
 
         int totalLocos = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE, 0);
@@ -97,26 +93,18 @@ public class FerryRoute extends Route {
             }
         }
 
-        return Result.failure(diagnoseFailure(cardToSpend, totalLocos, nonLocoTotal, colourSpaces));
+        return Result.failure(describeRequirement());
     }
 
     /**
-     * Pick the most relevant failure reason. If the player can't even cover the
-     * locomotive icons (with the 3-for-1 substitution as a fallback), it's a
-     * locomotive shortage; otherwise it's a colour-space payment issue.
+     * Builds this route's payment requirement message.
      */
-    private String diagnoseFailure(Map<CardColour, Integer> cardToSpend,
-                                   int totalLocos,
-                                   int nonLocoTotal,
-                                   int colourSpaces) {
-        int substitutableLocos = nonLocoTotal / SUBSTITUTION_RATE;
-        int locoCoverage = totalLocos + substitutableLocos;
-        if (locoCoverage < this.locomotiveCost) {
-            int deficit = this.locomotiveCost - locoCoverage;
-            return "You need " + deficit + " more locomotive"
-                    + (deficit == 1 ? "" : "s") + " (or 3 substitute cards each) to pay the ferry icons.";
-        }
-        return colourRule.describeRejection(colourSpaces, this.colour, cardToSpend);
+    private String describeRequirement() {
+        int colourSpaces = this.length - this.locomotiveCost;
+        int subCards = this.locomotiveCost * SUBSTITUTION_RATE;
+        return "You need to provide\n"
+                + "a) " + this.locomotiveCost + " locomotive + " + colourSpaces + " " + this.colour.getDescription() + " (or locomotive)\n"
+                + "b) " + subCards + " of any colour card + " + colourSpaces + " " + this.colour.getDescription() + " (or locomotive)";
     }
 
     @Override
