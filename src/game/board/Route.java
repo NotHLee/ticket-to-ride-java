@@ -84,14 +84,30 @@ public abstract class Route {
         return total;
     }
 
+    /**
+     * Check whether this route is claimed by a player
+     *
+     * @return true if route is claimed, else false
+     */
     public boolean isClaimed(){
         return claimedBy != null;
     }
 
+    /**
+     * Claim the route for the player
+     *
+     * @param player Player performing the claim route action
+     */
     public void claim(Player player){
         claimedBy = player;
     }
 
+    /**
+     * Returns the score for the claimed route
+     *
+     * @param route Route being claimed
+     * @return score of the route
+     */
     public static int getRouteScore(Route route) {
         return switch (route.getLength()){
             case 1 -> 1;

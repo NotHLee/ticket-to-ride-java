@@ -59,6 +59,7 @@ public class Connection {
         return Result.ok();
     }
 
+    // getters
     public City getCity1() {
         return city1;
     }
