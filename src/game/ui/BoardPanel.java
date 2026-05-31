@@ -11,6 +11,7 @@ import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -25,7 +26,12 @@ import javax.swing.JPanel;
  */
 public class BoardPanel extends JPanel implements BoardMapListener {
 
+    private static final int CONTENT_MARGIN = 60;
     private final BoardMap map;
+    private double viewScale = 1.0;
+    private double viewOffsetX = 0.0;
+    private double viewOffsetY = 0.0;
+
     /**
      * a constructor for BoardPanel
      * @param map board map
@@ -33,7 +39,8 @@ public class BoardPanel extends JPanel implements BoardMapListener {
      */
     public BoardPanel(BoardMap map, Consumer<Route> routeClickHandler){
         this.map = map;
-        setPreferredSize(new Dimension(800,400));
+        // Preferred size is derived from the actual map bounds
+        setPreferredSize(preferredMapSize());
         setBackground(UITheme.BACKGROUND);
 
         addMouseListener(new MouseAdapter() {
@@ -54,13 +61,21 @@ public class BoardPanel extends JPanel implements BoardMapListener {
      * Detects which route was clicked by finding the nearest route line within
      * a small pixel threshold of the click point.
      *
-     * @param mouseX x-coordinate of the click
-     * @param mouseY y-coordinate of the click
+     * @param screenX screen width
+     * @param screenY screen height
      * @return the closest route to the point, or {@code null} if none is near enough
      */
-    private Route getRouteAtPoint(int mouseX, int mouseY) {
+    private Route getRouteAtPoint(int screenX, int screenY) {
         Route closest = null;
         double closestDistance = Double.MAX_VALUE;
+
+        // Convert the click from panel pixels back into map coordinates so the
+        // hit test lines up with the scaled/translated drawing.
+        double mouseX = (screenX - viewOffsetX) / viewScale;
+        double mouseY = (screenY - viewOffsetY) / viewScale;
+
+        // Keep the clickable band ~15px wide on screen regardless of zoom.
+        double threshold = 15 / viewScale;
 
         for (Route route : map.getRoutes()) {
             int x1 = route.getCity1().getX();
@@ -83,7 +98,7 @@ public class BoardPanel extends JPanel implements BoardMapListener {
             }
 
             double distance = distanceToLine(mouseX, mouseY, x1, y1, x2, y2);
-            if (distance < 15 && distance < closestDistance) {
+            if (distance < threshold && distance < closestDistance) {
                 closestDistance = distance;
                 closest = route;
             }
@@ -107,14 +122,14 @@ public class BoardPanel extends JPanel implements BoardMapListener {
      * @param y2 y-coordinate of line end
      * @return shortest distance from point to the line segment
      */
-    private double distanceToLine(int px, int py, int x1, int y1, int x2, int y2){
+    private double distanceToLine(double px, double py, int x1, int y1, int x2, int y2){
         double dx = x2 - x1;
         double dy = y2 - y1;
         double lengthSq = dx * dx + dy * dy;
 
         // Project point onto line segment
 
-        double t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lengthSq));
+        double t = Math.clamp(((px - x1) * dx + (py - y1) * dy) / lengthSq, 0, 1);
 
         double closestX = x1 + t * dx;
         double closestY = y1 + t * dy;
@@ -130,14 +145,19 @@ public class BoardPanel extends JPanel implements BoardMapListener {
     @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
-        super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D) g;
-
-
+        // Use a private copy so the scale/translate below never leak onto the
+        // shared Graphics of sibling components.
+        Graphics2D g2d = (Graphics2D) g.create();
 
         // Enable smooth rendering
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                 RenderingHints.VALUE_ANTIALIAS_ON);
+
+        // Fit the whole map into the current panel bounds, then draw in the
+        // map's own (fixed) coordinate system.
+        updateViewTransform();
+        g2d.translate(viewOffsetX, viewOffsetY);
+        g2d.scale(viewScale, viewScale);
 
         // Draw routes first (so cities appear on top)
         drawRoutes(g2d);
@@ -145,7 +165,65 @@ public class BoardPanel extends JPanel implements BoardMapListener {
         // Draw cities on top
         drawCities(g2d);
 
+        g2d.dispose();
+    }
 
+    /**
+     * Recomputes {@link #viewScale} and the {@link #viewOffsetX}/{@link #viewOffsetY}
+     * translation so the entire map (every city plus a {@link #CONTENT_MARGIN}
+     * border for labels) fits inside the panel's current size, centred.
+     *
+     * <p>The map is only ever shrunk to fit, never enlarged beyond its native
+     * size, so it looks identical on large screens but stays fully visible on
+     * small ones. Because this runs on every {@code paintComponent}, the board
+     * automatically re-fits whenever the window is resized making the layout
+     * stable across any screen size or resolution.
+     */
+    private void updateViewTransform() {
+        Rectangle bounds = mapBounds();
+        double scaleX = getWidth() / bounds.getWidth();
+        double scaleY = getHeight() / bounds.getHeight();
+        viewScale = Math.min(Math.min(scaleX, scaleY), 1.0);
+
+        viewOffsetX = (getWidth() - bounds.getWidth() * viewScale) / 2.0
+                - bounds.getX() * viewScale;
+        viewOffsetY = (getHeight() - bounds.getHeight() * viewScale) / 2.0
+                - bounds.getY() * viewScale;
+    }
+
+    /**
+     * @return the preferred size for the panel: the natural map bounds, so the
+     *     frame initially packs large enough to display the whole map.
+     */
+    private Dimension preferredMapSize() {
+        Rectangle bounds = mapBounds();
+        return new Dimension(bounds.width, bounds.height);
+    }
+
+    /**
+     * Computes the bounding box of all city coordinates, expanded by
+     * {@link #CONTENT_MARGIN} on every side to leave room for labels. Falls back
+     * to a sensible default if the map has no cities.
+     *
+     * @return the map's content bounds in map coordinates
+     */
+    private Rectangle mapBounds() {
+        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
+        for (City city : map.getCities()) {
+            minX = Math.min(minX, city.getX());
+            minY = Math.min(minY, city.getY());
+            maxX = Math.max(maxX, city.getX());
+            maxY = Math.max(maxY, city.getY());
+        }
+        if (minX > maxX) { // empty map
+            return new Rectangle(0, 0, 800, 600);
+        }
+        return new Rectangle(
+                minX - CONTENT_MARGIN,
+                minY - CONTENT_MARGIN,
+                (maxX - minX) + 2 * CONTENT_MARGIN,
+                (maxY - minY) + 2 * CONTENT_MARGIN);
     }
 
     /**

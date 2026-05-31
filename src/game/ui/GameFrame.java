@@ -8,6 +8,9 @@ import enums.CardColour;
 import game.Game;
 import game.GameController;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GraphicsEnvironment;
+import java.awt.Rectangle;
 import java.util.Map;
 import javax.swing.JFrame;
 
@@ -70,7 +73,17 @@ public class GameFrame extends JFrame {
         this.add(deckDisplayPanel, BorderLayout.SOUTH);
 
         this.pack();
+        // Give the window a sensible size that fits the usable screen
+        Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment()
+                .getMaximumWindowBounds();
+        Dimension packed = this.getSize();
+        this.setSize(Math.min(packed.width, screen.width),
+                Math.min(packed.height, screen.height));
         this.setLocationRelativeTo(null);
+        // Then open maximised so the board fills the whole screen on launch.
+        // The board panel re-fits its contents to whatever size it has, so the
+        // entire map stays visible at any resolution.
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 
     /**
