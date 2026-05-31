@@ -61,13 +61,22 @@ public class FerryRoute extends Route {
     protected Result validateClaimCards(Player player,
                                         Map<CardColour, Integer> cardToSpend,
                                         int playerCount) {
+        int colourSpaces = this.length - this.locomotiveCost;
+
+        // Each locomotive icon costs 1 locomotive card, or SUBSTITUTION_RATE
+        // cards when substituted, so the legal card count is a range: the
+        // minimum pays every icon 1:1, the maximum substitutes every icon.
+        int minCards = this.length;
+        int maxCards = colourSpaces + this.locomotiveCost * SUBSTITUTION_RATE;
         int provided = totalCards(cardToSpend);
-        if (provided != this.length) {
-            return Result.failure("This route needs exactly " + this.length
-                    + " cards, but you provided " + provided + ".");
+        if (provided < minCards || provided > maxCards) {
+            String needed = (minCards == maxCards)
+                    ? "exactly " + minCards + " cards"
+                    : "between " + minCards + " and " + maxCards + " cards";
+            return Result.failure("This route needs " + needed
+                    + ", but you provided " + provided + ".");
         }
 
-        int colourSpaces = this.length - this.locomotiveCost;
         int totalLocos = cardToSpend.getOrDefault(CardColour.LOCOMOTIVE, 0);
         int nonLocoTotal = provided - totalLocos;
 
