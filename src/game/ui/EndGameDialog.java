@@ -41,16 +41,16 @@ public class EndGameDialog {
 
         JOptionPane.showMessageDialog(
                 null,
-    /**
-     * Shows a dialog announcing the winner or winners of the game.
-     *
-     * @param players the list of ultimate winners
-     */
                 message.toString(),
                 "Final Score",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * Shows a dialog announcing the winner or winners of the game.
+     *
+     * @param players the list of ultimate winners
+     */
     public static void showWinner(List<Player> players) {
         StringBuilder message = new StringBuilder("Winner(s): \n\n");
 
@@ -61,14 +61,14 @@ public class EndGameDialog {
 
         JOptionPane.showMessageDialog(
                 null,
-    /**
-     * Shows a generic game over dialog to conclude the game session.
-     */
                 message.toString(),
                 "Winners",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * Shows a generic game over dialog to conclude the game session.
+     */
     public static void showGameOver() {
         JOptionPane jOptionPane = new JOptionPane("Game Over!",
                 JOptionPane.INFORMATION_MESSAGE,
